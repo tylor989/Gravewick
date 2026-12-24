@@ -25,8 +25,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `g.py` | Tips and banners moved out of the way on touch screens |
 | `h.py` | Relics: a choice of three every third round |
 | `i.py` | How enemies die, spell balance, the map, tips off the crosshair |
+| `j.py` | The power each spell gains at the altar, and hounds in packs |
 
-To add something, write a `j.py` and add `j` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `k.py` and add `k` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -44,6 +45,8 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node spells.js 0      # compares every spell at a tier (0 to 3)
     node deaths.js check  # every way to die; film takes pictures
     node crowd.js         # cost of a full fight
+    node gifts.js check   # every altar power, before and after the upgrade
+    bash w/dupes.sh       # finds two functions sharing a name
     node human.js x 0 0   # difficulty: rounds a simple bot survives (last number is the map)
 
 Set `GAME=other.html` to test a different build.
