@@ -1739,7 +1739,7 @@ function burst(p,s,own){if(mapId)return rimeAt(p,own);const g=new T.Group(),gl=g
   fxAdd(g,T0,(dt,f)=>{const k=1-f.t/T0;gl.scale.setScalar(1.4+k*3+Math.sin(k*50)*.3);if(Math.random()<.5)puff(p,ROTC,1,2,.16,.4,-1)},()=>{const n0=S.kills;blast(p,3.4,roundHp(S.round)*1.15,ROTC,{burst:true});if(S.kills-n0>=3)chal('burst');const d=Math.hypot(p.x-P.pos.x,p.z-P.pos.z);if(d<3.3&&Math.abs(p.y-1-P.fy)<1.8&&clearLine(p.x,p.z,P.pos.x,P.pos.z))hitPlayer(26+Math.min(24,S.round),{pos:p})})}
 function inSight(x,z){ // is this spot on the screen, in the light, with nothing in between?
   const dx=x-P.pos.x,dz=z-P.pos.z,d=Math.hypot(dx,dz)||.01;if(d>15||lit<.4)return false;
-  return(-Math.sin(P.yaw)*dx-Math.cos(P.yaw)*dz)/d>Math.cos(Math.min(1.35,Math.atan(Math.tan(cam.fov*Math.PI/360)*cam.aspect)+.07))&&clearLine(x,z,P.pos.x,P.pos.z)}
+  return(-Math.sin(P.yaw)*dx-Math.cos(P.yaw)*dz)/d>Math.cos(Math.min(1.35,Math.atan(Math.tan(cam.fov*Math.PI/360)*cam.aspect)+.07))&&clearLine(x,z,P.pos.x,P.pos.z)&&openView(x,z)}
 function held(z,dt){ // true while your eyes are pinning it. they cannot do it for ever
   z.groan=9;if(z.stun>0||z.atk>0||S.down)return false;
   if((z.cl-=dt)<0){z.cl=.08;const was=z.held;z.held=inSight(z.pos.x,z.pos.z);if(z.held&&!was&&!z.met){z.met=true;if(z.pos.distanceTo(P.pos)<8)play('creak',{p:z.pos,v:.45,rate:.55});tip1('stalk','Some of the dead only move when you look away. They will not hold still for ever')}}
@@ -1862,7 +1862,7 @@ function hitPlayer(d,z){
   if(rel('glass')&&S.hp>0&&S.hp<maxHp()*.35&&!(S.slowCd>0)){S.slowT=5;S.slowCd=30;ring(P.pos,0x8fb4ff,16,1);tone(700,90,1.4,.22,'sine');hiss(2400,200,1.1,.2)}
   if(S.hp>0)return;
   if(has('phoenix')){S.perks=S.perks.filter(p=>p!=='phoenix');S.hp=maxHp();S.safe=S.time+3;S.mana=maxMana();ring(P.pos,0xff8ad0,9,.8);puff(P.pos,0xff9a4a,120,9,.3,1,1);flash(P.pos,0xff8a5a,6);SND.boom(P.pos);for(const q of[...zeds])if(q.state==='chase'&&q.pos.distanceTo(P.pos)<9)hurt(q,q.big?q.max*.3:1e9,{free:true,quiet:true});banner('The phoenix rises','Your draught is spent');hud();return}
-  S.hp=0;S.down=true;S.downT=0;if(S.hor){S.kl=z&&z.pos&&z.g?z:null;play('screech',{v:.8,rate:.7,wet:.6});layGhost()}store.set('run',null);payRun();
+  S.hp=0;S.down=true;S.downT=0;if(S.hor){S.kl=z&&z.pos&&z.g?z:null;toasts.length=0;toastT=Math.min(toastT,.3);$('toast').classList.remove('on');play('screech',{v:.8,rate:.7,wet:.6});layGhost()}store.set('run',null);payRun();
 }
 const fwd=()=>V(-Math.sin(P.yaw)*Math.cos(P.pitch),Math.sin(P.pitch),-Math.cos(P.yaw)*Math.cos(P.pitch));
 const tip=()=>V(.38,-.06,-.75).applyEuler(cam.rotation).add(P.pos);
@@ -2213,7 +2213,7 @@ function stepRifts(dt){via='rift';rifts=rifts.filter(q=>{q.t-=dt;const p=q.g.pos
 function stepGloom(dt,t){
   const on=HR()?1:0;gloom+=(on-gloom)*Math.min(1,dt*2.2);if(Math.abs(on-gloom)<.004)gloom=on;const k=1-gloom;
   lit+=((mode==='play'&&S.out>0?0:1)-lit)*Math.min(1,dt*(calm?3:9));flameM.visible=lit>.3;
-  moon.intensity=1.55*(1-Math.max(0,deep))*(1-.9*gloom);hemi.intensity=(mapId?.6:.3)*(1-.82*gloom);dimU[0].setScalar(1-(mapId?.9:.84)*gloom);uDk.value=1-.86*gloom;
+  moon.intensity=1.55*(1-Math.max(0,deep))*(1-(mapId?.965:.9)*gloom);hemi.intensity=(mapId?.6:.3)*(1-(mapId?.95:.82)*gloom);dimU[0].setScalar(1-(mapId?.955:.84)*gloom);uDk.value=1-(mapId?.92:.86)*gloom;
   if(k===1&&torchL[1].distance!==15){torchL[1].distance=15;torchL[1].decay=1.7}}
 const _ln=V();
 function lantern(l,t){ // the light you carry. it shivers when something you have not seen is close
@@ -2222,7 +2222,7 @@ function lantern(l,t){ // the light you carry. it shivers when something you hav
 function stepWorld(dt,t){
   {const d=M().dens*(mode==='play'&&S.event==='fog'?5:1+(mode==='play'?S.wx*4.2:0)),c=C.setHex(mode==='play'&&S.event==='blood'?0x8a0c10:mode==='play'&&S.wx>.4?0x5f7890:!mapId&&cam.position.y<-1?0x0c2228:M().fog);if(HR())c.setHex(mapId?0x05080e:0x0a0406);scene.fog.density+=((HR()?Math.min(.1,.05+(d-M().dens)*.45):d)-scene.fog.density)*Math.min(1,dt*(HR()?2:.8));scene.fog.color.lerp(c,Math.min(1,dt*.8));const red=mode==='play'&&S.event==='blood';moon.color.lerp(C.setHex(red?0xff2412:M().moon),Math.min(1,dt*.8));hemi.color.lerp(C.setHex(red?0xc01a14:M().sky),Math.min(1,dt*.8));uRed.value+=((red?1:0)-uRed.value)*Math.min(1,dt*.8)}
   stepParticles(dt);for(const l of flashL)l.intensity*=Math.exp(-dt*9);uT.value=t;
-  const b0=shots[shots.length-1]||rifts[0]&&{p:rifts[0].g.position,col:0xff5fc4};if(b0){boltL.position.copy(b0.p);boltL.color.setHex(b0.col);boltL.intensity=b0.id==='bolt'?2:3.6}else boltL.intensity*=Math.exp(-dt*12);
+  const b0=shots[shots.length-1]||rifts[0]&&{p:rifts[0].g.position,col:0xff5fc4};if(b0){boltL.position.copy(b0.p);boltL.color.setHex(b0.col);boltL.intensity=(b0.id==='bolt'?2:3.6)*(1+.7*gloom)}else boltL.intensity*=Math.exp(-dt*12);
   for(const k of smokes)if(k.t>0){k.t-=dt;const f=1-k.t/k.T;k.s.position.addScaledVector(k.v,dt*(1-f*.6));k.s.scale.setScalar(k.g*(.5+f*1.5));k.s.material.opacity=k.o*Math.min(1,f*8)*(1-f);if(k.t<=0)k.s.visible=false}
   for(const k of marks)if(k.t>0){k.t-=dt;k.m.material.opacity=Math.min(.85,k.t/4);if(k.t<=0)k.m.visible=false}
   for(const k of mists){k.s.visible=!!Q.mist&&eco<2;k.s.position.x=k.x+Math.sin(t*.09+k.ph)*2.5;k.s.position.z=k.z+Math.cos(t*.07+k.ph)*2;const d=k.s.position.distanceTo(cam.position);k.s.material.opacity=k.o*clamp((d-3)/7,0,1)}
@@ -2269,10 +2269,10 @@ const openView=(x,z)=>{for(let k=.08;k<.97;k+=.05)if(blocksShot(P.pos.x+(x-P.pos
 function spotAt(a,lo,hi,see=true){for(let i=0;i<24;i++){const q=a+rnd(-.45,.45),d=rnd(lo,hi),x=P.pos.x-Math.sin(q)*d,z=P.pos.z-Math.cos(q)*d;if(!solidAt(x,z,P.fy)&&Math.abs(groundAt(x,z)-P.fy)<.7&&(!see||clearLine(x,z,P.pos.x,P.pos.z)&&openView(x,z))&&!zeds.some(e=>!e.dead&&Math.hypot(e.pos.x-x,e.pos.z-z)<1.5))return[x,z]}return null}
 const behindAt=(a,d)=>({x:P.pos.x-Math.sin(a)*d,z:P.pos.z-Math.cos(a)*d});
 const SCARES={
-  out(){S.out=rnd(2,3.2);S.outA=true;play('gust',{v:.55,rate:.7,wet:.5});play('whisper',{v:.4,at:.7,pan:rnd(-.7,.7),wet:.8});return true},
-  behind(){const a=P.yaw+Math.PI+rnd(-.4,.4);for(let i=0;i<5;i++)play(mapId?'snow':'stone',{p:behindAt(a,6.5-i*1.15),v:.55,rate:.8,at:i*.46,gap:0,wet:.35});play('whisper',{p:behindAt(a,1),v:.5,at:2.5,wet:.6});if(Math.random()<.5){const s=spotAt(a,4,6);if(s)raiseGhost(...s,'wait',9)}return true},
-  figure(){const s=spotAt(P.yaw,6.5,9.5);if(!s)return false;raiseGhost(...s,'figure',10);play('creak',{v:.25,rate:.5,wet:.8});return true},
-  knock(){const w=wins.filter(q=>q.m===mapId&&q.pos.distanceTo(P.pos)<18).sort((a,b)=>a.pos.distanceTo(P.pos)-b.pos.distanceTo(P.pos))[0];if(!w)return false;for(const[t,v]of[[0,.7],[.34,.75],[.68,.8],[1.9,1]])play(t>1?'smash':'thud',{p:w.pos,v,at:t,gap:0,wet:.5});return true},
+  out(){S.out=rnd(2,3.2);S.outA=true;play('gust',{v:.8,rate:.7,wet:.5});play('whisper',{v:.65,at:.7,pan:rnd(-.7,.7),wet:.8});return true},
+  behind(){const a=P.yaw+Math.PI+rnd(-.4,.4);for(let i=0;i<5;i++)play(mapId?'snow':'stone',{p:behindAt(a,6.5-i*1.15),v:.85+i*.22,rate:.8,at:i*.46,gap:0,wet:.35});play('whisper',{p:behindAt(a,.8),v:1.15,at:2.5,wet:.5,gap:0});if(Math.random()<.5){const s=spotAt(a,4,6);if(s)raiseGhost(...s,'wait',9)}return true},
+  figure(){const s=spotAt(P.yaw,6.5,9.5);if(!s)return false;raiseGhost(...s,'figure',10);play('creak',{v:.6,rate:.5,wet:.8});return true},
+  knock(){const w=wins.filter(q=>q.m===mapId&&q.pos.distanceTo(P.pos)<18).sort((a,b)=>a.pos.distanceTo(P.pos)-b.pos.distanceTo(P.pos))[0];if(!w)return false;for(const[t,v]of[[0,1.7],[.34,1.9],[.68,2.1],[2.1,2.2]]){play(t>1?'smash':'thud',{p:w.pos,v,at:t,gap:0,wet:.5,roll:.07});if(t<1)play('plank',{p:w.pos,v:v*.8,rate:.6,at:t,gap:0,wet:.4,roll:.07})}return true},
   hush(){S.hush=7;return true}};
 function stepDread(dt){
   if(!S.hor)return;S.out=Math.max(0,(S.out||0)-dt);S.hush=Math.max(0,(S.hush||0)-dt);S.jump=(S.jump??70)-dt;
@@ -2280,12 +2280,13 @@ function stepDread(dt){
   let nd=99,hid=0;for(const z of zeds)if(!z.dead&&!(z.rise>0)){const d=z.pos.distanceTo(P.pos);nd=Math.min(nd,d);if(d<9&&!inSight(z.pos.x,z.pos.z))hid=Math.max(hid,1-d/9)}
   S.fear=(S.fear||0)+(hid-(S.fear||0))*Math.min(1,dt*4);
   if((nd<9||S.hush>0)&&S.hp>=maxHp()*.35&&!S.down&&(S.hb2=(S.hb2||0)-dt)<0){const k=S.hush>0?.4:nd/9;S.hb2=.62+k*.6;play('heart',{v:.7-.4*k,wet:0,vary:.02})}
-  if(S.outA&&S.out<=0&&!S.down){S.outA=false;play('ember',{v:.25});const s=S.jump<0&&Math.random()<.6&&spotAt(P.yaw,1.7,2.5);if(s){raiseGhost(...s,'jump',.55);S.jump=rnd(80,130);play('screech',{v:.85,rate:.9,wet:.5});if(!calm)S.shake=.3}}
+  if(S.outA&&S.out<=0&&!S.down){S.outA=false;play('ember',{v:.25});const s=S.jump<0&&nd>4&&Math.random()<.6&&spotAt(P.yaw,1.7,2.5);if(s){raiseGhost(...s,'jump',.55);S.jump=rnd(80,130);play('screech',{v:.85,rate:.9,wet:.5});if(!calm)S.shake=.3}}
   if(ghost){const q=ghost,z=q.z,d=Math.hypot(z.pos.x-P.pos.x,z.pos.z-P.pos.z);q.t+=dt;z.stun=99;z.yaw=Math.atan2(P.pos.x-z.pos.x,P.pos.z-z.pos.z);if(q.kind==='jump')z.jo=1.2;stepZed(z,dt);
     if(!q.end){const seen=inSight(z.pos.x,z.pos.z);if(q.kind==='wait'&&seen&&!q.s){q.s=q.t;play('thud',{v:.5,wet:.6});play('screech',{p:z.pos,v:.35,rate:.6,wet:.7})}
       if(q.t>q.life||q.s&&q.t-q.s>.7||q.kind==='figure'&&(d<4.5||!seen&&q.t>2.5)||shots.some(s=>Math.hypot(s.p.x-z.pos.x,s.p.z-z.pos.z)<1.2)){q.end=.001;if(q.kind!=='jump')play('whisper',{p:z.pos,v:.45,wet:.8,rate:.8})}}
     else{q.end+=dt;z.fx.dis.value=Math.min(1,q.end*2.4);if(q.end>.45)layGhost()}}
-  if(!S.down&&(S.dr-=dt)<0){const l=Object.keys(SCARES).filter(k=>k!==S.drL&&!(k==='out'&&(S.boss||S.hounds)));for(let i=0;i<4;i++){const k=pick(l);if(SCARES[k]()){S.drL=k;break}}S.dr=rnd(20,42)}
+  let busy=0;for(const z of zeds)if(!z.dead&&z.pos.distanceTo(P.pos)<7)busy++;
+  if(!S.down&&(S.dr-=dt*(busy>2?0:busy||S.gap<=0?1:1.35))<0){const l=Object.keys(SCARES).filter(k=>k!==S.drL&&!(k==='out'&&(S.boss||S.hounds)));for(let i=0;i<4;i++){const k=pick(l);if(SCARES[k]()){S.drL=k;break}}S.dr=rnd(20,42)}
 }
 // no tune here: long low notes far apart, and things you cannot place
 function dreadAir(dt){const v=$('mus').value/100;if(!AC)return;if(S.hush>0){windG.gain.setTargetAtTime(.002,AC.currentTime,.3);return}

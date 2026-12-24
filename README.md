@@ -32,8 +32,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `n.py` | Polish: stone, fur and the wraith's face, quick loading, no stall when an enemy first appears, near sounds first |
 | `o.py` | Polish: the same picture for less work on phones, and easing the resolution back only when it helps |
 | `p.py` | Horror: the question on the opening screen, the dark, the dead that move when you look away, the scares |
+| `q.py` | Horror, second pass: louder scares, a darker Winterhold, fairer lines of sight, better timing |
 
-To add something, write a `q.py` and add `q` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write an `r.py` and add `r` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -61,6 +62,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node frame.js new 0   # cost of a phone-sized frame; GAME=other.html to compare builds
     node ease.js          # does the picture ease back only when it helps?
     node horror.js check  # Horror's rules; or: film <prefix> <world>, title <prefix>
+    node glare.js 0       # Horror: is any spot bleached by your own light, or too dark to read
     HOR=1 node human.js x # how far the test player gets in Horror
     node walls.js 0       # does anything end up inside a wall?
     SEED=5 node ...       # the same random numbers every load, for like-for-like pictures
