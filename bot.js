@@ -1,6 +1,6 @@
 const open=require('./lib').open;const mode=process.argv[2];
-(async()=>{const{b,p}=await open();const out=await p.evaluate(mode=>{window.__test=1;window.__sim=1;const g=gravewick,log=[];g.setQuality('low');if(g.setMap)g.setMap(mode==='keep'?1:0);g.start();
- const S=()=>g.S;S().staff=3;S().slots=[{id:'bolt',tier:3},{id:mode==='yard'?'chain':'barrage',tier:3}];S().cur=1;S().perks=['stone','quick','swift','well'];if(mode==='yard'||mode==='keep')g.doors.forEach(d=>g.openDoor(d,true));
+(async()=>{const{b,p}=await open();const out=await p.evaluate(mode=>{window.__test=1;window.__sim=1;const g=gravewick,log=[];g.setQuality('low');if(g.setMap)g.setMap(mode==='keep'?1:0);if(mode==='horror'&&g.setDread)g.setDread(1);g.start();
+ const S=()=>g.S;S().staff=3;S().slots=[{id:'bolt',tier:3},{id:mode==='yard'?'chain':'barrage',tier:3}];S().cur=1;S().perks=['stone','quick','swift','well'];if(mode!=='late')g.doors.forEach(d=>g.openDoor(d,true));
  if(mode==='late')S().round=11;
  let last=0,since=0,nan=0,out=0;const st=performance.now();let s=0;
  for(;s<3000&&g.mode!=='over'&&performance.now()-st<30000;s++){if(g.mode==='relic')g.pickRelic(window.noRel?undefined:g.S.offer[Math.random()*g.S.offer.length|0]);if(g.mode==='win')document.getElementById('stay').click();S().hp=200;S().freeCast=9;

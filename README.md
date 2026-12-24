@@ -31,8 +31,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `m.py` | Sound remade, using `w/sound.js`: every voice, blow and spell synthesised, with echo and distance |
 | `n.py` | Polish: stone, fur and the wraith's face, quick loading, no stall when an enemy first appears, near sounds first |
 | `o.py` | Polish: the same picture for less work on phones, and easing the resolution back only when it helps |
+| `p.py` | Horror: the question on the opening screen, the dark, the dead that move when you look away, the scares |
 
-To add something, write a `p.py` and add `p` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `q.py` and add `q` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -59,6 +60,8 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node stutter.js 0     # does the first of each enemy stall the picture? (1 for Winterhold)
     node frame.js new 0   # cost of a phone-sized frame; GAME=other.html to compare builds
     node ease.js          # does the picture ease back only when it helps?
+    node horror.js check  # Horror's rules; or: film <prefix> <world>, title <prefix>
+    HOR=1 node human.js x # how far the test player gets in Horror
     node walls.js 0       # does anything end up inside a wall?
     SEED=5 node ...       # the same random numbers every load, for like-for-like pictures
     bash w/dupes.sh       # finds two functions sharing a name

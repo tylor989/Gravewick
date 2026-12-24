@@ -1,6 +1,6 @@
 const open=require('./lib').open;const m=process.argv[2];
 (async()=>{const{b,p}=await open(m==='desk'?{}:{hasTouch:true,isMobile:true,viewport:m==='port'?{width:390,height:844}:{width:844,height:390}});
- await p.addInitScript(()=>{});await p.evaluate(()=>{window.__test=1;const A=window.AudioContext;window.AudioContext=class extends A{constructor(){super();window.ac=this}};gravewick.setQuality('low')});
+ await p.addInitScript(()=>{});await p.evaluate(()=>{window.__test=1;const A=window.AudioContext;window.AudioContext=class extends A{constructor(){super();window.ac=this}};gravewick.setQuality('low');gravewick.setDread(0)});
  await p.screenshot({path:m+'-title.png'});await p.evaluate(()=>document.getElementById('play').click());
  await p.evaluate(()=>{const g=gravewick;window.__sim=1;for(let i=0;i<150;i++)g.tick(1/30);g.S.hp=1e6;g.S.slots=[{id:'ember',tier:0},{id:'bolt',tier:0}];g.S.staff=1;g.swap(0);for(let i=0;i<4;i++){const z=g.spawnZed('zed',g.wins[0]);z.state='chase';z.pos.set(31+i*1.5,0,36)}g.tick(1/30);window.__sim=0});
  await p.waitForTimeout(1500);await p.screenshot({path:m+'-play.png'});
