@@ -30,8 +30,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `l.py` | The dead remade: anatomy, skin, cloth and blood, bending spines, moving jaws, wounds, and a faster sculptor |
 | `m.py` | Sound remade, using `w/sound.js`: every voice, blow and spell synthesised, with echo and distance |
 | `n.py` | Polish: stone, fur and the wraith's face, quick loading, no stall when an enemy first appears, near sounds first |
+| `o.py` | Polish: the same picture for less work on phones, and easing the resolution back only when it helps |
 
-To add something, write an `o.py` and add `o` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `p.py` and add `p` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -56,6 +57,10 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node sound.js bank    # every sound: silent, broken or clipped takes
     node sound.js mix     # a busy fight, listening for clipping
     node stutter.js 0     # does the first of each enemy stall the picture? (1 for Winterhold)
+    node frame.js new 0   # cost of a phone-sized frame; GAME=other.html to compare builds
+    node ease.js          # does the picture ease back only when it helps?
+    node walls.js 0       # does anything end up inside a wall?
+    SEED=5 node ...       # the same random numbers every load, for like-for-like pictures
     bash w/dupes.sh       # finds two functions sharing a name
     node human.js x 0 0   # difficulty: rounds a simple bot survives (last number is the map)
 
