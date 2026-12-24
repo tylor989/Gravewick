@@ -79,6 +79,11 @@ input[type=range]{width:100%;accent-color:var(--wisp)}input[type=checkbox]{width
 #shop h3{font:400 34px/1 "Pirata One",Georgia,serif;margin:8px 0 0}.ups em{flex:none;font-style:normal;font-weight:800;color:#ffd34d}.ups .done{background:#1d3a36}.ups .done em{color:#9dffcf}
 .padfocus{outline:3px solid var(--wisp)!important;outline-offset:3px}
 #tiny,#timers{white-space:pre}
+/* touch: tips and banners share the empty strip above the horizon, one at a time */
+.touching #toast{background:rgba(20,8,12,.5);text-shadow:0 1px 2px #000,0 0 6px #1b0a0e;font-size:15px;line-height:1.25;padding:5px 12px}.touching .banner{text-shadow:0 1px 2px #000,0 0 7px #1b0a0e}
+@media (orientation:portrait){.touching #toast{top:232px;max-width:92vw}.touching .banner{top:232px}.touching .banner b{font-size:34px}.touching .banner span{font-size:16px}.touching #boss:not([hidden])~#toast,.touching #boss:not([hidden])~.banner{top:268px}}
+@media (orientation:landscape){.touching #toast{top:8px;left:184px;right:262px;width:fit-content;max-width:none;margin:0 auto;transform:none}.touching .banner{top:8px;left:184px;right:262px;padding:0}.touching .banner b{font-size:clamp(26px,4vw,40px)}.touching .banner span{display:block;font-size:15px;line-height:1.2}.touching #boss:not([hidden])~#toast,.touching #boss:not([hidden])~.banner{top:50px}}
+@media (orientation:landscape) and (max-width:760px){.touching #toast,.touching .banner span{font-size:13px}}
 .hp{position:relative;width:min(230px,38vw);height:22px;margin-bottom:10px;background:#000a;border-radius:3px;overflow:hidden}
 .hp i{position:absolute;inset:0;background:var(--blood);transform-origin:left}.hp b{position:relative;display:block;padding-left:8px;font:800 16px/22px "Alegreya Sans",sans-serif;color:#fff}
 .hp.low{box-shadow:0 0 0 2px #fff}.touching .hp{width:min(150px,28vw);margin-bottom:6px}.saved{font-size:16px!important}
@@ -302,7 +307,7 @@ function drawChals(){let n=0;for(const k in CHALS){const c=CHALS[k],d=didChal(k)
 drawChals();
 // one line of text for tips and challenges; they queue up
 const toasts=[];let toastT=0;function toast(t,s=4){if(toasts.length<4)toasts.push([t,s])}
-function stepToast(dt){if(toastT>0){toastT-=dt;if(toastT<.35)$('toast').classList.remove('on');return}if(toasts.length){const[t,s]=toasts.shift();$('toast').textContent=t;$('toast').classList.add('on');toastT=s}}
+function stepToast(dt){if(touch){const up=$('banner').classList.contains('on');if(up){$('toast').classList.remove('on');return}if(toastT>.35)$('toast').classList.add('on')}if(toastT>0){toastT-=dt;if(toastT<.35)$('toast').classList.remove('on');return}if(toasts.length){const[t,s]=toasts.shift();$('toast').textContent=t;$('toast').classList.add('on');toastT=s}}
 // tips: each is shown once ever, when it first matters
 const seen=store.get('tips',{}),btn=(k,t,p)=>padOn?padName(p):touch?t:k;
 function tip1(k,t){if(seen[k])return;seen[k]=1;store.set('tips',seen);toast(t,5.5)}
@@ -1887,7 +1892,7 @@ const boot=d=>{const run=[d?.run,store.get('run',null)].find(goodRun);if(!run)re
   p.onclick=()=>{p.textContent=`Erase round ${run.s.round} and start over`;p.onclick=()=>{done();store.set('run',null);start()}}};
 wins.forEach(drawPlanks);S=fresh();$('play').disabled=false;setMap(store.get('map',0)?1:0);show('title');requestAnimationFrame(frame);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
-window.gravewick={below,chest,rayZeds,sarcs,rope,openSarc,startToll,get flamesUp(){return flamesUp},fires,startStorm,setFire,icicle,here,groundAt,cellH,fh,icy,walk,clearLine,blocksShot,pushOut,tall,EVENTS,eventFor,scene,setMap,get mapId(){return mapId},MAPS,WORLDS,kind,roomOf,GW,spike,CHALS,didChal,kindFor,get curses(){return curses},shockwave,kill,get meta(){return meta},souls,soulsFor,UPS,sync,get maxHp(){return maxHp()},get maxMana(){return maxMana()},get S(){return S},P,get zeds(){return zeds},get mode(){return mode},get near(){return near},get shots(){return shots},doors,wins,uses,skulls,caul,keys,flow,tick,start,spawnZed,cast,use,rune,blink,melee,learn,openDoor,nextRound,dropItem,takeDrop,hurt,set casting(v){casting=v},SPELLS,PERKS,STAFF,RARITY,brew,castLeft,swap,get fxs(){return fxs},get lure(){return lure},set lefting(v){lefting=v},get lefting(){return lefting},info:R.info,solidAt,overlapOf,R,cam,present,get scl(){return scl},get eco(){return eco},set eco(v){eco=v},setQuality,smoke,loadLog:load.log,loadMs:Math.round(performance.now()-t0)};
+window.gravewick={banner,toast,below,chest,rayZeds,sarcs,rope,openSarc,startToll,get flamesUp(){return flamesUp},fires,startStorm,setFire,icicle,here,groundAt,cellH,fh,icy,walk,clearLine,blocksShot,pushOut,tall,EVENTS,eventFor,scene,setMap,get mapId(){return mapId},MAPS,WORLDS,kind,roomOf,GW,spike,CHALS,didChal,kindFor,get curses(){return curses},shockwave,kill,get meta(){return meta},souls,soulsFor,UPS,sync,get maxHp(){return maxHp()},get maxMana(){return maxMana()},get S(){return S},P,get zeds(){return zeds},get mode(){return mode},get near(){return near},get shots(){return shots},doors,wins,uses,skulls,caul,keys,flow,tick,start,spawnZed,cast,use,rune,blink,melee,learn,openDoor,nextRound,dropItem,takeDrop,hurt,set casting(v){casting=v},SPELLS,PERKS,STAFF,RARITY,brew,castLeft,swap,get fxs(){return fxs},get lure(){return lure},set lefting(v){lefting=v},get lefting(){return lefting},info:R.info,solidAt,overlapOf,R,cam,present,get scl(){return scl},get eco(){return eco},set eco(v){eco=v},setQuality,smoke,loadLog:load.log,loadMs:Math.round(performance.now()-t0)};
 })().catch(e=>{console.error(e);document.getElementById('play').textContent='Could not start: this browser may not support 3D'});
 </script>
 </body>
