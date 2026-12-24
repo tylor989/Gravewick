@@ -1,0 +1,4 @@
+w/_all.py
+node_modules/
+*.png
+__pycache__/

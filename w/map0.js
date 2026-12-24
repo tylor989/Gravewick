@@ -1,0 +1,2 @@
+// ascii of map 0 with uses
+const open=require('../lib').open;(async()=>{const{b,p}=await open();console.log(await p.evaluate(()=>{const g=gravewick,o=[];g.setMap(0);const c='?.DWFP123456';const m=[];for(let z=0;z<37;z++){let l='';for(let x=0;x<48;x++){const k=g.kind[z*g.GW+x];l+=k}m.push(String(z).padStart(2)+' '+l)}return m.join('\n')+'\n'+g.uses.filter(u=>u.pos.x<94).map(u=>u.type+':'+(u.id||'')+'@'+(u.pos.x/2).toFixed(1)+','+(u.pos.z/2).toFixed(1)).join(' ')}));await b.close()})();

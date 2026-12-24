@@ -1,0 +1,7 @@
+const open=require('../lib').open;(async()=>{const{b,p}=await open();console.log('climb',JSON.stringify(await p.evaluate(()=>{window.__test=1;window.__sim=1;const g=gravewick,P=g.P,o={};g.setQuality('low');g.setMap(0);g.start();g.S.gap=1e9;g.S.safe=1e9;g.S.time=99;g.doors.forEach(d=>g.openDoor(d,true));
+// every raised cell must be walkable to from the start by cells, and an enemy put anywhere must reach a player anywhere
+const cells=[];for(let x=0;x<48;x++)for(let z=0;z<37;z++){const X=(x+.5)*2,Z=(z+.5)*2,y=g.groundAt(X,Z);if(!g.solidAt(X,Z,y)&&g.uses.some(u=>Math.hypot(u.pos.x-X,u.pos.z-Z)<14))cells.push([X,Z,y])}
+const hi=cells.filter(c=>Math.abs(c[2])>1),lo=cells.filter(c=>c[2]<.1);o.cells=[lo.length,hi.length];let fail=[],n=0;const pick=a=>a[Math.random()*a.length|0];
+for(let k=0;k<30;k++){const a=k%2?pick(hi):pick(lo),c=k%2?pick(lo):pick(hi);P.pos.x=a[0];P.pos.z=a[1];P.fy=a[2];g.zeds.slice().forEach(z=>z.dead=9);g.tick(1/30);const z=g.spawnZed('zed');z.state='chase';z.rise=0;z.pos.set(...[c[0],c[2],c[1]]);z.speed=5;let t=0,ok=false;for(;t<60*30;t++){g.S.safe=9;g.tick(1/30);if(Math.hypot(z.pos.x-P.pos.x,z.pos.z-P.pos.z)<1.6&&Math.abs(z.pos.y-P.fy)<1){ok=true;break}}n++;if(!ok)fail.push([a.map(v=>+v.toFixed(1)),[z.pos.x,z.pos.z,z.pos.y].map(v=>+v.toFixed(1)),z.type])}
+o.chases=n;o.fail=fail;
+return o})));await b.close()})().catch(e=>{console.log('climb FAIL',e.message.slice(0,700));process.exit(1)});

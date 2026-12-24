@@ -1,0 +1,23 @@
+const open=require('./lib').open;const w=process.argv[2];(async()=>{const mob=w==='phone';const{b,p}=await open(mob?{hasTouch:true,isMobile:true,viewport:{width:844,height:390}}:{});
+const out=await p.evaluate(w=>{window.__test=1;window.__sim=1;const g=gravewick,o={},$=i=>document.getElementById(i);g.setQuality('low');
+const mk=id=>({id,index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))});let G=null;navigator.getGamepads=()=>[G,null];
+const t=(n=1)=>{for(let i=0;i<n;i++)g.tick(1/30)},b=(i,v=true)=>{G.buttons[i]={pressed:v,value:+v}},tap=i=>{b(i);t();b(i,false);t()},foc=()=>document.querySelector('.padfocus')?.id;
+G=mk(w==='sony'?'DualSense Wireless Controller (Vendor: 054c)':'Xbox Wireless Controller');t(3);o.idleKeys=$('keys').innerText.includes('WASD')||$('keys').innerText.includes('Left thumb');
+t(6);t(9);b(3);t();b(3,false);t(8);o.focus=foc();o.keys=$('keys').textContent.slice(0,130);tap(0);o.started=g.mode;o.noBlink=g.S.blink<=0;
+g.S.gap=1e9;g.S.safe=1e9;const z0=g.P.pos.z;G.axes[1]=-1;t(30);o.walk=+(z0-g.P.pos.z).toFixed(1);tap(10);const z1=g.P.pos.z;t(30);o.run=+(z1-g.P.pos.z).toFixed(1);G.axes[1]=0;t(10);
+G.axes=[.1,.1,.1,.1];const a=[g.P.pos.x,g.P.pos.z,g.P.yaw];t(30);o.drift=[g.P.pos.x-a[0],g.P.pos.z-a[1],g.P.yaw-a[2]].map(v=>+v.toFixed(2));
+G.axes=[0,0,1,0];const y=g.P.yaw;t(30);o.lookRight=+(y-g.P.yaw).toFixed(2);G.axes=[0,0,0,-1];t(6);o.lookUp=g.P.pitch>0;G.axes=[0,0,0,0];
+b(7);t(5);o.cast=g.S.mana<100;b(7,false);t(3);const m=g.S.mana;t(1);o.stopsCast=g.S.mana>=m;
+const r=g.S.runes;tap(5);o.rune=r-g.S.runes;tap(1);o.strike=g.S.melee>0;tap(0);o.blink=g.S.blink>0;
+g.learn('ember');const c=g.S.cur;tap(3);o.swap=c!==g.S.cur;tap(14);o.back=c===g.S.cur;const mm=g.S.mana=60;b(6);t(2);b(6,false);o.left=g.S.mana<mm;
+g.S.mana=10;b(4);t(30);b(4,false);t();o.refill=Math.round(g.S.mana);
+const u=g.wins[0];u.planks=1;g.P.pos.set(u.pos.x,1.65,u.pos.z-2);g.P.yaw=Math.PI;t(2);o.prompt=$('prompt').textContent;b(2);t(60);b(2,false);t();o.mended=u.planks;
+o.touchHidden=$('touch').hidden;o.assistShown=!$('assistrow').hidden;
+tap(9);t(8);o.paused=g.mode;o.pf=foc();tap(12);o.pu=foc();const as=$('assist').checked;tap(0);o.assistToggled=as!==$('assist').checked;tap(0);
+tap(12);o.sel=foc();const v0=(tap(12),$('vol').value);tap(14);o.vol=[v0,$('vol').value];tap(1);o.resumed=g.mode;
+G=null;t(2);o.unplug=g.mode;o.reverted=!$('keys').textContent.includes('Left stick');
+G=mk('x');b(3);t();b(3,false);t(8);tap(9);o.replug=g.mode;
+g.S.safe=0;g.S.perks=[];g.S.hp=1;const q=g.spawnZed('zed',g.wins[0]);q.state='chase';q.pos.set(g.P.pos.x,0,g.P.pos.z-1);let n=0;while(g.mode==='play'&&n++<300){b(0,n%2>0);t()}for(let i=0;i<8;i++)tap(0);o.over=g.mode;t(20);tap(0);o.again=g.mode;return o},w);
+console.log(w,JSON.stringify(out));
+if(w!=='sony'){await p.evaluate(()=>{const g=gravewick;for(let i=0;i<30;i++)g.tick(1/30);const G=navigator.getGamepads()[0];G.buttons[9]={pressed:true,value:1};g.tick(1/30);G.buttons[9]={pressed:false,value:0};for(let i=0;i<8;i++)g.tick(1/30);window.__sim=0});await p.waitForTimeout(1200);await p.screenshot({path:'pad-'+w+'.png'})}
+await b.close()})().catch(e=>{console.log(w,'FAIL',e.message.slice(0,400));process.exit(1)});

@@ -1,0 +1,11 @@
+const open=require('./lib').open;(async()=>{const{b,p}=await open();console.log('feat',JSON.stringify(await p.evaluate(()=>{window.__test=1;window.__sim=1;const g=gravewick,$=i=>document.getElementById(i),o={load:g.loadMs};g.setQuality('low');const run=(s,f)=>{for(let i=0;i<s*30;i++){f&&f();g.tick(1/30)}};
+const put=(t,x,z)=>{const q=g.spawnZed(t,t==='boss'?undefined:g.wins[0]);q.state='chase';q.pos.set(x,0,z);return q};const fresh=()=>{g.start();g.S.gap=1e9;g.S.time=99};
+fresh();let c=put('caster',33,33),shots=0,minD=9;run(9,()=>{shots=Math.max(shots,g.curses.length);minD=Math.min(minD,Math.hypot(c.pos.x-g.P.pos.x,c.pos.z-g.P.pos.z))});o.caster={shots,hp:g.S.hp|0,minD:+minD.toFixed(1),bare:g.S.bareRound};
+fresh();let bl=put('bloat',33,38);for(let i=0;i<4;i++)put('zed',32+i,37).hp=5;g.tick(.01);g.kill(bl);run(1);o.burst={hp:g.S.hp,kills:g.S.kills,chal:g.didChal('burst')};
+fresh();bl=put('bloat',33,39);run(4);o.bloatSelf={hp:g.S.hp|0,dead:!!bl.dead};
+fresh();g.P.pos.set(33,1.65,42);let bo=put('boss',33,32);bo.speed=0;const seen={};let lost=0,h=g.S.hp;run(25,()=>{if(bo.what)seen[bo.what]=1;g.S.hp=Math.max(g.S.hp,60);if(g.S.hp<h)lost+=h-g.S.hp;h=g.S.hp});o.boss={seen,lost:lost|0,hp:bo.max,bar:$('boss').hidden};
+fresh();g.S.safe=0;bo=put('boss',33,32);bo.cool=99;bo.speed=0;g.shockwave(bo);let blinked=0;run(1.5,()=>{});o.waveHit=100-g.S.hp;
+fresh();g.S.round=14;g.nextRound();o.b15=[g.S.boss,g.S.hounds,g.S.toSpawn,$('banner').textContent];run(5);const B=g.zeds.find(z=>z.type==='boss');o.spawned=!!B;o.bar=!$('boss').hidden;g.S.safe=1e9;g.hurt(B,1e9);o.cap=B.hp/B.max;let kt=0;while(!B.dead&&kt<9000){g.hurt(B,1e9);g.tick(1/30);kt++}o.fastestKill=(kt/30).toFixed(0);run(5);o.win=g.mode;$('stay').click();o.stay=g.mode;const s0=g.souls();$('quit').click();o.paid=g.S.paid;o.head=$('overh').textContent;
+fresh();g.S.toSpawn=0;g.S.gap=0;g.S.round=3;g.S.hp=100;g.nextRound();g.S.round=4;g.nextRound();o.untouched=g.didChal('bare');
+g.start();g.S.gap=1e9;run(8);o.tip=$('toast').textContent;o.done=Object.keys(g.CHALS).filter(g.didChal);
+const k={};for(let r of[3,5,7,12])k[r]=(()=>{const n={};for(let i=0;i<2000;i++){const t=g.kindFor(r);n[t]=(n[t]||0)+1}return n})();o.mix=k;return o})));await b.close()})().catch(e=>{console.log('feat FAIL',e.message.slice(0,700));process.exit(1)});

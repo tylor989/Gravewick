@@ -1,0 +1,41 @@
+# Gravewick
+
+A first-person 3D wave-survival game in one HTML file. You are the last wizard inside: hold the windows, spend essence on spells and doors, and see how many rounds you last. There are two maps, the Abbey and Winterhold, with a boss at round 15.
+
+## Play
+
+Open `index.html` in a browser. It needs an internet connection the first time, to load Three.js r128 from a CDN. It works with keyboard and mouse, touch, or a game controller.
+
+Upgrades and saved runs are kept in the browser. Syncing them to an account only works when the game runs as a Claude artifact.
+
+## Build
+
+`index.html` is generated, so don't edit it by hand: the next build overwrites it. It is made from `v9.html` plus a series of scripts in `w/`, each replacing exact pieces of text.
+
+    bash w/build.sh
+
+| Script | Adds |
+| --- | --- |
+| `a.py` | Floor heights and Winterhold's layout |
+| `b.py` | Winterhold's look |
+| `c.py` | Winterhold's creatures, king, blizzard and spells |
+| `d.py` | Funeral bell, Abbey-only spells, well, runestones and smithy |
+| `e.py` | Abbey bell tower, long stair and crypt |
+| `f.py` | Gargoyles, wraiths and the stronger great bell |
+
+To add something, write a `g.py` and add `g` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+
+## Test
+
+Tests need Node and Playwright with Chromium (`npm install playwright && npx playwright install chromium`). Run them from the top folder. Most print their results as JSON for you to read, rather than a pass or fail.
+
+    node m2.js check      # everything on both maps can be reached; the Winter King fight
+    node feat.js          # enemies, bosses and challenges
+    node save.js resume   # also: death, corrupt, new
+    node bot.js yard      # long run: nothing stuck, in a wall or NaN
+    node w/climb.js       # enemies chase between heights (climb0.js for the Abbey)
+    node w/new3.js        # bell rope, soul flames, sarcophagi
+    node w/hunt.js        # gargoyles and wraiths
+    node human.js x 0 0   # difficulty: rounds a simple bot survives (last number is the map)
+
+Set `GAME=other.html` to test a different build.
