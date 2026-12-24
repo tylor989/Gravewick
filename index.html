@@ -261,9 +261,9 @@ function brew(){ // roll the rarity first, then a spell of that rarity you are n
 // the staff itself: every spell gains from it, and it is kept when you swap
 const STAFF=[
   {name:'Oak Staff',dmg:1,mana:1,rate:1,slots:2},
-  {name:'Ironbound Staff',cost:4000,dmg:1.4,mana:1,rate:1,slots:3,note:'All spells hit 40% harder, and you can carry three'},
-  {name:'Moonsilver Staff',cost:8000,dmg:1.8,mana:.75,rate:1,slots:3,note:'80% harder in all, and spells cost a quarter less'},
-  {name:'The Gravewick',cost:14000,dmg:2.5,mana:.75,rate:.8,slots:3,note:'Two and a half times the damage, and faster casting'},
+  {name:'Ironbound Staff',cost:4000,dmg:1.4,mana:1,rate:1,slots:3,note:'Spells hit 40% harder, you can carry three, and your strike sweeps wide'},
+  {name:'Moonsilver Staff',cost:8000,dmg:1.8,mana:.75,rate:1,slots:3,note:'80% harder in all, spells cost a quarter less, and every strike throws a blade of moonlight'},
+  {name:'The Gravewick',cost:14000,dmg:2.5,mana:.75,rate:.8,slots:3,note:'Two and a half times the damage, faster casting, and every strike throws three blades'},
 ];
 // permanent upgrades, bought with souls between runs. cost has one price per rank
 const UPS={
@@ -344,6 +344,7 @@ const CHALS={
   bare:{name:'Untouched',say:'Survive round 3 or later without being hit',pay:15},
   heads:{name:'Clean Shots',say:'Get 25 headshot kills in one run',pay:15},
   staff:{name:'Hands On',say:'Finish 10 enemies with staff strikes in one run',pay:10},
+  parry:{name:'Not Today',say:'Turn aside ten blows in one run by striking as they swing',pay:20},
   stone:{name:'Stonebreaker',say:'Make three gargoyles crash into the walls in one run in the Abbey',pay:20},
   bomb:{name:'Well Thrown',say:'Kill 5 enemies with one rune bomb',pay:10},
   burst:{name:'Chain Reaction',say:'Kill 3 enemies with one bursting corpse',pay:15},
@@ -375,6 +376,7 @@ function tip1(k,t){if(seen[k])return;seen[k]=1;store.set('tips',seen);toast(t,5.
 function stepTips(){
   if(S.round===1&&S.time>5)tip1('cast',`Hold ${btn('left click','Cast',7)} to cast. Headshots do double damage and pay more`);
   if(S.mana<maxMana()*.2)tip1('mana',`Hold ${btn('R','Mana',4)} to refill your mana quickly`);
+  if(S.round>1&&zeds.some(z=>z.atk>.5&&!z.dead))tip1('parry',`${padOn?'Press '+padName(1):touch?'Tap Strike':'Press V'} just as an enemy swings to turn the blow aside. It stuns them and gives you mana. Watch for the glint`);
   if(S.hp<maxHp()*.6&&S.hurtT>.5)tip1('heal','Stay out of reach for a few seconds and your health returns');
   if(S.round>1&&S.ess>=750&&!doors.some(d=>d.open))tip1('door','You can afford to open a door. Look for the glowing sigils');
   if(S.ess>=2000&&!S.perks.length)tip1('perk','The glowing bottles are draughts. Each gives you a power for the whole run');
@@ -1286,7 +1288,7 @@ function howDies(z,o){
   let h=DEATHS[via]||(z.burn>0?'ash':'');if(byP)h='fling';if(z.dog&&h&&h!=='fling'&&h!=='ash'&&h!=='shatter')h='';if(!h&&o.head&&!z.dog)h='fold';return h;
 }
 function fell(z,o){ // called once as an enemy dies
-  z.how=howDies(z,o);z.g.rotation.order='YXZ';z.dy=0;z.c0=z.m.color.clone();
+  z.fl=z.par=z.gl0=0;z.how=howDies(z,o);z.g.rotation.order='YXZ';z.dy=0;z.c0=z.m.color.clone();
   if(z.how==='fling'){const p=byP||P.pos;let x=z.pos.x-p.x,q=z.pos.z-p.z;const l=Math.hypot(x,q)||1,k=z.dog?1.15:1;x/=l;q/=l;const v=rnd(5.5,8.5)*k;z.dvx=x*v;z.dvz=q*v;z.dvy=rnd(4.2,6.2);z.spin=rnd(3,7);z.yaw=Math.atan2(-x,-q);z.g.rotation.y=z.yaw;z.bounced=0}
   if(z.how==='shatter'){const c=chest(z),low=Q===QUALITY.low,n=low?6:10;hiss(6500,1400,.35,.3*place(c)[1],2);tone(2400,900,.2,.07,'triangle');puff(c,0xdff4ff,low?24:44,6,.18,.6,8,2);
     const g=new T.Group(),fl=groundAt(z.pos.x,z.pos.z)+.07,l=[];for(let i=0;i<n;i++){const m=new T.Mesh(chunkG,chunkM);m.position.set(z.pos.x+rnd(-.28,.28),z.pos.y+rnd(.25,1.6),z.pos.z+rnd(-.28,.28));m.scale.set(rnd(.1,.24),rnd(.12,.3),rnd(.1,.22));m.rotation.set(rnd(6),rnd(6),rnd(6));g.add(m);l.push([m,rnd(-3,3),rnd(1,4.5),rnd(-3,3),rnd(-9,9),m.scale.clone()])}
@@ -1339,8 +1341,20 @@ function gift(z,o){ // a kill, and the power it sets off
 }
 let shotNow=null;
 function ramp(){const n=gf('beam');if(!n)return 1;S.ramp=S.time-(S.rampAt||-9)<.3?Math.min(1,(S.ramp||0)+.022):0;S.rampAt=S.time;if(S.ramp>.5&&Math.random()<.4)puff(tip(),0xffb040,2,2.5,.14,.3);return 1+S.ramp*(.5+n*.25)}
+// every blow that lands shows on the body: the harder it is, the further they reel
+function reel(z,dmg){
+  if(z.type==='garg'||z.type==='wraith')return;const k=clamp(dmg/z.max*2.2+.12,0,1)*(z.big?.35:1);if(k>(z.fl||0)){z.fl=k;z.fs=Math.random()<.5?-1:1}
+  if(!z.big&&dmg>z.max*.3&&S.time-(z.sg||-9)>1.1){z.sg=S.time;z.stun=Math.max(z.stun,.24)}
+}
+function recoil(z,dt){
+  if(z.type==='garg'||z.type==='wraith'||z.rise>0)return;if(z.g.rotation.order!=='YXZ')z.g.rotation.order='YXZ';z.fl=Math.max(0,(z.fl||0)-dt*3.4);const e=z.fl*z.fl*(3-2*z.fl);
+  z.g.rotation.x=-e*(z.dog?.22:.42)-(z.par>0?.3*Math.min(1,z.par*3):0);z.g.rotation.z=e*(z.fs||1)*.2;if(z.par>0){z.par-=dt;if(!z.dog)for(const a of z.arms)a.rotation.x=-2.5+Math.sin(S.time*14)*.12}
+  // the moment to answer: a glint as the arm goes back
+  if(z.atk>.5&&!z.struck&&!z.gl0&&S.time>=(S.parAt||0)){z.gl0=1;const c=chest(z);c.y+=.88*z.scale;c.x+=(P.pos.x-c.x)*.42;c.z+=(P.pos.z-c.z)*.42;puff(c,0xfff2c0,3,.02,z.big?.5:.32,.36,0);tone(z.big?700:1250,z.big?900:1700,.09,.045*place(c)[1],'triangle',place(c)[0])}
+  if(!(z.atk>0))z.gl0=0;
+}
 function hurt(z,dmg,o={}){
-  if(z.dead)return;if(S.insta>0&&!z.big)dmg=1e9;else if(S.insta>0)dmg*=4;if(o.head)dmg*=2;if(z.frz>0)dmg*=z.type==='boss'?1.25:2;if(z.type==='boss'){dmg=Math.min(dmg,z.bud);z.bud-=dmg}z.hp-=dmg;z.fx.hit.value=1;
+  if(z.dead)return;if(S.insta>0&&!z.big)dmg=1e9;else if(S.insta>0)dmg*=4;if(o.head)dmg*=2;if(z.frz>0)dmg*=z.type==='boss'?1.25:2;if(z.type==='boss'){dmg=Math.min(dmg,z.bud);z.bud-=dmg}z.hp-=dmg;z.fx.hit.value=1;reel(z,dmg);
   if(o.slow)z.slow=Math.max(z.slow,o.slow);
   const cr=$('cross');cr.className='cross '+(o.head?'crit':'hit');S.hitT=.09;
   if(z.hp<=0)kill(z,o);else if(!o.quiet&&S.time-z.pt>.11){z.pt=S.time;earn(10);SND[o.head?'crit':'hit']()}
@@ -1710,9 +1724,19 @@ function blink(){
   puff(P.pos,0x7fe6ff,30,3,.2,.5,0);if(rel('echo'))echo(P.pos.clone());let t=0;while(t<5.5&&clearLine(P.pos.x,P.pos.z,P.pos.x+mx*(t+.25),P.pos.z+mz*(t+.25))&&!solidAt(P.pos.x+mx*(t+.6),P.pos.z+mz*(t+.6),groundAt(P.pos.x+mx*t,P.pos.z+mz*t)))t+=.25;
   P.pos.x+=mx*t;P.pos.z+=mz*t;P.fy=Math.max(P.fy,groundAt(P.pos.x,P.pos.z));P.pos.y=EYE+P.fy;S.blink=has('swift')?2.4:4;S.safe=Math.max(S.safe||0,S.time+.25);SND.blink();puff(P.pos,0x7fe6ff,16,3,.15,.4,0);
 }
-function melee(){if(S.melee>0||S.down)return;via='strike';S.melee=.7;S.kick=2;hiss(900,300,.15,.25);
-  if(rel('salt')){const f=fwd();let n=0;cone(4.2,.3,(z,d,v)=>{n++;hurt(z,(160+S.round*20)*1.6,{melee:true});if(!z.dead)shove(z,v,z.big?4:13)});for(let i=-4;i<=4;i++){const a=i*.16,q=V(f.x*Math.cos(a)-f.z*Math.sin(a),f.y,f.x*Math.sin(a)+f.z*Math.cos(a));puff(P.pos.clone().addScaledVector(q,1.8),0xfff0d0,4,3,.13,.35,1)}if(n){S.shake=Math.max(S.shake,.14);hiss(500,120,.2,.35)}return}
-  const h=rayZeds(P.pos,fwd(),2.3,.35);if(h){hurt(h.z,160+S.round*20,{melee:true});h.z.kx=1;const d=fwd();if(h.z.state==='chase'){h.z.pos.x+=d.x;h.z.pos.z+=d.z}puff(chest(h.z),0xfff0d0,10,4)}}
+const strikeDmg=()=>Math.max(160+S.round*20,roundHp(S.round)*.5)*(1+.1*S.staff);
+function parry(){ // struck just as they swing: the blow is turned aside
+  if(S.time<(S.parAt||0))return;const f=fwd();let n=0;for(const z of[...zeds]){if(z.dead||!(z.atk>.45)||z.struck||z.state!=='chase')continue;const dx=z.pos.x-P.pos.x,dz=z.pos.z-P.pos.z,d=Math.hypot(dx,dz)||1;if(n||d>(z.big?4:2.8)||Math.abs(z.pos.y-P.fy)>1.5||(dx*f.x+dz*f.z)/d<.25)continue;
+    n++;z.atk=0;z.struck=true;z.stun=Math.max(z.stun,z.type==='boss'?.9:z.big?1:1.2);z.par=z.type==='boss'?.9:z.big?1:1.2;z.cool=Math.max(z.cool||0,1);z.fx.hit.value=1;const c=chest(z).lerp(P.pos,.35);puff(c,0xfff2c0,22,6,.13,.35,4);puff(c,0xffb638,10,4,.16,.4,3);via='';hurt(z,strikeDmg()*(z.big?1:.6),{melee:true,quiet:true})}
+  if(!n)return;S.parried=(S.parried||0)+n;S.parAt=S.time+4;S.mana=Math.min(maxMana(),S.mana+12);S.safe=Math.max(S.safe||0,S.time+.2);S.shake=Math.max(S.shake,.2);flash(P.pos.clone().addScaledVector(f,1.2),0xfff2c0,4);tone(2300,1500,.5,.16,'triangle');tone(3450,2900,.35,.07);hiss(6000,2500,.12,.3,3);pop('Turned aside');if(S.parried>=10)chal('parry');
+}
+function moonBlades(){ // the Moonsilver Staff throws one blade with every strike, the Gravewick throws three
+  if(S.staff<2)return;const f=fwd();f.y*=.3;f.normalize();for(const a of S.staff>2?[-.3,0,.3]:[0]){const c=Math.cos(a),s=Math.sin(a),v=V(f.x*c-f.z*s,f.y,f.x*s+f.z*c);shoot('saw',P.pos.clone().addScaledVector(v,.9).setY(P.pos.y-.35),v,26,strikeDmg()*.6,.5,{sz:.7,pierce:99,bounce:0,life:.55,gift:1});const q=last_();q.spin=new T.Mesh(moonG,moonM);q.g.add(q.spin)}tone(900,1900,.2,.06,'triangle');
+}
+function melee(){if(S.melee>0||S.down)return;S.melee=.7;S.kick=2;parry();moonBlades();via='strike';hiss(900,300,.15,.25);
+  if(rel('salt')){const f=fwd();let n=0;cone(4.2,.3,(z,d,v)=>{n++;hurt(z,strikeDmg()*1.5,{melee:true});if(!z.dead)shove(z,v,z.big?4:13)});for(let i=-4;i<=4;i++){const a=i*.16,q=V(f.x*Math.cos(a)-f.z*Math.sin(a),f.y,f.x*Math.sin(a)+f.z*Math.cos(a));puff(P.pos.clone().addScaledVector(q,1.8),0xfff0d0,4,3,.13,.35,1)}if(n){S.shake=Math.max(S.shake,.14);hiss(500,120,.2,.35)}return}
+  const f=fwd(),R=S.staff?2.9:2.4,cs=S.staff?.55:.82;let n=0;
+  cone(R,cs,(z,d,v)=>{if(!S.staff&&n)return;n++;hurt(z,strikeDmg(),{melee:true});puff(chest(z),0xfff0d0,10,4);if(!z.dead)shove(z,v,2)});if(n){S.shake=Math.max(S.shake,.1);hiss(500,120,.16,.3)}}
 function swap(i){if(S.slots.length<2||i>=S.slots.length)return;S.cur=i===undefined?(S.cur+1)%S.slots.length:i;S.wind=0;S.lcd=Math.max(S.lcd,.18);S.cd=Math.max(S.cd,.18);S.kick=1.4;tintStaff();hud()}
 function learn(id){const h=S.slots.findIndex(s=>s.id===id);if(h>=0){S.cur=h}else if(S.slots.length<STAFF[S.staff].slots){S.slots.push({id,tier:0});S.cur=S.slots.length-1}else S.slots[S.cur]={id,tier:0};S.mana=maxMana();tintStaff();hud()}
 function dropItem(p,id=pick(Object.keys(DROPS))){const d=DROPS[id],g=new T.Group();const m=addM(keep('drop',()=>new T.OctahedronGeometry(.26)),gemM(d.col),g,false);m.scale.y=1.5;glow(d.col,2.6,g,.4);const sg=sigil(d.col,1.7,g,1);sg.rotation.x=-Math.PI/2;sg.position.y=-.98;const t=keep('label'+id,()=>tex(256,64,c=>{c.font='800 34px "Alegreya Sans",sans-serif';c.textAlign='center';c.lineWidth=6;c.strokeStyle='#1b0a0e';c.strokeText(d.name,128,42);c.fillStyle='#f0e4cf';c.fillText(d.name,128,42)})),s=new T.Sprite(new T.SpriteMaterial({map:t,depthWrite:false,fog:false}));s.scale.set(2,.5,1);s.position.y=.75;g.add(s);const y=groundAt(p.x,p.z)+1.05;g.position.set(p.x,y,p.z);scene.add(g);drops.push({id,g,m,y,t:24});SND.drop()}
@@ -1975,7 +1999,7 @@ function stepPlay(dt){
   S.time+=dt;
   if(S.down){S.downT+=dt;P.pos.y=P.fy+Math.max(.35,EYE-S.downT*1.6);if(S.downT>2.2){gameOver();return}}else stepPlayer(dt);
   via='';buildFlow(P.pos.x,P.pos.z);stepRound(dt);stepStorm(dt);stepToll(dt);
-  zeds=zeds.filter(z=>{if(stepZed(z,S.slowT>0?dt*.3:dt))return true;z.g.visible=false;pool[z.pk].push(z);return false});
+  zeds=zeds.filter(z=>{if(stepZed(z,S.slowT>0?dt*.3:dt)){if(!z.dead)recoil(z,dt);return true}z.g.visible=false;pool[z.pk].push(z);return false});
   stepShots(dt);stepCurses(S.slowT>0?dt*.3:dt);stepRelics(dt);stepRifts(dt);stepFx(dt);separate(dt);
   drops=drops.filter(d=>{d.t-=dt;d.m.rotation.y+=dt*2;d.g.position.y=d.y+Math.sin(S.time*2.5)*.1;d.g.visible=d.t>5||Math.sin(d.t*12)>-.2;const got=Math.hypot(d.g.position.x-P.pos.x,d.g.position.z-P.pos.z)<1.3&&Math.abs(d.y-1-P.fy)<1.9;if(got&&!S.down)takeDrop(d.id);if(got||d.t<=0){scene.remove(d.g);return false}return true});
   S.shake=Math.max(0,S.shake-dt);S.kick=Math.max(0,S.kick-dt*6);
@@ -2058,7 +2082,7 @@ function gameOver(){
   $('stats').innerHTML=[[S.round,'rounds reached'],[S.kills,'undead destroyed'],[S.crits,'headshot kills'],[S.earned.toLocaleString(),'essence earned'],['+'+S.paid,S.paid===1?'soul':'souls']].map(([a,l])=>`<div><b>${a}</b>${l}</div>`).join('');$('carried').innerHTML=S.relics.map(k=>`<span>${relIcon(k)}${RELICS[k].name}</span>`).join('');$('best2').textContent=rec?'A new best':`Your best is round ${b.round}`;$('overh').textContent=S.won&&!S.down?M().held:M().fallen;show('over');if(locked())document.exitPointerLock();SND.bell();bestLine();
 }
 function bestLine(){const b=store.get(mapId?'best1':'best',null);$('best').textContent=b?`Your best is round ${b.round}`:''}
-const drawKeys=()=>$('keys').innerHTML=(padOn?[['Left stick','move, press it in to run'],['Right stick','look around'],[padName(7),'hold to cast'],[padName(6),'left-hand spell, or a rune bomb'],[padName(2),'buy, open, hold to mend'],[padName(0),'blink out of trouble'],[padName(4),'hold to refill mana'],[padName(3),'swap spells'],[padName(5),'throw a rune bomb'],[padName(1),'strike with your staff'],[padName(9),'pause']]:touch?[['Left thumb','move'],['Right thumb','look around'],['Cast','hold to keep casting'],['Left','left-hand spell, when you have one'],['Use','buy, open, mend'],['Blink','dash out of trouble'],['Mana','hold to refill'],['Swap','change spells'],['Rune','throw a rune bomb'],['Strike','hit with your staff'],['Controller','press any button to use one']]:[['WASD','move, Shift to run'],['Mouse','look, left click to cast'],['Right click','left-hand spell, or a rune bomb'],['E','buy, open, hold to mend'],['Space','blink out of trouble'],['R','hold to refill mana'],['Q','swap spells'],['G','throw a rune bomb'],['V','strike with your staff'],['M','map'],['Controller','press any button to use one']]).map(([a,b])=>`<li><b>${a}</b> ${b}</li>`).join('');drawKeys();
+const drawKeys=()=>$('keys').innerHTML=(padOn?[['Left stick','move, press it in to run'],['Right stick','look around'],[padName(7),'hold to cast'],[padName(6),'left-hand spell, or a rune bomb'],[padName(2),'buy, open, hold to mend'],[padName(0),'blink out of trouble'],[padName(4),'hold to refill mana'],[padName(3),'swap spells'],[padName(5),'throw a rune bomb'],[padName(1),'strike, or turn a blow aside'],[padName(9),'pause']]:touch?[['Left thumb','move'],['Right thumb','look around'],['Cast','hold to keep casting'],['Left','left-hand spell, when you have one'],['Use','buy, open, mend'],['Blink','dash out of trouble'],['Mana','hold to refill'],['Swap','change spells'],['Rune','throw a rune bomb'],['Strike','hit with your staff, or turn a blow aside'],['Controller','press any button to use one']]:[['WASD','move, Shift to run'],['Mouse','look, left click to cast'],['Right click','left-hand spell, or a rune bomb'],['E','buy, open, hold to mend'],['Space','blink out of trouble'],['R','hold to refill mana'],['Q','swap spells'],['G','throw a rune bomb'],['V','strike, or turn a blow aside'],['M','map'],['Controller','press any button to use one']]).map(([a,b])=>`<li><b>${a}</b> ${b}</li>`).join('');drawKeys();
 const opt=store.get('opts',{});if(opt.assist===false)$('assist').checked=false;$('assistrow').hidden=!touch&&!padOn;if(opt.sens)$('sens').value=opt.sens;if(opt.vol!=null)$('vol').value=opt.vol;if(opt.mus!=null)$('mus').value=opt.mus;if(!opt.gfx&&opt.shad===false)qName='low';$('gfx').value=qName;setQuality(qName);
 const applyOpts=()=>{store.set('opts',{sens:+$('sens').value,vol:+$('vol').value,mus:+$('mus').value,gfx:$('gfx').value,assist:$('assist').checked});if(master)master.gain.value=vol();if($('gfx').value!==qName)setQuality($('gfx').value)};for(const i of['sens','vol','mus','gfx','assist'])$(i).addEventListener('input',applyOpts);
 $('play').onclick=()=>start();$('again').onclick=()=>start();$('resume').onclick=resume;for(const i of[0,1])$('map'+i).onclick=()=>{if(mapId!==i)setMap(i)};$('totitle').onclick=toTitle;$('stay').onclick=resume;$('leave').onclick=()=>{show('play');gameOver()};$('quit').onclick=()=>{show('play');gameOver()};
@@ -2072,7 +2096,7 @@ const boot=d=>{const run=[d?.run,store.get('run',null)].find(goodRun);if(!run)re
   p.onclick=()=>{p.textContent=`Erase round ${run.s.round} and start over`;p.onclick=()=>{done();store.set('run',null);start()}}};
 wins.forEach(drawPlanks);S=fresh();$('play').disabled=false;setMap(store.get('map',0)?1:0);show('title');requestAnimationFrame(frame);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
-window.gravewick={GIFTS,gf,mapView,howDies,RELICS,relDue,offerRelics,pickRelic,lan,pauseNow:()=>pause(),banner,toast,below,chest,rayZeds,sarcs,rope,openSarc,startToll,get flamesUp(){return flamesUp},fires,startStorm,setFire,icicle,here,groundAt,cellH,fh,icy,walk,clearLine,blocksShot,pushOut,tall,EVENTS,eventFor,scene,setMap,get mapId(){return mapId},MAPS,WORLDS,kind,roomOf,GW,spike,CHALS,didChal,kindFor,get curses(){return curses},shockwave,kill,get meta(){return meta},souls,soulsFor,UPS,sync,get maxHp(){return maxHp()},get maxMana(){return maxMana()},get S(){return S},P,get zeds(){return zeds},get mode(){return mode},get near(){return near},get shots(){return shots},doors,wins,uses,skulls,caul,keys,flow,tick,start,spawnZed,cast,use,rune,blink,melee,learn,openDoor,nextRound,dropItem,takeDrop,hurt,set casting(v){casting=v},SPELLS,PERKS,STAFF,RARITY,brew,castLeft,swap,get fxs(){return fxs},get lure(){return lure},set lefting(v){lefting=v},get lefting(){return lefting},info:R.info,solidAt,overlapOf,R,cam,present,get scl(){return scl},get eco(){return eco},set eco(v){eco=v},setQuality,smoke,loadLog:load.log,loadMs:Math.round(performance.now()-t0)};
+window.gravewick={strikeDmg,parry,GIFTS,gf,mapView,howDies,RELICS,relDue,offerRelics,pickRelic,lan,pauseNow:()=>pause(),banner,toast,below,chest,rayZeds,sarcs,rope,openSarc,startToll,get flamesUp(){return flamesUp},fires,startStorm,setFire,icicle,here,groundAt,cellH,fh,icy,walk,clearLine,blocksShot,pushOut,tall,EVENTS,eventFor,scene,setMap,get mapId(){return mapId},MAPS,WORLDS,kind,roomOf,GW,spike,CHALS,didChal,kindFor,get curses(){return curses},shockwave,kill,get meta(){return meta},souls,soulsFor,UPS,sync,get maxHp(){return maxHp()},get maxMana(){return maxMana()},get S(){return S},P,get zeds(){return zeds},get mode(){return mode},get near(){return near},get shots(){return shots},doors,wins,uses,skulls,caul,keys,flow,tick,start,spawnZed,cast,use,rune,blink,melee,learn,openDoor,nextRound,dropItem,takeDrop,hurt,set casting(v){casting=v},SPELLS,PERKS,STAFF,RARITY,brew,castLeft,swap,get fxs(){return fxs},get lure(){return lure},set lefting(v){lefting=v},get lefting(){return lefting},info:R.info,solidAt,overlapOf,R,cam,present,get scl(){return scl},get eco(){return eco},set eco(v){eco=v},setQuality,smoke,loadLog:load.log,loadMs:Math.round(performance.now()-t0)};
 })().catch(e=>{console.error(e);document.getElementById('play').textContent='Could not start: this browser may not support 3D'});
 </script>
 </body>
