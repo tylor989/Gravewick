@@ -29,8 +29,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `k.py` | Turning blows aside, the staff strike and its forged blades, enemies reeling when hit |
 | `l.py` | The dead remade: anatomy, skin, cloth and blood, bending spines, moving jaws, wounds, and a faster sculptor |
 | `m.py` | Sound remade, using `w/sound.js`: every voice, blow and spell synthesised, with echo and distance |
+| `n.py` | Polish: stone, fur and the wraith's face, quick loading, no stall when an enemy first appears, near sounds first |
 
-To add something, write an `n.py` and add `n` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write an `o.py` and add `o` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -54,6 +55,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node headshot.js      # the head you see is the head you hit
     node sound.js bank    # every sound: silent, broken or clipped takes
     node sound.js mix     # a busy fight, listening for clipping
+    node stutter.js 0     # does the first of each enemy stall the picture? (1 for Winterhold)
     bash w/dupes.sh       # finds two functions sharing a name
     node human.js x 0 0   # difficulty: rounds a simple bot survives (last number is the map)
 
