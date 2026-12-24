@@ -2,7 +2,7 @@ const open=require('../lib').open;const[,,label,ups='0',map='0',home='nave']=pro
  if(+ups)for(const k in g.UPS)g.meta.ranks[k]=Math.min(g.UPS[k].cost.length,+ups);
  while(performance.now()-st<20000&&res.length<40){g.start();const S=g.S,P=g.P;g.doors.forEach(d=>d.m===0&&g.openDoor(d,true));P.pos.x=HM[0];P.pos.z=HM[1];P.fy=g.groundAt(...HM);S.round=5;S.ess=4000;S.perks=['stone'];S.slots.push({id:'frost',tier:0});let hurtBy={},wx=0,wz=0,think=0,err=0,erp=0,hp=S.hp,shop=-1,cx=mp?130:33,cz=mp?58:40,fire=null,storms=0,cold=0,pr=0,was=0,seenT=0,lastC=-1,lastN=0,t=0,bossT=0;
   const buy=u=>{const x=P.pos.x,z=P.pos.z,y=P.yaw,fy=P.fy;const e=S.ess;P.pos.x=u.pos.x;P.pos.z=u.pos.z;P.fy=g.groundAt(P.pos.x,P.pos.z);g.tick(.001);let ok=g.near===u;if(ok)g.use();P.pos.x=x;P.pos.z=z;P.yaw=y;P.fy=fy;g.tick(.001);return S.ess<e};
-  while(g.mode!=='over'&&t<60*60&&S.round<22&&performance.now()-st<24000){if(g.mode==='win'){document.getElementById('stay').click()}t+=D;
+  while(g.mode!=='over'&&t<60*60&&S.round<22&&performance.now()-st<24000){if(g.mode==='relic')g.pickRelic(window.noRel?undefined:g.S.offer[Math.random()*g.S.offer.length|0]);if(g.mode==='win'){document.getElementById('stay').click()}t+=D;
    const L=g.zeds.filter(z=>!z.dead&&z.state!=='walk'&&!(z.rise>0)),near=L.map(z=>[z,Math.hypot(z.pos.x-P.pos.x,z.pos.z-P.pos.z)]).sort((a,b)=>a[1]-b[1]);
    if(S.gap>1&&S.gap<5&&shop!==S.round){shop=S.round;
      const U=g.uses.filter(u=>(u.pos.x>=94)===!!mp),w=n=>U.find(u=>u.id===n);

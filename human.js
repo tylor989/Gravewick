@@ -1,8 +1,8 @@
-const open=require('./lib').open;const[,,label,ups='0',map='0']=process.argv;(async()=>{const{b,p}=await open();const out=await p.evaluate(ups=>{window.__test=1;window.__sim=1;const g=gravewick;g.setQuality('low');const mp=+ups[1];ups=ups[0];g.setMap(mp);const ox=mp*96;const res=[],hurt={};const st=performance.now();const D=1/30;
+const open=require('./lib').open;const[,,label,ups='0',map='0']=process.argv;(async()=>{const{b,p}=await open();const out=await p.evaluate(ups=>{window.__test=1;window.__sim=1;window.noRel=ups[2];const ups2cap=ups[3],ups4=ups[4];const g=gravewick;g.setQuality('low');const mp=+ups[1];ups=ups[0];g.setMap(mp);const ox=mp*96;const res=[],hurt={};const st=performance.now();const D=1/30;
  if(+ups)for(const k in g.UPS)g.meta.ranks[k]=Math.min(g.UPS[k].cost.length,+ups);
  while(performance.now()-st<20000&&res.length<40){g.start();const S=g.S,P=g.P;let hurtBy={},wx=0,wz=0,think=0,err=0,erp=0,hp=S.hp,shop=-1,cx=mp?130:33,cz=mp?58:40,fire=null,storms=0,cold=0,pr=0,was=0,seenT=0,lastC=-1,lastN=0,t=0,bossT=0;
   const buy=u=>{const x=P.pos.x,z=P.pos.z,y=P.yaw,fy=P.fy;const e=S.ess;P.pos.x=u.pos.x;P.pos.z=u.pos.z;P.fy=g.groundAt(P.pos.x,P.pos.z);g.tick(.001);let ok=g.near===u;if(ok)g.use();P.pos.x=x;P.pos.z=z;P.yaw=y;P.fy=fy;g.tick(.001);return S.ess<e};
-  while(g.mode!=='over'&&t<60*60&&S.round<22&&performance.now()-st<24000){if(g.mode==='win'){document.getElementById('stay').click()}t+=D;
+  while(g.mode!=='over'&&t<60*60&&S.round<(ups2cap)&&performance.now()-st<24000){if(g.mode==='relic'){const o=ups4;if(o&&g.RELICS[o]&&!g.S.relics.includes(o)){g.S.offer=[o];g.pickRelic(o)}else g.pickRelic(window.noRel||o?undefined:g.S.offer[Math.random()*g.S.offer.length|0])}if(g.mode==='win'){document.getElementById('stay').click()}t+=D;
    const L=g.zeds.filter(z=>!z.dead&&z.state!=='walk'&&!(z.rise>0)),near=L.map(z=>[z,Math.hypot(z.pos.x-P.pos.x,z.pos.z-P.pos.z)]).sort((a,b)=>a[1]-b[1]);
    if(S.gap>1&&S.gap<5&&shop!==S.round){shop=S.round;
      const U=g.uses.filter(u=>(u.pos.x>=94)===!!mp),w=n=>U.find(u=>u.id===n);
@@ -22,4 +22,4 @@ const open=require('./lib').open;const[,,label,ups='0',map='0']=process.argv;(as
    const h0=S.hp;g.tick(D);if(S.hp<h0-5){const n=near[0]?.[0];const k=n&&near[0][1]<3?n.type:'ranged/burst';const kk=(S.round<8?'early ':'late ')+k;hurt[kk]=(hurt[kk]||0)+Math.round(h0-S.hp)}pr=S.hp
    if(S.boss)bossT+=D}
   if(performance.now()-st<24000)res.push({r:S.round,min:+(t/60).toFixed(1),bossS:Math.round(bossT),storms:mp?storms:seenT+'>'+S.tolls,cold:Math.round(cold)})}
- const R=res.map(x=>x.r).sort((a,b)=>a-b);return{runs:R,median:R[R.length>>1],avgMin:+(res.reduce((a,x)=>a+x.min,0)/res.length).toFixed(1),boss:res.map(x=>x.bossS).filter(Boolean),storms:res.map(x=>x.storms+'/'+x.cold).slice(0,8),hurt}},[ups,map]);console.log(label,JSON.stringify(out));await b.close()})().catch(e=>{console.log(label,'FAIL',e.message.slice(0,500));process.exit(1)});
+ const R=res.map(x=>x.r).sort((a,b)=>a-b);return{runs:R,median:R[R.length>>1],avgMin:+(res.reduce((a,x)=>a+x.min,0)/res.length).toFixed(1),boss:res.map(x=>x.bossS).filter(Boolean),storms:res.map(x=>x.storms+'/'+x.cold).slice(0,8),hurt}},[ups,map,!!process.env.NOREL,+process.env.CAP||22,process.env.REL||'']);console.log(label,JSON.stringify(out));await b.close()})().catch(e=>{console.log(label,'FAIL',e.message.slice(0,500));process.exit(1)});

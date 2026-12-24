@@ -23,8 +23,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `e.py` | Abbey bell tower, long stair and crypt |
 | `f.py` | Gargoyles, wraiths and the stronger great bell |
 | `g.py` | Tips and banners moved out of the way on touch screens |
+| `h.py` | Relics: a choice of three every third round |
 
-To add something, write an `h.py` and add `h` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write an `i.py` and add `i` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -38,6 +39,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node w/new3.js        # bell rope, soul flames, sarcophagi
     node w/hunt.js        # gargoyles and wraiths
     node tips.js land     # also: port, small; photographs tips and lists anything they cover
+    node relics.js check  # every relic, the choice, and saving; shots takes pictures
     node human.js x 0 0   # difficulty: rounds a simple bot survives (last number is the map)
 
 Set `GAME=other.html` to test a different build.
