@@ -1,0 +1,7 @@
+// Close portraits of the dead. node zoo.js [tag] [types,comma] [map] [dist]
+const open=require('./lib').open;const[,,tag='zoo',ty='zed0,zed1,zed2,zed3',map='0',dist='1.9']=process.argv;(async()=>{const{b,p}=await open({viewport:{width:480,height:560}});
+await p.evaluate(m=>{window.__test=1;window.requestAnimationFrame=()=>0;const g=gravewick;g.setQuality('high');g.setMap(+m);g.start();const S=g.S;S.gap=1e9;S.safe=1e9;S.time=99;S.tollT=1e9;for(const id of['hud'])document.getElementById(id)&&(document.getElementById(id).style.display='none')},map);
+let i=0;for(const t of ty.split(',')){const d=t==='boss'?+dist*2.3:t==='abbot'?+dist*1.5:+dist;await p.evaluate(([t,d,i,map])=>{const g=gravewick,P=g.P;for(const z of[...g.zeds])if(!z.dead){z.g.visible=false;z.pos.y=-99;z.g.position.y=-99}
+P.pos.x=33;P.pos.z=44;P.yaw=0;P.pitch=t==='boss'?.18:0;P.fy=0;window.__sim=1;g.tick(.001);let z,n=0;const k=t.match(/^zed(\d)/);do{if(z){z.g.visible=false;z.pos.x=z.g.position.x=500;z.state='walk';z.dead=9;z.fx.dis.value=2}z=g.spawnZed(k?'zed':t,t==='boss'?undefined:g.wins[0]);n++}while(k&&z.body.userData.g!==(+map?g.wGeo:g.zGeo)[+k[1]].body&&n<60);
+z.state='chase';z.rise=0;z.speed=0;z.stun=0;z.pos.set(33+(i%2?.12:-.1),0,44-d);z.g.position.copy(z.pos);z.t=2+i;for(let j=0;j<6;j++){z.stun=.0;z.pos.set(33+(i%2?.12:-.1),0,44-d);z.atk=0;g.tick(1/60)}window.__sim=0;g.tick(.0005);},[t,d,i,map]);await p.screenshot({path:`${tag}-${i}.png`});i++}
+console.log(tag,i);await b.close()})().catch(e=>{console.log('zoo FAIL',e.message.slice(0,400));process.exit(1)});

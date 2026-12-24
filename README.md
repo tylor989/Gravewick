@@ -27,8 +27,10 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `i.py` | How enemies die, spell balance, the map, tips off the crosshair |
 | `j.py` | The power each spell gains at the altar, and hounds in packs |
 | `k.py` | Turning blows aside, the staff strike and its forged blades, enemies reeling when hit |
+| `l.py` | The dead remade: anatomy, skin, cloth and blood, bending spines, moving jaws, wounds, and a faster sculptor |
+| `m.py` | Sound remade, using `w/sound.js`: every voice, blow and spell synthesised, with echo and distance |
 
-To add something, write an `l.py` and add `l` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write an `n.py` and add `n` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -48,6 +50,10 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node crowd.js         # cost of a full fight
     node gifts.js check   # every altar power, before and after the upgrade
     node strike.js check  # the staff strike and turning blows aside
+    node zoo.js           # close portraits of the enemies
+    node headshot.js      # the head you see is the head you hit
+    node sound.js bank    # every sound: silent, broken or clipped takes
+    node sound.js mix     # a busy fight, listening for clipping
     bash w/dupes.sh       # finds two functions sharing a name
     node human.js x 0 0   # difficulty: rounds a simple bot survives (last number is the map)
 
