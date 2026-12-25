@@ -102,6 +102,15 @@ input[type=range]{width:100%;accent-color:var(--wisp)}input[type=checkbox]{width
 .hp i{position:absolute;inset:0;background:var(--blood);transform-origin:left}.hp b{position:relative;display:block;padding-left:8px;font:800 16px/22px "Alegreya Sans",sans-serif;color:#fff}
 .hp.low{box-shadow:0 0 0 2px #fff}.touching .hp{width:min(150px,28vw);margin-bottom:6px}.saved{font-size:16px!important}
 .dying #hud,.dying #touch,.dying #toast,.dying .banner{opacity:0!important;transition:opacity .25s}
+@media (orientation:landscape) and (max-height:500px){.touching #prompt{top:auto;bottom:10px;left:78px;right:326px;width:auto;transform:none;font-size:16px;line-height:1.2}.touching #prompt b{display:inline;margin:0 8px 0 0;padding:0 8px;font-size:14px}.touching #prompt small{font-size:13px;line-height:1.2}.touching #pops{top:132px}}
+.touching #timers{left:18px;bottom:78px;transform:none;font-size:15px;flex-direction:column;gap:2px}
+@media (orientation:portrait){.touching #prompt{bottom:258px;left:12px;right:12px;width:auto;transform:none;font-size:16px;line-height:1.2}.touching #prompt b{display:inline;margin:0 8px 0 0;padding:0 8px;font-size:15px}.touching #prompt small{font-size:13px;line-height:1.2}}
+@media (orientation:landscape) and (max-width:760px){.touching #timers{bottom:94px}}
+/* fainter buttons, so you can see who is behind them */
+#touch button{background:#f0e4cf1a;box-shadow:inset 0 0 0 2px #f0e4cf6b;text-shadow:0 1px 3px #000,0 0 6px #000}#touch button:active{background:#f0e4cf4d}
+@media(max-height:500px) and (orientation:landscape){.stats{gap:6px 30px;margin:8px 0 18px}.stats b{font-size:42px}}
+#killer{margin:0 0 6px;font-size:20px;color:#e2574c}#killer:empty{display:none}
+.dread #over{background:linear-gradient(90deg,#050304f5 0,#050304e0 45%,#05030470 75%,#05030433 100%)}
 #touch [data-k=strike]{right:196px;bottom:112px}
 @media (orientation:landscape) and (max-height:500px){#touch [data-k=channel]{right:190px!important;bottom:112px!important}#touch [data-k=strike]{right:262px}#touch [data-k=swap]{right:252px!important;bottom:34px!important}.touching .br{top:8px}.touching #ess{font-size:26px}.touching .spell{font-size:14px}.touching .spell.on{font-size:17px}.touching .br .tiny{font-size:13px;margin-top:2px}.touching .bar{height:8px;margin-top:4px}}
 @media(max-width:600px){.screen p{font-size:17px}.keys{font-size:15px;grid-template-columns:1fr 1fr}#ess{font-size:30px}#perks svg{width:26px;height:30px}}
@@ -182,7 +191,7 @@ input[type=range]{width:100%;accent-color:var(--wisp)}input[type=checkbox]{width
 </section>
 <section class="screen solid" id="over" hidden>
   <h2 id="overh">The abbey has fallen</h2>
-  <div class="stats" id="stats"></div><div class="carried" id="carried"></div>
+  <p id="killer"></p><div class="stats" id="stats"></div><div class="carried" id="carried"></div>
   <div class="row"><button id="again">Try again</button><button id="toshop2" class="quiet">Upgrades</button><button id="totitle" class="quiet">Title screen</button><span id="best2"></span></div>
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1511,7 +1520,7 @@ function riseNear(z){const o=[],r=roomIdx();for(let i=0;i<flow.length;i++){if(fl
   if(!o.length)return false;const[x,y]=pick(o);z.state='chase';z.rise=1;z.far=0;z.lx=null;z.direct=false;z.pos.set(x,0,y);z.pos.y=groundAt(x,y);play('dirt',{p:z.pos,v:.8,rate:.85});play('groan',{p:z.pos,v:.55,rate:.7,at:.4,gap:.1});smoke(V(x,z.pos.y+.3,y),4,0x0a0a10,1.2,1.4,.7);return true}
 function spawnZed(type,win){
   const z=makeZed(type),r=S.round;
-  Object.assign(z,{big:!!BIG[type],near:type==='boss'?1.75:.9,bud:9e3,cast:0,cool:rnd(.8,2),what:'',hp:roundHp(r)*({abbot:7,boss:45,hound:.6,wolf:.7,caster:.85,bloat:1.9,garg:1.5,wraith:.8}[type]||1),t:rnd(9),atk:0,slow:0,dead:0,pt:0,groan:rnd(1,7),los:0,direct:false,yaw:0,far:0,win,kx:0,kz:0,real:9,lx:null,lz:0,bounty:0,ph:rnd(9),crowd:0,block:null,wd:99,lead:false,side:Math.random()<.5?-1:1,stun:0,burn:0,bd:0,bk:0,frz:0,leap:0,dash:0,stag:0,rage:false,lift:0,air:0,dive:0,lt:null,rise:0,vy:0,kvx:0,kvz:0,lu:null});z.max=z.hp;
+  Object.assign(z,{big:!!BIG[type],near:type==='boss'?1.75:BIG[type]?1.55:.9,bud:9e3,cast:0,cool:rnd(.8,2),what:'',hp:roundHp(r)*({abbot:7,boss:45,hound:.6,wolf:.7,caster:.85,bloat:1.9,garg:1.5,wraith:.8}[type]||1),t:rnd(9),atk:0,slow:0,dead:0,pt:0,groan:rnd(1,7),los:0,direct:false,yaw:0,far:0,win,kx:0,kz:0,real:9,lx:null,lz:0,bounty:0,ph:rnd(9),crowd:0,block:null,wd:99,lead:false,side:Math.random()<.5?-1:1,stun:0,burn:0,bd:0,bk:0,frz:0,leap:0,dash:0,stag:0,rage:false,lift:0,air:0,dive:0,lt:null,rise:0,vy:0,kvx:0,kvz:0,lu:null});z.max=z.hp;
   const run=clamp((r-2)*.11,0,.85);z.speed=type==='hound'?6:type==='wolf'?6.2:type==='abbot'?2.1:type==='boss'?2.5:type==='bloat'?rnd(1.5,1.9):type==='caster'?2.6:type==='garg'?3.4:type==='wraith'?2.2+Math.min(.8,r*.05):Math.random()<run?rnd(3.5,Math.min(5.3,4.1+r*.07)):rnd(1.2,1.9)+Math.min(1,r*.1);
   if(S.event==='blood'&&!z.big)z.speed*=1.2;z.wight=type==='zed'&&mapId===1&&r>=3&&Math.random()<.2;
   if(type==='garg'||type==='wraith'){z.state='chase';(type==='garg'?perch:haunt)(z)}else if(win){z.state='walk';const s=rnd(-2.5,2.5);z.pos=V(win.pos.x+win.dx*rnd(7,10)+(win.dz?s:0),0,win.pos.z+win.dz*rnd(7,10)+(win.dx?s:0));if(!(!ghosting&&!z.big&&Math.random()<dusk()*.75&&riseNear(z))&&!((!mapId||!z.big)&&digs(win)&&rise(z))){z.pos.y=groundAt(z.pos.x,z.pos.z);puff(V(z.pos.x,z.pos.y+.3,z.pos.z),mapId?0x9fb8d0:0x5a2a20,14,2,.3,.8,3,2)}}
@@ -2386,10 +2395,10 @@ function stepGloom(dt,t){
   lit+=((mode==='play'&&S.out>0?0:1)-lit)*Math.min(1,dt*(calm?3:9));flameM.visible=lit>.3;
   moon.intensity=1.55*(1-Math.max(0,deep))*(1-(mapId?.965:.9)*gloom);hemi.intensity=(mapId?.6:.3)*(1-(mapId?.95:.82)*gloom);dimU[0].setScalar(1-(mapId?.955:.84)*gloom);uDk.value=1-(mapId?.92:.86)*gloom;
   if(k===1&&torchL[1].distance!==15){torchL[1].distance=15;torchL[1].decay=1.7}}
-const _ln=V();let wallK=1;
+const _ln=V();let wallK=1,wallI=0;const wallR=[8,8,8],_wd=V();
 function lantern(l,t){ // the light you carry. it shivers when something you have not seen is close
   const play_=mode==='play';let f=1;if(play_&&!calm){const q=S.fear||0;f=1-q*(.16+.3*Math.max(0,Math.sin(t*31)*Math.sin(t*13.7+1)))}
-  _ln.set(.34,-.5,.1).applyEuler(cam.rotation).add(cam.position);l.position.copy(_ln);const dw=play_?dusk():0;l.distance=17-7.5*dw;l.decay=1.05+.35*dw;l.color.setHex(play_?SPELLS[spell().id].col:M().torch).lerp(C.setHex(0xffe2c0),.62);if(play_){const w=S.down?9:wallDist(P.pos,fwd(),8);wallK+=((.34+.66*sst(1.2,6.5,w))-wallK)*.12}l.intensity=1.25*(play_?wallK*(S.down?.62+.38*Math.sin(t*27)*Math.sin(t*8.3):1):1)*(1-.35*dw)*(play_&&S.flare>0?1+.6*Math.min(1,S.flare/3):1)*gloom*f*lit}
+  _ln.set(.34,-.5,.1).applyEuler(cam.rotation).add(cam.position);l.position.copy(_ln);const dw=play_?dusk():0;l.distance=17-7.5*dw;l.decay=1.05+.35*dw;l.color.setHex(play_?SPELLS[spell().id].col:M().torch).lerp(C.setHex(0xffe2c0),.62);if(play_){const i=wallI++%3,a=P.yaw+(i-1)*.95;wallR[i]=wallDist(P.pos,_wd.set(-Math.sin(a),i===1?Math.sin(P.pitch):0,-Math.cos(a)).normalize(),8);const w=S.down?9:Math.min(wallR[1],wallR[0]*1.35,wallR[2]*1.35);wallK+=((.3+.7*sst(1,6.5,w))-wallK)*.12}l.intensity=1.25*(play_?wallK*(S.down?.62+.38*Math.sin(t*27)*Math.sin(t*8.3):1):1)*(1-.35*dw)*(play_&&S.flare>0?1+.6*Math.min(1,S.flare/3):1)*gloom*f*lit}
 function stepWorld(dt,t){
   {const d=M().dens*(mode==='play'&&S.event==='fog'?5:1+(mode==='play'?S.wx*4.2:0)),c=C.setHex(mode==='play'&&S.event==='blood'?0x8a0c10:mode==='play'&&S.wx>.4?0x5f7890:!mapId&&cam.position.y<-1?0x0c2228:M().fog);if(HR())c.setHex(mapId?0x05080e:0x0a0406);scene.fog.density+=((HR()?Math.min(.1,.05+(d-M().dens)*.45):d)-scene.fog.density)*Math.min(1,dt*(HR()?2:.8));scene.fog.color.lerp(c,Math.min(1,dt*.8));const red=mode==='play'&&S.event==='blood';moon.color.lerp(C.setHex(red?0xff2412:M().moon),Math.min(1,dt*.8));hemi.color.lerp(C.setHex(red?0xc01a14:M().sky),Math.min(1,dt*.8));uRed.value+=((red?1:0)-uRed.value)*Math.min(1,dt*.8)}
   stepParticles(dt);for(const l of flashL)l.intensity*=Math.exp(-dt*9);uT.value=t;
@@ -2563,7 +2572,8 @@ function mapView(v){$('pause').classList.toggle('mapping',v);$('mapbox').hidden=
 $('mapb').onclick=()=>mapView($('mapbox').hidden);addEventListener('resize',()=>{if(mode==='pause'&&!$('mapbox').hidden)drawMap()});
 function pause(){if(mode!=='play')return;mapView(false);$('held').innerHTML=heldList();casting=lefting=false;for(const k in keys)keys[k]=false;joy=look=null;$('stick').hidden=true;show('pause');if(locked())document.exitPointerLock()}
 function resume(){audio();show('play');lock()}
-function gameOver(){
+function howItEnded(){const z=S.kl;if(!S.down||!S.hor)return'';if(!z)return'Nobody saw what took you';if(z.type==='boss')return M().boss+' was waiting for you';if(z.crawl)return'You did not look down';if(z.rose)return'You had already killed that one';if(z.dog)return mapId?'The wolves ran you down':'The hounds ran you down';if(z.type==='garg')return'It came from above';if(z.type==='wraith')return'It came through the wall';if(z.big)return'You should have run';return dusk()>.4?'You stayed too long in the dark':zeds.filter(q=>q.feed).length>2?'They took their time with you':'It got close enough'}
+function gameOver(){$('killer').textContent=howItEnded();
   store.set('run',null);payRun();
   const bk=bestKey(),b=store.get(bk,{round:0,kills:0}),rec=S.round>b.round;if(rec||S.round===b.round&&S.kills>b.kills)store.set(bk,{round:S.round,kills:S.kills});
   $('stats').innerHTML=[[S.round,'rounds reached'],[S.kills,'undead destroyed'],[S.crits,'headshot kills'],[S.earned.toLocaleString(),'essence earned'],['+'+S.paid,S.paid===1?'soul':'souls']].map(([a,l])=>`<div><b>${a}</b>${l}</div>`).join('');$('carried').innerHTML=S.relics.map(k=>`<span>${relIcon(k)}${RELICS[k].name}</span>`).join('');$('best2').textContent=rec?'A new best':`Your best is round ${b.round}`;$('overh').textContent=S.won&&!S.down?M().held:M().fallen;show('over');if(locked())document.exitPointerLock();SND.bell();bestLine();

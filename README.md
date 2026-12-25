@@ -38,8 +38,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `t.py` | Horror, from watching real rounds: dark while you fight, room names clear of tips, bosses that bleed and fall |
 | `u.py` | Horror: legs come off and they crawl, bodies that get back up, the dead already lying there, four new scares, heavier gore |
 | `v.py` | Horror: stays dark close to walls, and a proper death scene (they feed on you; tap to skip) |
+| `w.py` | A clear view on a phone (prompts along the bottom edge, fainter buttons), and how a Horror run ended |
 
-To add something, write a `w.py` and add `w` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write an `x.py` and add `x` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -69,6 +70,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node horror.js check  # Horror's rules; or: film <prefix> <world>, title <prefix>
     node play.js 0 pic    # pictures from a real Horror run, as the test player sees it
     node terror.js check   # crawlers, bodies that rise, the worst scares (film <world> <prefix> for pictures)
+    node view.js           # nothing written on a phone sits where the zombies come from
     node die.js            # the end of a Horror run, for every kind of killer
     node gore.js check    # Horror's blood and limbs; or: film <world> <prefix>
     node glare.js 0       # Horror: is any spot bleached by your own light, or too dark to read
