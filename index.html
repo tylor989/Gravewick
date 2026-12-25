@@ -109,7 +109,7 @@ input[type=range]{width:100%;accent-color:var(--wisp)}input[type=checkbox]{width
 /* fainter buttons, so you can see who is behind them */
 #touch button{background:#f0e4cf1a;box-shadow:inset 0 0 0 2px #f0e4cf6b;text-shadow:0 1px 3px #000,0 0 6px #000}#touch button:active{background:#f0e4cf4d}
 @media(max-height:500px) and (orientation:landscape){.stats{gap:6px 30px;margin:8px 0 18px}.stats b{font-size:42px}}
-.dread #pops{display:none}.dread .bl,.dread .br{opacity:.72}.dread .cross.hit i,.dread .cross.crit i{background:#c9b8a4;box-shadow:none}
+.dread #pops{display:none}.dread #touch{opacity:.55}.dread .bl,.dread .br{opacity:.72}.dread .cross.hit i,.dread .cross.crit i{background:#c9b8a4;box-shadow:none}
 .gripped #touch,.gripped .banner,.gripped .from{opacity:.12!important}.gripped #prompt{font-size:22px!important}
 #killer{margin:0 0 6px;font-size:20px;color:#e2574c}#killer:empty{display:none}
 .dread #over{background:linear-gradient(90deg,#050304f5 0,#050304e0 45%,#05030470 75%,#05030433 100%)}
@@ -511,7 +511,7 @@ const QUALITY={low:{pr:1.4,ao:0,rays:0,shadow:1024,mist:0,lod:3.6,lights:2},medi
 let qName=store.get('opts',{}).gfx||(isTouch?'low':'high'),Q=QUALITY[qName]||QUALITY.high,scl=1,eco=0; // eco: how far the picture has been eased back to keep up
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(74,1,.06,320);cam.rotation.order='YXZ';
 const vm=new T.Scene(),vmCam=new T.PerspectiveCamera(66,1,.01,10);
-const uT={value:0},uIce={value:0},uRed={value:0},uWx={value:0},envs=[],dimU=[V(1,1,1)],uDk={value:1},SHV=[],shU=Array.from({length:9},()=>V()),MOON=V(38,78,-150).normalize();
+const uT={value:0},uIce={value:0},uHr={value:0},uRed={value:0},uWx={value:0},envs=[],dimU=[V(1,1,1)],uDk={value:1},SHV=[],shU=Array.from({length:9},()=>V()),MOON=V(38,78,-150).normalize();
 // fog that pools near the ground and glows toward the moon
 T.ShaderChunk.fog_pars_vertex='#ifdef USE_FOG\nvarying vec3 vFw;\n#endif';
 T.ShaderChunk.fog_vertex='#ifdef USE_FOG\nvFw=mvPosition.xyz*mat3(viewMatrix);\n#endif';
@@ -687,7 +687,7 @@ varying float vMet;varying vec3 vWp;
 uniform float gr;float gW;
 #endif
 #ifdef ZED
-uniform float dis,ice,hit,cold,wnd,seed;uniform vec3 hide;uniform sampler2D zt;varying vec3 vK;varying float vTear;
+uniform float dis,ice,hit,cold,wnd,seed,hr;uniform vec3 hide;uniform sampler2D zt;varying vec3 vK;varying float vTear;
 #endif
 vec4 tri(vec3 p,vec3 n){vec3 w=pow(abs(n),vec3(4.));w/=w.x+w.y+w.z;return texture2D(dt,p.zy)*w.x+texture2D(dt,p.xz)*w.y+texture2D(dt,p.xy)*w.z;}
 #ifdef ZED
@@ -712,18 +712,21 @@ if(vTear>.12&&zC>.5&&texture2D(dt,vec2(vOP.x*1.5+vOP.z*1.1+seed,vOP.y*.42)).b<(v
 diffuseColor.rgb*=mix(1.,.12+1.05*dq.r,dp.w*(1.-.7*zF));
 {vec3 b=diffuseColor.rgb;float lo=texture2D(dt,vec2(vOP.x+vOP.z*.6,vOP.y)*.8+seed).b;
 vec3 fl=b*(.62+1.*zq.a)*(.72+.6*zq.r);fl=mix(fl,fl*vec3(.72,.36,.42),smoothstep(.5,.82,lo)*.9);fl=mix(fl,fl*vec3(.62,.86,.5),smoothstep(.42,.12,lo)*.75);fl=mix(fl,vec3(.035,.02,.05),zq.g*.62*(1.-zW));
+fl=mix(fl,vec3(dot(fl,vec3(.34)))*vec3(1.,1.02,.9),hr*.6);fl*=mix(1.,.45+.75*zq.a,hr);
 vec3 cl=b*(.62+1.35*zq.b)*(.75+.6*zq.a);cl=mix(cl,vec3(.022,.014,.01),smoothstep(.52,.9,lo+vTear*.3)*.72);
 b=mix(b,fl,zF);b=mix(b,cl,zC);
 float bl=smoothstep(.66,.8,texture2D(dt,vec2(vOP.x*.9-vOP.z*.5,vOP.y*.55)+seed*1.7).b+.12*dq.g)*(1.-.6*vMet)*step(.01,zF+zC)*hide.x;
 float wn=wnd>0.?smoothstep(1.08-wnd*.7,1.13-wnd*.7,texture2D(dt,vec2(vOP.x+vOP.z*.7,vOP.y)*1.15+seed*2.3).b+.16*zq.a):0.;
-b=mix(b,vec3(.085,.007,.006)*(.5+zq.a),bl*.85);b=mix(b,vec3(.2,.012,.01)*(.35+1.1*zq.r),wn*(1.-.75*vMet));
+b=mix(b,vec3(.085,.007,.006)*(.5+zq.a),bl*.85);b*=mix(1.,.62,zC*hr);b=mix(b,mix(vec3(.2,.012,.01),vec3(.092,.005,.006),hr)*(.35+1.1*zq.r),wn*(1.-.75*vMet));
 if(hide.y>0.){float ck=zq.g;b*=(.45+.95*zq.a)*(.6+.75*zq.r);b=mix(b,vec3(.012,.011,.014),ck*.85);b=mix(b,vec3(.05,.075,.035),smoothstep(.55,.8,lo)*.55);}
 if(hide.z>0.){float fr=texture2D(zt,vec2((vOP.x+vOP.y)*7.,vOP.z*1.3-vOP.y*.9)+seed).r;b*=mix(1.,.28+1.45*fr,hide.z);zq.r=mix(zq.r,fr*1.7,hide.z);}
-zW=max(zW,max(bl*.45,wn));b=mix(b,b*vec3(1.1,.75,.72),zW*.5);diffuseColor.rgb=b;}
+zW=max(zW,max(bl*.45,wn));b=mix(b,b*vec3(1.1,.75,.72),zW*.5);
+if(hr>0.&&vOP.z>.055&&abs(vOP.y)<.3&&hide.z<.5){vec2 e=vec2(abs(vOP.x)-.06,vOP.y-.024);float so=smoothstep(.05,.02,length(e*vec2(1.,1.15))),w=.011*(1.+(vOP.y-.02)*3.)*(.5+1.2*zq.r),ru=smoothstep(w+.005,w-.002,abs(e.x+.006*sin(vOP.y*60.+seed*9.)))*step(vOP.y,.02)*smoothstep(-.16-.05*sin(seed*7.+sign(vOP.x)),-.05,vOP.y);b*=1.-max(so*.97,ru*.9)*hr;}
+diffuseColor.rgb=b;}
 #endif
 #ifdef ZED
 float bn=1.;if(dis>0.){bn=texture2D(dt,vWp.xz*.55+vWp.y*.37).b;if(bn<dis)discard;}
-diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.22,.5,.68)*(.5+dq.r),ice*.85);
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.22,.5,.68)*(.5+dq.r),ice*mix(.85,.3,hr));
 #endif`)
   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+(dq.g-.5)*dp.z,.07,1.);\n#ifdef ZED\nroughnessFactor=mix(roughnessFactor,.5+.35*(1.-zq.r),zF);roughnessFactor=mix(roughnessFactor,.95,max(zC*.7,max(hide.y,hide.z)*.85));roughnessFactor=mix(roughnessFactor,.2+.2*zq.a,zW);roughnessFactor=mix(roughnessFactor,.12,ice);\n#endif')
   .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\n#ifdef SCULPT\nmetalnessFactor=vMet;roughnessFactor=mix(roughnessFactor,.28+dq.r*.3,vMet);\n#endif')
@@ -733,10 +736,14 @@ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.22,.5,.68)*(.5+dq.r),ice*.85);
 hh=hh*(1.-.7*zF)+.0052*zq.r*zF+.0034*zq.b*zC-.0022*zq.g*zF+hide.y*(.006*zq.r-.007*zq.g)+hide.z*.004*zq.r;
 #endif
 vec3 a=dFdx(-vViewPosition),b=dFdy(-vViewPosition),rA=cross(b,normal),rB=cross(normal,a);float dd=dot(a,rA);normal=normalize(abs(dd)*normal-sign(dd)*(dFdx(hh)*rA+dFdy(hh)*rB));}`)
+  .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+#ifdef ZED
+{float wt=mix(1.,.1+.6*zW,hr);reflectedLight.indirectSpecular*=wt;reflectedLight.directSpecular*=mix(1.,.3+.8*zW,hr);}
+#endif`)
   .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
 #ifdef ZED
 float rm=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),3.);
-totalEmissiveRadiance+=mix(vec3(.13,.03,.022),vec3(.05,.11,.19),cold)*rm*(1.-ice)+vec3(.12,.5,.8)*ice*(rm+.12)+vec3(1.,.42,.2)*hit*(.25+rm);
+totalEmissiveRadiance+=mix(vec3(.13,.03,.022),vec3(.05,.11,.19),cold)*rm*(1.-ice)*(1.-.92*hr)+vec3(.12,.5,.8)*ice*(rm+.12)*(1.-.88*hr)+vec3(1.,.42,.2)*hit*(.25+rm);
 totalEmissiveRadiance+=vec3(9.,2.2,.4)*smoothstep(.09,0.,bn-dis)*step(.001,dis);
 #endif`);
 }
@@ -1038,8 +1045,8 @@ const panes=[];
     g.fillStyle=P[0];g.beginPath();g.moveTo(128,290);g.quadraticCurveTo(60,380,52,600);g.lineTo(204,600);g.quadraticCurveTo(196,380,128,290);g.fill();g.stroke();g.fillStyle=P[1];g.beginPath();g.moveTo(108,350);g.lineTo(148,350);g.lineTo(158,600);g.lineTo(98,600);g.fill();g.stroke();g.fillStyle=P[3];g.beginPath();g.arc(128,300,46,0,7);g.fill();g.stroke();g.fillStyle='#f3dfbf';g.beginPath();g.ellipse(128,304,22,28,0,0,7);g.fill();g.stroke();g.strokeStyle=P[3];g.lineWidth=7;g.beginPath();g.moveTo(190,290);g.lineTo(190,600);g.stroke();g.strokeStyle='#050204';g.lineWidth=14;g.strokeRect(0,-90,w,h+90)});
   const T2=[glassT(0),glassT(1)],fr=[[],[]],pg=new T.PlaneGeometry(1.28,3.1),fg=band(.64,.17,1.1,3.05,4.18,.42);
   [[14,14,0,-1],[19,14,0,-1],[12,22,-1,0],[21,20,1,0],[4,14,0,-1],[2,22,-1,0],[29,14,0,-1],[31,16,1,0],[17,3,0,-1],[15,3,0,-1],[10,10,-1,0],[23,10,1,0],[3,4,0,-1],[27,4,0,-1],[29,4,0,-1]].forEach(([x,z,dx,dz],i)=>{const mi=mapAt(x);world=WORLDS[mi];
-    if(kind[I(x+dx,z+dz)]!==WALL)return;const m=mount(x,z,dx,dz,.93),t=T2[i%2],gm=new T.MeshBasicMaterial({map:t,transparent:true,fog:false});gm.color.setRGB(2.1,2.1,2.1);panes.push([gm,2.1,.5]);const p=addM(pg,gm,null,false);p.position.set(m.x,2.63,m.z);p.rotation.y=m.ry;fr[mi].push([fg,'#a8948a',m.x,0,m.z,0,m.ry]);
-    if(dz<0){const f=new T.Mesh(new T.PlaneGeometry(1.7,4.4),new T.MeshBasicMaterial({map:t,transparent:true,opacity:.3,blending:T.AdditiveBlending,depthWrite:false}));panes.push([f.material,1,.35]);f.rotation.x=-Math.PI/2;f.rotation.z=.25;f.position.set(m.x-.7,.02,m.z+3.5);world.add(f)}});
+    if(kind[I(x+dx,z+dz)]!==WALL)return;const m=mount(x,z,dx,dz,.93),t=T2[i%2],gm=new T.MeshBasicMaterial({map:t,transparent:true,fog:false});gm.color.setRGB(2.1,2.1,2.1);panes.push([gm,2.1,.2]);const p=addM(pg,gm,null,false);p.position.set(m.x,2.63,m.z);p.rotation.y=m.ry;fr[mi].push([fg,'#a8948a',m.x,0,m.z,0,m.ry]);
+    if(dz<0){const f=new T.Mesh(new T.PlaneGeometry(1.7,4.4),new T.MeshBasicMaterial({map:t,transparent:true,opacity:.3,blending:T.AdditiveBlending,depthWrite:false}));panes.push([f.material,1,.15]);f.rotation.x=-Math.PI/2;f.rotation.z=.25;f.position.set(m.x-.7,.02,m.z+3.5);world.add(f)}});
   for(const mi of[0,1])addM(bake(fr[mi]),mat,WORLDS[mi]);
 }
 // doors: iron-bound oak sealed with a glowing sigil
@@ -1489,11 +1496,11 @@ const WRB=col('#c9d8cf');const wrH=(x,y,z)=>{const X=Math.abs(x);add(Math.max(el
 const wrU=(x,y,z)=>{const q=hy2(x,z),w=.075-y*.28;add(Math.max(Math.abs(q-w)-.022,y-.02,-.42-y+.09*Math.sin(Math.atan2(x,z)*5))*.75,mixc(SHR,SHR2,sst(-.1,-.4,y)*.7),.01);add(cap(x,y,z,0,0,0,0,-.4,0,.045,.035),BONE,.01)};
 const wraithG={body:await lod(wrB,[-.5,.05,-.42],[.5,1.68,.42],.022,hang),head:await lod(wrH,[-.3,-.36,-.32],[.3,.36,.24],.0135),up:await lod(wrU,[-.24,-.56,-.24],[.24,.09,.24],.0165),fore:foreG[0],leg:legG};
 const eyePair=(X,Y,Z,R,k)=>{const P=[],K=[];for(const s of[-1,1]){const g=new T.IcosahedronGeometry(R,3).toNonIndexed(),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),c=Math.acos(clamp(z/R,-1,1)),v=c<.36?1:c<.6?.16*k:.02+.02*vn(x*900+50,y*900+50);P.push(x+s*X,y+Y,z+Z);K.push(v,c<.36?v*(c<.18?1.25:.75):v*.7,c<.36?v*(c<.18?2.2:.7):v*1.1)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(K,3));return g},eyeMat=(c,k)=>{const m=basic(c,k);m.vertexColors=true;return m};
-const eyeB=eyePair(.06,.026,.112,.0245,1),houndEyeB=eyePair(.072,.044,.112,.0185,1),eyeM=eyeMat(0xff9a1c,6.5),houndEyeM=eyeMat(0x4fd0ff,9);
+const eyeB=eyePair(.06,.026,.112,.0245,1),eyeH=eyePair(.06,.024,.112,.0135,1),houndEyeB=eyePair(.072,.044,.112,.0185,1),eyeM=eyeMat(0xff9a1c,6.5),houndEyeM=eyeMat(0x4fd0ff,9);
 const spine=(s)=>{s.uniforms.bend=spine.u;s.vertexShader='uniform vec3 bend;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
 if(position.y>.84){float w=smoothstep(.84,1.3,position.y);vec3 q=position-vec3(0.,1.,0.);float c=cos(bend.z*w),n=sin(bend.z*w);q=vec3(c*q.x-n*q.y,n*q.x+c*q.y,q.z);c=cos(bend.y*w);n=sin(bend.y*w);q=vec3(c*q.x+n*q.z,q.y,c*q.z-n*q.x);c=cos(bend.x*w);n=sin(bend.x*w);transformed=vec3(q.x,c*q.y-n*q.z,n*q.y+c*q.z)+vec3(0.,1.,0.);}`)};
 const pool={},BIG={abbot:1,boss:1},HEXC=0xb86bff,ROTC=0xa6e04a;let zeds=[];
-const zedMat=()=>{const fx={dis:{value:0},ice:{value:0},hit:{value:0},cold:uIce,bend:{value:V()},jaw:{value:0},wnd:{value:0},seed:{value:Math.random()},hide:{value:V(1,0,0)}},m=stuff({def:isTouch?'SCULPT ZED LITE':'SCULPT ZED',fx,scale:2.1,bump:.014,wear:.6,vary:.45,rough:.8});return m};
+const zedMat=()=>{const fx={hr:uHr,dis:{value:0},ice:{value:0},hit:{value:0},cold:uIce,bend:{value:V()},jaw:{value:0},wnd:{value:0},seed:{value:Math.random()},hide:{value:V(1,0,0)}},m=stuff({def:isTouch?'SCULPT ZED LITE':'SCULPT ZED',fx,scale:2.1,bump:.014,wear:.6,vary:.45,rough:.8});return m};
 function makeZed(type){
   const pk=type+mapId,p=(pool[pk]||(pool[pk]=[])).pop(),dog=type==='hound'||type==='wolf',W=mapId;if(p){p.g.visible=true;p.g.rotation.order='XYZ';p.g.rotation.set(0,0,0);p.g.scale.setScalar(p.scale);if(p.c0){p.m.color.copy(p.c0);p.c0=null}return p}
   const g=new T.Group(),G=type==='zed'?pick(W?wGeo:zGeo):type==='boss'&&W?kingG:type==='abbot'&&W?wGeo[1]:BIG[type]?abbotG:type==='caster'?(W?seerG:zGeo[1]):type==='bloat'?(W?rimeG:bloatG):type==='garg'?gargG:type==='wraith'?wraithG:type==='wolf'?wolfG:houndG,m=zedMat(),z={type,pk,dog,g,m,fx:m.fx,parts:[],lod:-1},put=(geo,x,y,zz,par)=>{const o=addM(geo[1],m,par||g);o.position.set(x,y,zz);o.userData.g=geo;z.parts.push(o);return o};
@@ -1529,7 +1536,7 @@ function spawnZed(type,win){
   if(type==='garg'||type==='wraith'){z.state='chase';(type==='garg'?perch:haunt)(z)}else if(win){z.state='walk';const s=rnd(-2.5,2.5);z.pos=V(win.pos.x+win.dx*rnd(7,10)+(win.dz?s:0),0,win.pos.z+win.dz*rnd(7,10)+(win.dx?s:0));if(!(!ghosting&&!z.big&&Math.random()<dusk()*.75&&riseNear(z))&&!((!mapId||!z.big)&&digs(win)&&rise(z))){z.pos.y=groundAt(z.pos.x,z.pos.z);puff(V(z.pos.x,z.pos.y+.3,z.pos.z),mapId?0x9fb8d0:0x5a2a20,14,2,.3,.8,3,2)}}
   else{const p=openCell();z.state='chase';z.pos=V(p.x,groundAt(p.x,p.z),p.z);const c=V(p.x,z.pos.y+1,p.z);if(mapId){smoke(c,9,0xb4c8dc,2.4,1.5,.6);puff(c,0xdcecff,70,7,.24,.9,5);play('gust',{p:c,v:.8})}else{arc(V(p.x+rnd(-2,2),16,p.z+rnd(-2,2)),c,0xbff4ff,.7,.25,.09);scorch(c,2);smoke(c,4,0x3a4a50,1,1.2,.5);flash(c,0x7fe6ff,4);puff(c,0x7fe6ff,30,5,.2);play('zap',{p:c,v:.75,wet:.5})}}
   if(type==='boss'&&!mapId){z.m.color.setRGB(1.5,.62,.45);z.halo.material.color.setHex(M().halo).multiplyScalar(1.5)}if(z.arm)z.arm.visible=true;if(type==='wolf'){z.alpha=S.alpha===false;S.alpha=true;z.scale=z.alpha?1.62:rnd(1.12,1.26);z.g.scale.setScalar(z.scale);if(z.alpha)z.max=z.hp*=3.2;z.cool=rnd(1,2.6)}
-  z.fx.dis.value=z.fx.ice.value=z.fx.hit.value=z.fx.wnd.value=z.fx.jaw.value=0;z.fx.seed.value=Math.random();z.head.visible=true;if(!z.dog&&type!=='wraith')for(const m of[...z.arms,...z.legs])m.visible=true;if(z.stubs)for(const m of z.stubs)if(m)m.visible=false;z.lost=false;z.legR=z.armR=z.nt=0;z.nx=1e9;z.bl=-9;z.feed=null;z.crawl=0;z.wake=0;z.rose=false;z.wk=undefined;z.trP=null;z.halted=false;z.lie=undefined;z.wn0=S.hor&&!dryOne(z)&&type!=='boss'?z.fx.wnd.value=rnd(.12,.42):0;z.jo=0;z.vo=(type==='bloat'?.8:type==='caster'?1.12:z.big?.9:1)*rnd(.86,1.14);
+  z.fx.dis.value=z.fx.ice.value=z.fx.hit.value=z.fx.wnd.value=z.fx.jaw.value=0;z.fx.seed.value=Math.random();z.head.visible=true;if(!z.dog)z.eye.geometry=S.hor?eyeH:eyeB;if(!z.dog&&type!=='wraith')for(const m of[...z.arms,...z.legs])m.visible=true;if(z.stubs)for(const m of z.stubs)if(m)m.visible=false;z.lost=false;z.legR=z.armR=z.nt=0;z.nx=1e9;z.bl=-9;z.feed=null;z.crawl=0;z.wake=0;z.rose=false;z.wk=undefined;z.trP=null;z.halted=false;z.lie=undefined;z.wn0=S.hor&&!dryOne(z)&&type!=='boss'?z.fx.wnd.value=rnd(.12,.42):0;z.jo=0;z.vo=(type==='bloat'?.8:type==='caster'?1.12:z.big?.9:1)*rnd(.86,1.14);
   if(z.tor){z.fx.bend.value.set(0,0,0);z.tor.rotation.set(0,0,0);z.ch={h:rnd(.12,.42),lp:Math.random()<.5?0:1,lm:Math.random()<.6?rnd(.3,1):rnd(0,.2),ar:[rnd(0,1),rnd(0,1)],tw:rnd(-.16,.16),sd:rnd(-.22,.22),at:Math.random()<.5?0:1};if(!z.big&&type!=='garg'&&type!=='wraith'){const q=rnd(.9,1.08);z.body.scale.set(q,1,rnd(.92,1.06));z.head.scale.set(rnd(.95,1.06)/q,rnd(.94,1.09),1)}}z.eye.visible=true;z.eye.scale.setScalar(S.hor?1.18:1);z.stalk=false;if(S.hor&&type!=='boss'){z.max=z.hp*=Math.min(2.8,1.35+S.round*.08);if(type==='zed'&&!ghosting&&S.round>=2&&Math.random()<Math.min(.5,.24+S.round*.03)+.3*dusk()){z.stalk=true;z.eye.visible=false;z.speed=4.4;z.seen=0;z.cl=0;z.held=false;z.hl=z.hp}}z.parts.forEach(m=>m.castShadow=true);z.g.position.copy(z.pos);zeds.push(z);return z;
 }
 function openCell(){const o=[];for(let i=0;i<flow.length;i++)if(flow[i]>=4&&flow[i]<=13)o.push(i);const c=o.length?pick(o):I(at(M().start[0]),18);return{x:mid(c%GW),z:mid(c/GW|0)}}
@@ -1928,7 +1935,7 @@ function stepZed(z,dt){
   if(S.grab&&S.grab.z===z&&!S.down){grabbing(z,dt);return true}if(z.feed&&S.down){feeding(z,dt);return true}if(z.wake>0)return standing(z,dt);if(S.halt>0&&z.state==='chase'&&!z.big&&!z.air&&!z.crawl&&z.type!=='wraith'){haltPose(z,dt);return true}
   if(z.stalk&&z.state==='chase'&&held(z,dt)){g.position.x=z.pos.x;g.position.z=z.pos.z;return true}
   if(z.type==='wraith')return stepWraith(z,dt);if(z.type==='garg'){if(z.air)return stepGarg(z,dt);foldWings(z,dt);if(!(z.stun>0)&&!below()&&!S.down&&(z.cool-=dt)<0&&!(z.atk>0)){z.air=1;z.cool=rnd(1.6,3);z.gy=z.pos.y;flap(z)}}
-  const sp=z.speed*(S.rush>0&&!z.big?1.35:1)*(z.crawl?.55+.75*Math.max(0,Math.sin(z.ph*1.6)):1)*(z.stun>0?0:z.slow>0?(z.type==='boss'?.7:.35):1),px=P.pos.x,pz=P.pos.z;let mv=0,face=null;
+  const sp=z.speed*(S.rush>0&&!z.big?1.35:1)*(z.crawl?.55+.75*Math.max(0,Math.sin(z.ph*1.6)):1)*(z.stun>0?0:z.slow>0?(z.type==='boss'?.7:.35):1)*(S.hor&&!z.big&&!z.dog?S.surge&&S.flk>0&&z.pos.distanceTo(P.pos)>3.6?3:S.stare>0&&z.pos.distanceTo(P.pos)>2.2?0:1:1),px=P.pos.x,pz=P.pos.z;let mv=0,face=null;
   const dx=px-z.pos.x,dz=pz-z.pos.z,dist=Math.hypot(dx,dz)||.01,w=z.win,lvl=Math.abs(P.fy-z.pos.y)<1.35*Math.max(1,z.scale);
   if((z.groan-=dt)<0){z.groan=rnd(4,11);if(S.hor&&dist<9&&!z.big&&!inSight(z.pos.x,z.pos.z)){}else if(!z.dog)SND.groan(z.pos,z);else play('growl',{p:z.pos,v:.5,rate:z.vo})}
   if(z.state==='walk'){const tx=w.pos.x+w.dx*1.35,tz=w.pos.z+w.dz*1.35,ax=tx-z.pos.x,az=tz-z.pos.z,d=Math.hypot(ax,az);face=[ax,az];z.wd=d;z.lead=!zeds.some(q=>q!==z&&!q.dead&&q.win===w&&(q.state==='break'||q.state==='climb'||q.state==='walk'&&(q.lead||q.wd<d)));
@@ -2006,7 +2013,7 @@ const vmL=new T.PointLight(0x7fe6ff,1.2,1.6,1.4);staff.add(vmL);vmL.position.set
   const rod=(x,y,z)=>{const a=Math.atan2(x,z),w=y*9,ox=.006*Math.sin(y*7),oz=.006*Math.cos(y*6),r=.0205+.0032*Math.sin(a*3+w)+.0018*Math.sin(a*7-w*2);add(Math.max((Math.hypot(x-ox,z-oz)-r)*.8,y-.36),mixc(BK,BK2,.5+.5*Math.sin(a*3+w+3.1)),.01);
     for(let k=0;k<4;k++){const g=k*1.571+.5,s=Math.sin(g),c=Math.cos(g),q=(r,y,t=0)=>[Math.sin(g+t)*r,y,Math.cos(g+t)*r];add(chain(x,y,z,[q(.014,.28,-.8),q(.042,.36,-.3),q(.078,.44),q(.086,.52,.25),q(.066,.61,.55),q(.032,.675,.9),q(.04,.72,1.3)],.0165,.0045),BK,.012);add(chain(x,y,z,[q(.078,.44),q(.105,.475,-.3),q(.1,.51,-.5)],.007,.003),BK2,.006)}
     for(const Y of[.27,.3,-.21])add(Math.hypot(Math.hypot(x-ox,z-oz)-.025,y-Y)-.0065,GD,.004);add(Math.max(Math.hypot(x-ox,z-oz)-.0245,Math.abs(y-.285)-.012),GD,.003)};
-  const k=isTouch?1.7:1;const rodM=stuff({def:'SCULPT GOREY',fx:{gr:uGore},scale:5.5,bump:.0022,wear:.4,vary:.3,rough:.62});rodM.side=T.DoubleSide;staff.rod=addM(sculpt(rod,[-.13,-.62,-.13],[.13,.75,.13],.0068*k),rodM,staff,false);addM(sculpt(fist,[-.07,-.52,-.09],[.33,.03,.5],.0074*k),vmM,staff,false);addM(sculpt(handF,[-.24,-.32,-.17],[.13,.11,.5],.0064*k),vmM,hand,false);await load(98);
+  const k=isTouch?1.7:1;panes.skin=vmM;const rodM=stuff({def:'SCULPT GOREY',fx:{gr:uGore},scale:5.5,bump:.0022,wear:.4,vary:.3,rough:.62});rodM.side=T.DoubleSide;staff.rod=addM(sculpt(rod,[-.13,-.62,-.13],[.13,.75,.13],.0068*k),rodM,staff,false);addM(sculpt(fist,[-.07,-.52,-.09],[.33,.03,.5],.0074*k),vmM,staff,false);addM(sculpt(handF,[-.24,-.32,-.17],[.13,.11,.5],.0064*k),vmM,hand,false);await load(98);
   staff.gem=addM(new T.OctahedronGeometry(.042),gemM(0x7fe6ff),staff,false);staff.gem.scale.y=1.7;staff.gem.position.y=.52;staff.gl=glow(0x7fe6ff,.5,staff,.42);staff.gl.position.y=.52;
   hand.gl=glow(0x7fe6ff,.3,hand,.6);hand.gl.position.set(0,.09,-.05);hand.sig=sigil(0x7fe6ff,.2,hand,1);hand.sig.rotation.x=-Math.PI/2;hand.sig.position.set(0,.055,-.05);
 }
@@ -2483,9 +2490,12 @@ function stepDread(dt){
 let beamY=0,beamP=0,beamF=1;
 function stepLamp(dt){ // where the beam points, a moment behind your eyes
   const k=1-Math.exp(-dt*7),w=((P.yaw-beamY)%6.2832+9.4248)%6.2832-3.1416;beamY+=w*k;beamP+=(P.pitch-beamP)*k;const th=Math.tan(cam.fov*Math.PI/360),r=((P.yaw-beamY)%6.2832+9.4248)%6.2832-3.1416,a=cam.aspect;
-  if(!calm){if((S.flkT=(S.flkT??9)-dt)<0){S.flkT=S.flk>0?rnd(24,55):.55;S.flk=S.flk>0?0:1}const f=S.flk>0?.45+.55*Math.max(0,Math.sin(S.time*47)*Math.sin(S.time*19)):1;beamF+=(f-beamF)*Math.min(1,dt*30)}else beamF=1;
+  if(!calm){if((S.flkT=(S.flkT??9)-dt)<0){S.flkT=S.flk>0?rnd(26,55):1;S.flk=S.flk>0?0:1;if(S.flk)lampOut();else if(S.surge)lampBack()}const f=S.flk>0?(S.surge?(S.flkT>.8?.35+.65*Math.max(0,Math.sin(S.time*47)):0):.45+.55*Math.max(0,Math.sin(S.time*47)*Math.sin(S.time*19))):1;S.stare=Math.max(0,(S.stare||0)-dt);beamF+=(f-beamF)*Math.min(1,dt*30)}else beamF=1;
   beamV.set(clamp(r/(2*th*a),-.42,.42)+(calm?0:Math.sin(P.bob||0)*.008),clamp((beamP-P.pitch)/(2*th),-.4,.4)-.02,gloom*lit*(S.down?.55:1)*(beamF<.999?1:1),a);if(beamF<.999)beamV.z=1;lampF=beamF}
 let lampF=1;
+const runners=()=>zeds.filter(z=>!z.dead&&z.state==='chase'&&!z.big&&!z.air&&!z.stalk&&!(z.rise>0)&&!(z.wake>0)&&z.type!=='wraith'&&z.pos.distanceTo(P.pos)<22);
+function lampOut(){S.surge=S.round>1&&!(S.gap>0)&&!S.grab&&!S.down&&!S.boss&&!(S.out>0)&&!(S.halt>0)&&runners().length>0;if(!S.surge)return;S.hush=Math.max(S.hush||0,1.4);play('ember',{v:.35,rate:.7,gap:0})}
+function lampBack(){S.surge=false;S.stare=.6;let n=0;for(const z of runners().sort((a,b)=>a.pos.distanceTo(P.pos)-b.pos.distanceTo(P.pos))){z.jo=1.3;if(n++<2)play('screech',{p:z.pos,v:.5,rate:.62,at:.5,wet:.5})}play('heart',{v:.9,wet:0,gap:0})}
 /* ---- one that reaches you unseen does not hit you. it takes hold ---- */
 const GRAB={taps:5,max:3.2,bite:.62};
 const canGrab=z=>S.hor&&!S.grab&&!S.boss&&!z.big&&!z.dog&&!z.air&&(z.type==='zed'||z.type==='caster')&&S.round>2&&S.time>(S.grabAt||0)&&!(S.safe>S.time);
@@ -2562,7 +2572,7 @@ function toTitle(){wipe();S=fresh();waiting=false;$('resume2').hidden=true;$('pl
 /* ============ SCREENS ============ */
 const show=m=>{mode=m;if(AC)m==='pause'?AC.suspend():AC.resume();$('title').hidden=m!=='title';$('pause').hidden=m!=='pause';$('over').hidden=m!=='over';$('shop').hidden=m!=='shop';$('win').hidden=m!=='win';$('relic').hidden=m!=='relic';$('hud').hidden=m!=='play'&&m!=='pause';$('touch').hidden=!(touch&&!padOn&&m==='play');menuT=0;clearFocus();document.body.classList.toggle('touching',touch)};
 function wipe(){layGhost();hideEyes();for(const b of remains){b.on=false;b.m.visible=false}cleanGore();goreG.visible=false;lit=1;for(const z of zeds){z.g.visible=false;pool[z.pk].push(z)}zeds=[];for(const a of[shots,rifts,drops])for(const s of a)scene.remove(s.g);for(const f of fxs)scene.remove(f.g);fxs=[];lure=null;for(const q of curses)scene.remove(q.g);curses=[];lan.visible=false;document.body.classList.remove('slowed','steady');toasts.length=0;toastT=0;$('toast').classList.remove('on');froms.forEach(f=>{f.t=0;f.e.style.opacity=0});shots=[];rifts=[];drops=[];fires.forEach(f=>setFire(f,true));soulsClear();sarcs.forEach(u=>{u.r=0});caul.state=0;caul.book.visible=false;doors.forEach(d=>{setDoor(d,false);d.mesh.visible=true});wins.forEach(w=>{w.planks=5;drawPlanks(w)});skulls.forEach(k=>{k.lit=false;k.g.material.color.setHex(0x7fe6ff);k.g.scale.setScalar(.7);k.g.material.opacity=.35});flowCell=-1}
-function start(run){begun=1;audio();wipe();if(run&&(run.map||0)!==mapId)setMap(run.map?1:0);waiting=false;S=fresh();S.hor=run?!!run.s.hor:dread===1;if(S.hor){beamY=P.yaw;S.gap=9;S.dr=3.2;S.drL='hang'}for(const[m,a,b]of panes)m.color.setScalar(S.hor?b:a);document.body.classList.toggle('dread',S.hor);$('brirow').hidden=!S.hor;if(run){Object.assign(S,run.s);S.hor=!!run.s.hor;S.tr={melee:0,bolt:false,...run.s.tr};S.relics=(Array.isArray(S.relics)?S.relics:[]).filter(k=>RELICS[k]);S.hp=maxHp();S.mana=maxMana();if(S.round>1)S.runes=Math.max(0,S.runes-2);run.doors.forEach(i=>openDoor(doors[i],true));(run.lit||[]).forEach((v,i)=>{if(v){const k=skulls[i];k.lit=true;k.g.material.color.setHex(0xff5a45);k.g.scale.setScalar(1.4);k.g.material.opacity=1}});S.round--}else{S.hp=maxHp();S.mana=maxMana();if(up('tome')){S.slots.push({id:pick(RARITY[up('tome')>1?'rare':'common'].spells.filter(i=>i!=='bolt'&&here(i))),tier:0});S.cur=1}}P.fy=groundAt(...M().start);P.vy=0;P.pos.set(M().start[0],EYE+P.fy,M().start[1]);P.yaw=0;P.pitch=0;P.vx=P.vz=0;casting=lefting=false;tintStaff();show('play');hud();lock();S.dr=rnd(24,34);S.spurts=[];S.pools=[];S.gore=0;goreG.visible=S.hor;if(S.hor)dressGore();if(!run)banner(S.hor?'Stay in your light':M().open,'Mend windows, earn essence, open doors')}
+function start(run){begun=1;audio();wipe();if(run&&(run.map||0)!==mapId)setMap(run.map?1:0);waiting=false;S=fresh();S.hor=run?!!run.s.hor:dread===1;if(S.hor){beamY=P.yaw;S.gap=9;S.dr=3.2;S.drL='hang'}for(const[m,a,b]of panes)m.color.setScalar(S.hor?b:a);uHr.value=S.hor?1:0;panes.skin.color.setRGB(...(S.hor?[.34,.52,.68]:[1,1,1]));document.body.classList.toggle('dread',S.hor);$('brirow').hidden=!S.hor;if(run){Object.assign(S,run.s);S.hor=!!run.s.hor;S.tr={melee:0,bolt:false,...run.s.tr};S.relics=(Array.isArray(S.relics)?S.relics:[]).filter(k=>RELICS[k]);S.hp=maxHp();S.mana=maxMana();if(S.round>1)S.runes=Math.max(0,S.runes-2);run.doors.forEach(i=>openDoor(doors[i],true));(run.lit||[]).forEach((v,i)=>{if(v){const k=skulls[i];k.lit=true;k.g.material.color.setHex(0xff5a45);k.g.scale.setScalar(1.4);k.g.material.opacity=1}});S.round--}else{S.hp=maxHp();S.mana=maxMana();if(up('tome')){S.slots.push({id:pick(RARITY[up('tome')>1?'rare':'common'].spells.filter(i=>i!=='bolt'&&here(i))),tier:0});S.cur=1}}P.fy=groundAt(...M().start);P.vy=0;P.pos.set(M().start[0],EYE+P.fy,M().start[1]);P.yaw=0;P.pitch=0;P.vx=P.vz=0;casting=lefting=false;tintStaff();show('play');hud();lock();S.dr=rnd(24,34);S.spurts=[];S.pools=[];S.gore=0;goreG.visible=S.hor;if(S.hor)dressGore();if(!run)banner(S.hor?'Stay in your light':M().open,'Mend windows, earn essence, open doors')}
 let relAt=0;
 const relDue=r=>r>=RELAT&&(r-RELAT)%RELEVERY===0&&S.relR<r;
 function offerRelics(){
