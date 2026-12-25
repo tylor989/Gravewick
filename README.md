@@ -43,8 +43,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `y.py` | Horror: crawlers are rare, and bodies reused in a later run bleed as they should |
 | `z.py` | No round can get stuck on a zombie inside a wall; lost arms, lantern flickers and scares are less frequent; dark stained glass in Horror |
 | `za.py` | Horror: the dead look like corpses instead of glazed china, and when the lantern fails they come closer |
+| `zb.py` | Horror: the wraith is a black shroud with a long pale face; potions glow dimly in their own colours |
 
-To add something, write a `zb.py` and add `zb` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zc.py` and add `zc` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
