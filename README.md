@@ -46,8 +46,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zb.py` | Horror: the wraith is a black shroud with a long pale face; potions glow dimly in their own colours |
 | `zc.py` | Horror: the dead press against the boards and reach in through the windows; the gargoyle is black stone |
 | `zd.py` | Horror: an opening scene, and hounds that circle at the edge of the light before they come |
+| `ze.py` | Horror: its own voices, rough as real screams are: screams, a throat rattle, weeping, nails on stone, and the blow that lands with a scare |
 
-To add something, write a `ze.py` and add `ze` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zf.py` and add `zf` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -70,6 +71,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node zoo.js           # close portraits of the enemies
     node headshot.js      # the head you see is the head you hit
     node sound.js bank    # every sound: silent, broken or clipped takes
+    node scream.js scares # how far Horror's scares stand above the quiet, on a phone speaker too (or: voices, dead)
     node sound.js mix     # a busy fight, listening for clipping
     node stutter.js 0     # does the first of each enemy stall the picture? (1 for Winterhold)
     node frame.js new 0   # cost of a phone-sized frame; GAME=other.html to compare builds
