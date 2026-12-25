@@ -45,8 +45,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `za.py` | Horror: the dead look like corpses instead of glazed china, and when the lantern fails they come closer |
 | `zb.py` | Horror: the wraith is a black shroud with a long pale face; potions glow dimly in their own colours |
 | `zc.py` | Horror: the dead press against the boards and reach in through the windows; the gargoyle is black stone |
+| `zd.py` | Horror: an opening scene, and hounds that circle at the edge of the light before they come |
 
-To add something, write a `zd.py` and add `zd` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `ze.py` and add `ze` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -83,6 +84,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node walled.js         # zombies in walls get out, bodies in windows stay down
     node lamp.js check     # the lantern fails and they move (film <world> <prefix> for pictures)
     node press.js          # arms through every window
+    node intro.js check    # the opening and the hounds (film <world> <prefix> for pictures)
     node die.js            # the end of a Horror run, for every kind of killer
     node gore.js check    # Horror's blood and limbs; or: film <world> <prefix>
     node glare.js 0       # Horror: is any spot bleached by your own light, or too dark to read
