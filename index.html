@@ -1593,14 +1593,15 @@ function tear(z,what,d,sp=4){ // what: 'head', 'arm0', 'arm1', 'leg0', 'leg1'
   play('crack',{p,v:.55,rate:.8,gap:.05});play('squelch',{p,v:.6,gap:.05});spray(p,d,8,3.4,2.4);return true}
 function stepTorn(dt){for(const q of torn){if(!q||!(q.t>0))continue;q.t-=dt;if(q.t<=0){q.g.visible=false;continue}if(q.t<1.5)q.m.fx.dis.value=1.12*(1-q.t/1.5);if(q.rest)continue;const g=q.g,p=g.position;q.v.y-=15*dt;const nx=p.x+q.v.x*dt,nz=p.z+q.v.z*dt;if(solidAt(nx,nz)){if(Math.hypot(q.v.x,q.v.z)>2){play('squelch',{p,v:.4});wallSplat(p,q.v.x/9,q.v.z/9,.5,1)}q.v.x*=-.25;q.v.z*=-.25}else{p.x=nx;p.z=nz}p.y+=q.v.y*dt;
   g.rotateX(q.w.x*dt);g.rotateZ(q.w.z*dt);if((q.dr-=dt)<0){q.dr=.05;spray(p,_gd.set(0,0,0),1,1.4,.3)}
-  const f=groundAt(p.x,p.z)+(q.head?.12:.075);if(p.y<f&&q.v.y<0){p.y=f;stain('splat',p.x,f,p.z,rnd(.4,.7));if(q.n++<2&&q.v.y<-2){play('thud',{p,v:.35,rate:1.4});q.v.y*=-.3;q.v.x*=.5;q.v.z*=.5;q.w.multiplyScalar(.45)}else{q.rest=true;g.rotation.set(q.head?rnd(-1,1):Math.PI/2+rnd(-.1,.1),0,q.head?rnd(-1.4,1.4):rnd(6.28),'YXZ');if(!q.head){g.rotation.order='YXZ';g.rotation.set(Math.PI/2+rnd(-.08,.08),rnd(6.28),0)}stain('pool',p.x,f,p.z,rnd(.45,.8),{grow:4})}}}}
+  const f=groundAt(p.x,p.z)+(q.head?.12:.075)*q.g.scale.x;if(p.y<f&&q.v.y<0){p.y=f;stain('splat',p.x,f,p.z,rnd(.4,.7));if(q.n++<2&&q.v.y<-2){play('thud',{p,v:.35,rate:1.4});q.v.y*=-.3;q.v.x*=.5;q.v.z*=.5;q.w.multiplyScalar(.45)}else{q.rest=true;g.rotation.set(q.head?rnd(-1,1):Math.PI/2+rnd(-.1,.1),0,q.head?rnd(-1.4,1.4):rnd(6.28),'YXZ');if(!q.head){g.rotation.order='YXZ';g.rotation.set(Math.PI/2+rnd(-.08,.08),rnd(6.28),0)}stain('pool',p.x,f,p.z,rnd(.45,.8),{grow:4})}}}}
 /* ---- what a hit and a kill do ---- */
 const dryOne=z=>z.type==='garg'||z.type==='wraith',awayFrom=(z,p)=>{const x=z.pos.x-p.x,y=z.pos.z-p.z,l=Math.hypot(x,y)||1;return{x:x/l,z:y/l}};
 function bleed(z,dmg,o){ // still standing
   if(dryOne(z)||z.frz>0||S.time-(z.bl??-9)<.09)return;z.bl=S.time;const k=clamp(dmg/z.max,0,1),c=chest(z),d=awayFrom(z,P.pos);if(o.head)c.y+=.6*z.scale;spray(c,d,2+Math.round(k*12),2.5+k*3,1.6);if(k>.2){spray(c,{x:-d.x,z:-d.z},3,2,1.5);if(Math.random()<.5)stain('splat',z.pos.x+rnd(-.4,.4),z.pos.y,z.pos.z+rnd(-.4,.4),rnd(.4,.8));if(Math.random()<.4)wallSplat(c,d.x,d.z,rnd(.5,.9))}
   if(z.type==='zed'&&z.hp>0&&z.hp<z.max*.5&&dmg>z.max*.12&&!z.lost&&Math.random()<.4){z.lost=true;const i=Math.random()*2|0;if(tear(z,'arm'+i,d,3.4))S.spurts.push({z,x:z.arms[i].position.x*.95,y:1.45,t:1.6,n:0})}}
 function gore(z,o){ // dead
-  if(dryOne(z)||z.type==='boss')return;const h=z.how,c=chest(z),d=awayFrom(z,byP||P.pos),big=z.big||z.type==='bloat';z.lie=undefined;
+  if(z.type==='boss'){const c=chest(z),d=awayFrom(z,P.pos);tear(z,'head',d,4);if(z.stubs?.[0])z.stubs[0].scale.setScalar(.1);tear(z,'arm'+(Math.random()*2|0),d,5);spray(c,d,50,6,4.5,.034,.9);meat(c,d,16,5);stain('splat',z.pos.x,z.pos.y,z.pos.z,2.8);S.spurts.push({z,x:0,y:1.6,t:3.2,n:0,up:1.7});S.pools.push({z,t:.6,w:3});play('gib',{p:c,v:1,rate:.7,gap:0});play('crack',{p:c,v:.9,rate:.55,gap:0});return}
+  if(dryOne(z))return;const h=z.how,c=chest(z),d=awayFrom(z,byP||P.pos),big=z.big||z.type==='bloat';z.lie=undefined;
   if(h==='shatter'){meat(c,d,6,2);spray(c,d,8,3,2.4);stain('splat',z.pos.x,z.pos.y,z.pos.z,1.2);return}
   if(h==='ash'){spray(c,d,5,2,1.5);stain('pool',z.pos.x,z.pos.y,z.pos.z,.9,{grow:1.5});return}
   if(h==='crush'){meat(c,{x:0,z:0},12);spray(c,{x:0,z:0},34,6,3.5,.026,1);stain('splat',z.pos.x,z.pos.y,z.pos.z,2.1);play('gib',{p:c,v:.9});return}
@@ -1614,13 +1615,13 @@ function gore(z,o){ // dead
 // bodies lie where they fall, and only so many at once
 const LIES={'':.58,fling:.74,jolt:.92,fold:.67};
 function lying(z,dt){
-  if(!S.hor||z.big||dryOne(z)||z.dead<(LIES[z.how||'']??1e9))return false;
-  if(z.lie===undefined){z.lie=rnd(9,14);const l=zeds.filter(q=>q.dead&&q.lie>0);if(l.length>GCAP.lie)l[0].lie=0}
+  if(!S.hor||dryOne(z)||z.dead<(LIES[z.how||'']??1e9))return false;
+  if(z.lie===undefined){z.lie=rnd(9,14);if(isTouch){z.lod=1;for(const m of z.parts){m.geometry=m.userData.g[1];m.castShadow=false}}const l=zeds.filter(q=>q.dead&&q.lie>0);if(l.length>GCAP.lie)l[0].lie=0}
   return(z.lie-=dt)>0}
 function bled(d,all){ // your own
   S.gore=Math.min(1,(S.gore||0)+d*.012);const f=fwd(),p=V(P.pos.x,P.pos.y-.35,P.pos.z).addScaledVector(f,.35);spray(p,{x:f.x,z:f.z},all?40:7,all?3:1.8,all?3.4:.9,.016,.8);stain('splat',P.pos.x+rnd(-.5,.5),P.fy,P.pos.z+rnd(-.5,.5),all?1.8:rnd(.4,.8));if(all)stain('pool',P.pos.x,P.fy,P.pos.z,1.9,{grow:2.4})}
 function stepGore(dt){
-  for(const s of S.spurts){s.t-=dt;if((s.n-=dt)<0&&s.z.g.visible){s.n=.055;const p=s.z.body.localToWorld(V(s.x,s.y,.02)),k=.55+.45*Math.sin(s.t*15);spray(p,_gd.set(rnd(-1,1),0,rnd(-1,1)),3,.9*k,s.up?3.6*k:1.2,.019,.4)}}
+  for(const s of S.spurts){s.t-=dt;if((s.n-=dt)<0&&s.z.g.visible){s.n=.055;const p=s.z.body.localToWorld(V(s.x,s.y,.02)),k=.55+.45*Math.sin(s.t*15);spray(p,_gd.set(rnd(-1,1),0,rnd(-1,1)),3,.9*k,s.up?3.6*s.up*k:1.2,.019*(s.up>1?1.5:1),.4)}}
   S.spurts=S.spurts.filter(s=>s.t>0);
   for(const q of S.pools){q.t-=dt;if(q.t<=0&&q.z.dead){const z=q.z,a=z.yaw,s=(z.how===''||!z.how)?(z.fall||-1):z.how==='fling'?-1:1,l=z.dog?0:.95*z.scale;stain('pool',z.pos.x+Math.sin(a)*l*s,z.pos.y,z.pos.z+Math.cos(a)*l*s,q.w,{grow:4});if(Math.random()<.5)play('drip',{p:z.pos,v:.3,at:.8})}}
   S.pools=S.pools.filter(q=>q.t>0);
@@ -1709,7 +1710,7 @@ function kill(z,o={}){
   if(o.melee&&++S.tr.melee>=10)chal('staff');if(S.crits>=25)chal('heads');
   z.cast=0;if(z.type==='caster')z.orb.scale.setScalar(.07);
   if(z.type==='bloat'&&(o.self||!o.free))burst(c.clone().setY(z.pos.y+1),1,o.self);
-  if(z.bounty){earn(z.bounty);z.bounty=0}if(z.type==='boss'){S.bonus+=40;chal(mapId?'king':'boss');flash(c,0xffb040,9);ring(c,0xffb638,14,1.2);puff(c,0xffb050,160,11,.3,1.4,3,3);SND.bell();SND.big(c);S.shake=.6;toast(M().boss+' falls. +40 souls when this run ends',4.5);for(const q of[...zeds])if(!q.dead&&q!==z)hurt(q,1e9,{free:true,quiet:true});S.toSpawn=0;if(!S.won){S.won=true;S.winT=3.2}}
+  if(z.bounty){earn(z.bounty);z.bounty=0}if(z.type==='boss'){S.bonus+=40;chal(mapId?'king':'boss');if(S.hor){flash(c,0xff3020,4);ring(z.pos,0x8a0a08,9,1.1)}else{flash(c,0xffb040,9);ring(c,0xffb638,14,1.2);puff(c,0xffb050,160,11,.3,1.4,3,3)}SND.bell();SND.big(c);S.shake=.6;toast(M().boss+' falls. +40 souls when this run ends',4.5);for(const q of[...zeds])if(!q.dead&&q!==z)hurt(q,1e9,{free:true,quiet:true});S.toSpawn=0;if(!S.won){S.won=true;S.winT=3.2}}
   const inside=z.state!=='walk'&&z.state!=='break'&&z.state!=='climb';
   if(!o.free&&inside&&(z.big||S.dropsLeft>0&&Math.random()<.045)){if(!z.big)S.dropsLeft--;dropItem(z.pos)}
   if(z.dog&&!S.toSpawn&&!zeds.some(q=>!q.dead))dropItem(z.pos,'mana');
@@ -2199,7 +2200,7 @@ function hud(){
 let hudKey='';
 function hudTick(){
   $('mana').style.transform=`scaleX(${clamp(S.mana/maxMana(),0,1)})`;{const h=Math.ceil(S.hp),f=clamp(S.hp/maxHp(),0,1);$('hp').style.transform=`scaleX(${f})`;if($('hpn').textContent!==String(h))$('hpn').textContent=h;$('hpbox').classList.toggle('low',f<.35)}$('frost').style.opacity=S.cold/100;$('hurt').style.opacity=clamp(1-S.hp/maxHp(),0,1)*.95;
-  const t=`Runes ${S.runes}   ${S.blink>0?'Blink in '+Math.ceil(S.blink)+'s':'Blink ready'}`,tm=(S.insta>0?`Death's Hour ${Math.ceil(S.insta)}`:'')+(S.insta>0&&S.double>0?'   ':'')+(S.double>0?`Double Essence ${Math.ceil(S.double)}`:'')+(flamesUp.length?`${S.insta>0||S.double>0?'   ':''}Soul flames ${S.tollN} of ${BELL.n}   ${Math.ceil(S.toll)}`:'')+(S.storm>0?`${S.insta>0||S.double>0?'   ':''}Blizzard ${Math.ceil(S.storm)}${S.cold>=100?'   Freezing: get to a fire':S.cold>35?'   Getting cold':''}`:''),r=roomIdx(),left=S.gap>0||!S.round?99:S.toSpawn+zeds.reduce((n,z)=>n+!z.dead,0),pl=(r>=0?ROOMS[r].name:'')+(dusk()>.02?', dark':'')+(left>0&&left<6&&!S.boss?`   ${left} left`:'');{const b=S.boss&&zeds.find(z=>z.type==='boss'&&!z.dead);if($('boss').hidden!==!b)$('boss').hidden=!b;if(b){const e=$('boss');e.firstElementChild.textContent=M().boss;e.querySelector('i').style.transform=`scaleX(${clamp(b.hp/b.max,0,1)})`}}
+  const t=`Runes ${S.runes}   ${S.blink>0?'Blink in '+Math.ceil(S.blink)+'s':'Blink ready'}`,tm=(S.insta>0?`Death's Hour ${Math.ceil(S.insta)}`:'')+(S.insta>0&&S.double>0?'   ':'')+(S.double>0?`Double Essence ${Math.ceil(S.double)}`:'')+(flamesUp.length?`${S.insta>0||S.double>0?'   ':''}Soul flames ${S.tollN} of ${BELL.n}   ${Math.ceil(S.toll)}`:'')+(S.storm>0?`${S.insta>0||S.double>0?'   ':''}Blizzard ${Math.ceil(S.storm)}${S.cold>=100?'   Freezing: get to a fire':S.cold>35?'   Getting cold':''}`:''),r=roomIdx(),left=S.gap>0||!S.round?99:S.toSpawn+zeds.reduce((n,z)=>n+!z.dead,0),pl=(r>=0?ROOMS[r].name:'')+(isTouch&&$('toast').classList.contains('on')?'':(dusk()>.02?', dark':'')+(left>0&&left<6&&!S.boss?`   ${left} left`:''));{const b=S.boss&&zeds.find(z=>z.type==='boss'&&!z.dead);if($('boss').hidden!==!b)$('boss').hidden=!b;if(b){const e=$('boss');e.firstElementChild.textContent=M().boss;e.querySelector('i').style.transform=`scaleX(${clamp(b.hp/b.max,0,1)})`}}
   const k=t+tm+pl;if(k!==hudKey){hudKey=k;$('tiny').textContent=t;$('timers').textContent=tm;$('place').textContent=pl}
   if(S.hitT>0&&(S.hitT-=1/60)<=0)$('cross').className='cross';
 }
@@ -2338,7 +2339,7 @@ function lantern(l,t){ // the light you carry. it shivers when something you hav
 function stepWorld(dt,t){
   {const d=M().dens*(mode==='play'&&S.event==='fog'?5:1+(mode==='play'?S.wx*4.2:0)),c=C.setHex(mode==='play'&&S.event==='blood'?0x8a0c10:mode==='play'&&S.wx>.4?0x5f7890:!mapId&&cam.position.y<-1?0x0c2228:M().fog);if(HR())c.setHex(mapId?0x05080e:0x0a0406);scene.fog.density+=((HR()?Math.min(.1,.05+(d-M().dens)*.45):d)-scene.fog.density)*Math.min(1,dt*(HR()?2:.8));scene.fog.color.lerp(c,Math.min(1,dt*.8));const red=mode==='play'&&S.event==='blood';moon.color.lerp(C.setHex(red?0xff2412:M().moon),Math.min(1,dt*.8));hemi.color.lerp(C.setHex(red?0xc01a14:M().sky),Math.min(1,dt*.8));uRed.value+=((red?1:0)-uRed.value)*Math.min(1,dt*.8)}
   stepParticles(dt);for(const l of flashL)l.intensity*=Math.exp(-dt*9);uT.value=t;
-  const b0=shots[shots.length-1]||rifts[0]&&{p:rifts[0].g.position,col:0xff5fc4};if(b0){boltL.position.copy(b0.p);boltL.color.setHex(b0.col);boltL.intensity=(b0.id==='bolt'?2:3.6)*(1+.7*gloom)}else boltL.intensity*=Math.exp(-dt*12);
+  const b0=shots[shots.length-1]||rifts[0]&&{p:rifts[0].g.position,col:0xff5fc4};if(b0){boltL.position.copy(b0.p);boltL.color.setHex(b0.col);const near_=Math.min(1,b0.p.distanceTo(cam.position)/5);boltL.intensity=(b0.id==='bolt'?2:3.6)*(1-gloom*(1-.42*(.35+.65*near_)))}else boltL.intensity*=Math.exp(-dt*12);
   for(const k of smokes)if(k.t>0){k.t-=dt;const f=1-k.t/k.T;k.s.position.addScaledVector(k.v,dt*(1-f*.6));k.s.scale.setScalar(k.g*(.5+f*1.5));k.s.material.opacity=k.o*Math.min(1,f*8)*(1-f);if(k.t<=0)k.s.visible=false}
   for(const k of marks)if(k.t>0){k.t-=dt;k.m.material.opacity=Math.min(.85,k.t/4);if(k.t<=0)k.m.visible=false}
   for(const k of mists){k.s.visible=!!Q.mist&&eco<2;k.s.position.x=k.x+Math.sin(t*.09+k.ph)*2.5;k.s.position.z=k.z+Math.cos(t*.07+k.ph)*2;const d=k.s.position.distanceTo(cam.position);k.s.material.opacity=k.o*clamp((d-3)/7,0,1)}
