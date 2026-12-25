@@ -33,8 +33,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `o.py` | Polish: the same picture for less work on phones, and easing the resolution back only when it helps |
 | `p.py` | Horror: the question on the opening screen, the dark, the dead that move when you look away, the scares |
 | `q.py` | Horror, second pass: louder scares, a darker Winterhold, fairer lines of sight, better timing |
+| `r.py` | Horror: the dark settles on a room you stay in and weakens you, and your light flares when you move on |
 
-To add something, write an `r.py` and add `r` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write an `s.py` and add `s` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -64,6 +65,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node horror.js check  # Horror's rules; or: film <prefix> <world>, title <prefix>
     node glare.js 0       # Horror: is any spot bleached by your own light, or too dark to read
     HOR=1 node human.js x # how far the test player gets in Horror
+                          # with STAY=1 it never leaves the first room, with ROAM=1 it moves when the dark settles
     node walls.js 0       # does anything end up inside a wall?
     SEED=5 node ...       # the same random numbers every load, for like-for-like pictures
     bash w/dupes.sh       # finds two functions sharing a name
