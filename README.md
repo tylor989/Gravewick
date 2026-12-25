@@ -47,8 +47,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zc.py` | Horror: the dead press against the boards and reach in through the windows; the gargoyle is black stone |
 | `zd.py` | Horror: an opening scene, and hounds that circle at the edge of the light before they come |
 | `ze.py` | Horror: its own voices, rough as real screams are: screams, a throat rattle, weeping, nails on stone, and the blow that lands with a scare |
+| `zf.py` | The gargoyle: hovers low in front of you, growls before it pounces, and crashes at your feet if you step aside |
 
-To add something, write a `zf.py` and add `zf` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zg.py` and add `zg` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -60,6 +61,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node bot.js yard      # long run: nothing stuck, in a wall or NaN
     node w/climb.js       # enemies chase between heights (climb0.js for the Abbey)
     node w/new3.js        # bell rope, soul flames, sarcophagi
+    node garg.js check    # the gargoyle stays low, in front, and can be dodged (film <prefix> for pictures)
     node w/hunt.js        # gargoyles and wraiths
     node tips.js land     # also: port, small; photographs tips and lists anything they cover
     node relics.js check  # every relic, the choice, and saving; shots takes pictures
