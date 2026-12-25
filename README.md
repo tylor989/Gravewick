@@ -34,8 +34,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `p.py` | Horror: the question on the opening screen, the dark, the dead that move when you look away, the scares |
 | `q.py` | Horror, second pass: louder scares, a darker Winterhold, fairer lines of sight, better timing |
 | `r.py` | Horror: the dark settles on a room you stay in and weakens you, and your light flares when you move on |
+| `s.py` | Horror: blood, severed limbs, bodies that lie where they fall, rooms stained before you arrive |
 
-To add something, write an `s.py` and add `s` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `t.py` and add `t` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -63,6 +64,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node frame.js new 0   # cost of a phone-sized frame; GAME=other.html to compare builds
     node ease.js          # does the picture ease back only when it helps?
     node horror.js check  # Horror's rules; or: film <prefix> <world>, title <prefix>
+    node gore.js check    # Horror's blood and limbs; or: film <world> <prefix>
     node glare.js 0       # Horror: is any spot bleached by your own light, or too dark to read
     HOR=1 node human.js x # how far the test player gets in Horror
                           # with STAY=1 it never leaves the first room, with ROAM=1 it moves when the dark settles
