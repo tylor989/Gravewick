@@ -41,8 +41,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `w.py` | A clear view on a phone (prompts along the bottom edge, fainter buttons), and how a Horror run ended |
 | `x.py` | Horror: a lantern beam, the dead take hold of you, drained colour, silence before each round, less on the screen |
 | `y.py` | Horror: crawlers are rare, and bodies reused in a later run bleed as they should |
+| `z.py` | No round can get stuck on a zombie inside a wall; lost arms, lantern flickers and scares are less frequent; dark stained glass in Horror |
 
-To add something, write a `z.py` and add `z` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `za.py` and add `za` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -75,6 +76,8 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node view.js           # nothing written on a phone sits where the zombies come from
     node grab.js check     # the beam, being grabbed, turning round (film <world> <prefix> for pictures)
     node crawl.js 0 0      # how many of the dead lose their legs, round by round
+    node often.js 0 8      # how often everything happens in whole runs, and that no round gets stuck
+    node walled.js         # zombies in walls get out, bodies in windows stay down
     node die.js            # the end of a Horror run, for every kind of killer
     node gore.js check    # Horror's blood and limbs; or: film <world> <prefix>
     node glare.js 0       # Horror: is any spot bleached by your own light, or too dark to read
