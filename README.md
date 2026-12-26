@@ -1,6 +1,6 @@
 # Gravewick
 
-A first-person 3D wave-survival game in one HTML file. You are the last wizard inside: hold the windows, spend essence on spells and doors, and see how many rounds you last. There are two maps, the Abbey and Winterhold, with a boss at round 15.
+A first-person 3D wave-survival game in one HTML file. You are the last wizard inside: hold the windows, spend essence on spells and doors, and see how many rounds you last. There are two maps, the Abbey and Winterhold, with a boss at round 15. There is also the Arena: no rounds, just you against Abaddon, a horned, tentacled devil who fights in three stages. Pick one of three sets of spells and go down. Stone pillars stop his fire until they break, and his heart is open to hits after he breathes fire or charges into stone.
 
 ## Play
 
@@ -50,8 +50,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zf.py` | The gargoyle: hovers low in front of you, growls before it pounces, and crashes at your feet if you step aside |
 | `zg.py` | Fair deaths in Horror (half a second between blows, none takes over 62), curses only thrown from where you can see, and nothing can jam a round |
 | `zh.py` | Sparks and bolts no longer white out what you are aiming at; in Horror the last one or two come running; a gargoyle that misses skids into view |
+| `zi.py` | The Arena: the pit, Abaddon and his tentacles, three sets of spells, best times |
 
-To add something, write a `zi.py` and add `zi` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zj.py` and add `zj` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -65,6 +66,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node w/new3.js        # bell rope, soul flames, sarcophagi
     node fair.js check    # blows never stack, curses come from the front, a jammed enemy is sent back in
     node garg.js check    # the gargoyle stays low, in front, and can be dodged (film <prefix> for pictures)
+    node arena.js check 1 # the Arena from start to finish (0 for Survival); arena.js bot 1 hunter 20 plays whole fights and reports how they went
     node w/hunt.js        # gargoyles and wraiths
     node tips.js land     # also: port, small; photographs tips and lists anything they cover
     node relics.js check  # every relic, the choice, and saving; shots takes pictures
