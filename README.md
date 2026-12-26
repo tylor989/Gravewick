@@ -51,8 +51,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zg.py` | Fair deaths in Horror (half a second between blows, none takes over 62), curses only thrown from where you can see, and nothing can jam a round |
 | `zh.py` | Sparks and bolts no longer white out what you are aiming at; in Horror the last one or two come running; a gargoyle that misses skids into view |
 | `zi.py` | The Arena: the pit, Abaddon and his tentacles, three sets of spells, best times |
+| `zj.py` | The Arena, second pass: how he kills you, a face that comes down to yours, his own voice, a cage of tentacles, eyes in the dark, a view nothing sits in front of |
 
-To add something, write a `zj.py` and add `zj` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zk.py` and add `zk` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
