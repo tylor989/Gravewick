@@ -49,8 +49,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `ze.py` | Horror: its own voices, rough as real screams are: screams, a throat rattle, weeping, nails on stone, and the blow that lands with a scare |
 | `zf.py` | The gargoyle: hovers low in front of you, growls before it pounces, and crashes at your feet if you step aside |
 | `zg.py` | Fair deaths in Horror (half a second between blows, none takes over 62), curses only thrown from where you can see, and nothing can jam a round |
+| `zh.py` | Sparks and bolts no longer white out what you are aiming at; in Horror the last one or two come running; a gargoyle that misses skids into view |
 
-To add something, write a `zh.py` and add `zh` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zi.py` and add `zi` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
