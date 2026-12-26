@@ -48,8 +48,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zd.py` | Horror: an opening scene, and hounds that circle at the edge of the light before they come |
 | `ze.py` | Horror: its own voices, rough as real screams are: screams, a throat rattle, weeping, nails on stone, and the blow that lands with a scare |
 | `zf.py` | The gargoyle: hovers low in front of you, growls before it pounces, and crashes at your feet if you step aside |
+| `zg.py` | Fair deaths in Horror (half a second between blows, none takes over 62), curses only thrown from where you can see, and nothing can jam a round |
 
-To add something, write a `zg.py` and add `zg` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zh.py` and add `zh` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -61,6 +62,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node bot.js yard      # long run: nothing stuck, in a wall or NaN
     node w/climb.js       # enemies chase between heights (climb0.js for the Abbey)
     node w/new3.js        # bell rope, soul flames, sarcophagi
+    node fair.js check    # blows never stack, curses come from the front, a jammed enemy is sent back in
     node garg.js check    # the gargoyle stays low, in front, and can be dodged (film <prefix> for pictures)
     node w/hunt.js        # gargoyles and wraiths
     node tips.js land     # also: port, small; photographs tips and lists anything they cover
