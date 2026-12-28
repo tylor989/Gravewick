@@ -57,8 +57,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zm.py` | the First Abbot's fight again (prayer you can break, halo that shatters, hands out of the floor, rings of fire), helpers that really come when a boss calls, and a fairer Winter King |
 | `zn.py` | the title and end screens: a candle for a dot on the i, the dead walking behind it (in Horror one waits, and comes closer each time the light gutters), lettering built in (`w/fonts`, SIL Open Font License), what killed you and what your souls can buy, five pickups that look like five things |
 | `zo.py` | every spell made of its own matter: licking flame, ice splinters, forked lightning, souls that look back at you, curses, clods of dirt |
+| `zp.py` | eyes: far off two points of light, close up bloodshot and following you; a hit lights the flesh where it lands, in the colour of the spell, and the rest of the body stays visible |
 
-To add something, write a `zp.py` and add `zp` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zq.py` and add `zq` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
