@@ -61,8 +61,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zq.py` | nothing twice: scares, writing on the walls and sounds in the dark are dealt like cards and remembered between runs. Omens on rounds 3, 9, 12 and every third after: the Procession, Shallow Graves, Dead Silence |
 | `zr.py` | the Abbey furnished, with nothing in the way: stone saints (in Horror they turn their heads, never while you can see them), gibbets, banners, books and bones on the floor, fresh graves in the yard |
 | `zs.py` | Winterhold's stone king: in Horror he turns to follow you, only while your back is turned, and when the Winter King wakes the plinth is empty |
+| `zt.py` | Grasping Dead raises real dead arms instead of plank ones |
 
-To add something, write a `zt.py` and add `zt` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zu.py` and add `zu` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
