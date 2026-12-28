@@ -2,3 +2,4 @@ w/_all.py
 node_modules/
 *.png
 __pycache__/
+!icon-*.png

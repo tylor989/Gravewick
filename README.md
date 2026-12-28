@@ -52,8 +52,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zh.py` | Sparks and bolts no longer white out what you are aiming at; in Horror the last one or two come running; a gargoyle that misses skids into view |
 | `zi.py` | The Arena: the pit, Abaddon and his tentacles, three sets of spells, best times |
 | `zj.py` | The Arena, second pass: how he kills you, a face that comes down to yours, his own voice, a cage of tentacles, eyes in the dark, a view nothing sits in front of |
+| `zk.py` | Winterhold's ice, snow, pines and far mountains, stone that no longer smears, embers in the forge, and the iPhone: notch and home bar, a Home Screen version, offline play, controller rumble |
 
-To add something, write a `zk.py` and add `zk` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zl.py` and add `zl` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -67,6 +68,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node w/new3.js        # bell rope, soul flames, sarcophagi
     node fair.js check    # blows never stack, curses come from the front, a jammed enemy is sent back in
     node garg.js check    # the gargoyle stays low, in front, and can be dodged (film <prefix> for pictures)
+    node web.js           # the GitHub Pages copy on an iPhone: notch, Home Screen, saves carried across (web.js offline: no network)
     node arena.js check 1 # the Arena from start to finish (0 for Survival); arena.js bot 1 hunter 20 plays whole fights and reports how they went
     node w/hunt.js        # gargoyles and wraiths
     node tips.js land     # also: port, small; photographs tips and lists anything they cover

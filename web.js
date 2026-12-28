@@ -1,0 +1,25 @@
+// web.js [pictures prefix] | web.js offline: the GitHub Pages copy on an iPhone. notch and home bar, the Home Screen hint, souls carried across, and playing with no network
+process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS='1';
+const{chromium}=require('playwright'),fs=require('fs'),http=require('http');
+const OFF=process.argv[2]==='offline',PORT=OFF?8124:8123;const H='http://tylor989.github.io:8123/',T={html:'text/html',js:'text/javascript',png:'image/png',webmanifest:'application/manifest+json'};let bad=0;const ok=(n,v,x='')=>{console.log(v?'ok  ':'BAD ',n,x);if(!v)bad=1};
+(async()=>{const srv=http.createServer((q,r)=>{let f=q.url.split(/[?#]/)[0].slice(1)||'index.html';if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[f.split('.').pop()]||'text/plain'});r.end(q.headers.host.startsWith('localhost')&&f==='index.html'?fs.readFileSync(f,'utf8').replaceAll('.test(location.hostname)','.test("x.github.io")'):fs.readFileSync(f))}).listen(PORT);
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-proxy-server','--host-resolver-rules=MAP tylor989.github.io 127.0.0.1']});
+const UA='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
+const ctx=async(w,h)=>{const c=await b.newContext({viewport:{width:w,height:h},userAgent:UA,isMobile:true,hasTouch:true});await c.route(/cdnjs|googleapis|gstatic/,r=>r.request().url().includes('three.min.js')?r.fulfill({contentType:'text/javascript',body:fs.readFileSync('three.min.js')}):r.abort());const p=await c.newPage();p.on('pageerror',e=>{ok('page error',0,e.message)});return[c,p]};
+const up=p=>p.waitForFunction(()=>window.gravewick,null,{timeout:40000});
+if(!OFF){const[c,p]=await ctx(852,393);await p.goto(H);await up(p);
+ok('hint on Safari',await p.evaluate(()=>!document.getElementById('home').hidden));
+await p.evaluate(()=>{localStorage.setItem('gravewick.souls',JSON.stringify({earned:{past:77},buys:{}}));localStorage.setItem('gravewick.map','1')});await p.reload();await up(p);
+const u=await p.evaluate(()=>location.href);ok('address carries the souls',u.includes('#s='),u.length+' long');
+ok('manifest and icon',await p.evaluate(()=>!!document.querySelector('link[rel=manifest]')&&!!document.querySelector('link[rel=apple-touch-icon]')));
+const[c2,p2]=await ctx(852,393);await p2.goto(u);await up(p2);ok('souls arrive',await p2.evaluate(()=>/77/.test(localStorage.getItem('gravewick.souls'))&&localStorage.getItem('gravewick.map')==='1'&&!location.hash.includes('zz')));
+const[c3,p3]=await ctx(852,393);await p3.goto(H+'#s=bm90IGpzb24');await up(p3);ok('a broken link is ignored',await p3.evaluate(()=>!!localStorage.getItem('gravewick.souls')));await c3.close();
+await p2.evaluate(()=>localStorage.setItem('gravewick.souls',JSON.stringify({earned:{past:500},buys:{}})));await p2.goto('about:blank');await p2.goto(u);await up(p2);ok('and never overwrite newer ones',await p2.evaluate(()=>/500/.test(localStorage.getItem('gravewick.souls'))));await c2.close();
+// notch
+for(const[w,h,t,r,bt,l]of[[852,393,0,59,21,59],[393,852,59,0,34,0],[667,375,0,0,0,0]]){await p.setViewportSize({width:w,height:h});const o=await p.evaluate(([t,r,bt,l])=>{const e=document.documentElement.style;e.setProperty('--st',t+'px');e.setProperty('--sr',r+'px');e.setProperty('--sb',bt+'px');e.setProperty('--sl',l+'px');window.__test=1;const g=gravewick;if(document.getElementById('hud').hidden){g.setDread(0);g.start()}g.tick(.02);const W=innerWidth,H=innerHeight,out=[],box=q=>q.getBoundingClientRect();
+ for(const q of document.querySelectorAll('#touch button:not([hidden]),.bl>*,.br>*,#place,#hpbox')){const a=box(q);if(a.width<1||a.height<1)continue;if(a.left<l-1||a.right>W-r+1||a.top<t-1||a.bottom>H-bt*.6+1)out.push((q.dataset.k||q.id||q.className)+' '+[a.left,a.top,a.right,a.bottom].map(Math.round))}
+ const x=box(document.getElementById('cross')),f=box(document.getElementById('frost'));return{out,cx:Math.abs(x.left+x.width/2-W/2)+Math.abs(x.top+x.height/2-H/2),full:f.left<=0&&f.top<=0&&f.right>=W&&f.bottom>=H}},[t,r,bt,l]);ok(`clear of the notch ${w}x${h}`,!o.out.length,o.out.join(' | '));ok('  cross dead centre',o.cx<1.5,o.cx);ok('  edges covered',o.full);if(process.argv[2])await p.screenshot({path:process.argv[2]+w+'.png'})}}else{
+// offline
+const[c,p]=await ctx(600,300);await p.addInitScript(()=>{window.__test=1;const q=window.requestAnimationFrame;window.requestAnimationFrame=f=>window.gravewick?0:q(f)});
+const L='http://localhost:8124/';await p.goto(L);await up(p);await p.waitForFunction(()=>navigator.serviceWorker.controller,null,{timeout:15000}).catch(()=>{});await p.waitForTimeout(1500);srv.closeAllConnections?.();await new Promise(f=>srv.close(f));await c.unroute(/cdnjs|googleapis|gstatic/);await p.goto('about:blank');await p.goto(L,{waitUntil:'commit'});ok('opens with no network',await up(p).then(()=>true,()=>false))}
+await b.close();process.exit(bad)})().catch(e=>{console.log('FAIL',e.message.slice(0,500));process.exit(1)});
