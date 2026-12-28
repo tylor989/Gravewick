@@ -58,8 +58,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zn.py` | the title and end screens: a candle for a dot on the i, the dead walking behind it (in Horror one waits, and comes closer each time the light gutters), lettering built in (`w/fonts`, SIL Open Font License), what killed you and what your souls can buy, five pickups that look like five things |
 | `zo.py` | every spell made of its own matter: licking flame, ice splinters, forked lightning, souls that look back at you, curses, clods of dirt |
 | `zp.py` | eyes: far off two points of light, close up bloodshot and following you; a hit lights the flesh where it lands, in the colour of the spell, and the rest of the body stays visible |
+| `zq.py` | nothing twice: scares, writing on the walls and sounds in the dark are dealt like cards and remembered between runs. Omens on rounds 3, 9, 12 and every third after: the Procession, Shallow Graves, Dead Silence |
 
-To add something, write a `zq.py` and add `zq` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zr.py` and add `zr` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -91,6 +92,8 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node stutter.js 0     # does the first of each enemy stall the picture? (1 for Winterhold)
     node frame.js new 0   # cost of a phone-sized frame; GAME=other.html to compare builds
     node ease.js          # does the picture ease back only when it helps?
+    node omens.js        # the three omens on both maps and in both moods
+    node dealt.js        # scares never come round again too soon
     node front.js        # the title and end screens on six screen sizes
     node abbot.js 0       # the First Abbot's rules (1: in Horror)
     node horror.js check  # Horror's rules; or: film <prefix> <world>, title <prefix>
