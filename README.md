@@ -53,8 +53,10 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zi.py` | The Arena: the pit, Abaddon and his tentacles, three sets of spells, best times |
 | `zj.py` | The Arena, second pass: how he kills you, a face that comes down to yours, his own voice, a cage of tentacles, eyes in the dark, a view nothing sits in front of |
 | `zk.py` | Winterhold's ice, snow, pines and far mountains, stone that no longer smears, embers in the forge, and the iPhone: notch and home bar, a Home Screen version, offline play, controller rumble |
+| `zl.py` | five new Horror scares (torches dying toward you, footsteps after yours, a music box, a hammered door, words in blood) and door seals that burn bright when you can afford them |
+| `zm.py` | the First Abbot's fight again (prayer you can break, halo that shatters, hands out of the floor, rings of fire), helpers that really come when a boss calls, and a fairer Winter King |
 
-To add something, write a `zl.py` and add `zl` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zn.py` and add `zn` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -86,6 +88,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node stutter.js 0     # does the first of each enemy stall the picture? (1 for Winterhold)
     node frame.js new 0   # cost of a phone-sized frame; GAME=other.html to compare builds
     node ease.js          # does the picture ease back only when it helps?
+    node abbot.js 0       # the First Abbot's rules (1: in Horror)
     node horror.js check  # Horror's rules; or: film <prefix> <world>, title <prefix>
     node play.js 0 pic    # pictures from a real Horror run, as the test player sees it
     node terror.js check   # crawlers, bodies that rise, the worst scares (film <world> <prefix> for pictures)
