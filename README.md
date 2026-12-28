@@ -55,8 +55,10 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zk.py` | Winterhold's ice, snow, pines and far mountains, stone that no longer smears, embers in the forge, and the iPhone: notch and home bar, a Home Screen version, offline play, controller rumble |
 | `zl.py` | five new Horror scares (torches dying toward you, footsteps after yours, a music box, a hammered door, words in blood) and door seals that burn bright when you can afford them |
 | `zm.py` | the First Abbot's fight again (prayer you can break, halo that shatters, hands out of the floor, rings of fire), helpers that really come when a boss calls, and a fairer Winter King |
+| `zn.py` | the title and end screens: a candle for a dot on the i, the dead walking behind it (in Horror one waits, and comes closer each time the light gutters), lettering built in (`w/fonts`, SIL Open Font License), what killed you and what your souls can buy, five pickups that look like five things |
+| `zo.py` | every spell made of its own matter: licking flame, ice splinters, forked lightning, souls that look back at you, curses, clods of dirt |
 
-To add something, write a `zn.py` and add `zn` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zp.py` and add `zp` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -88,6 +90,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node stutter.js 0     # does the first of each enemy stall the picture? (1 for Winterhold)
     node frame.js new 0   # cost of a phone-sized frame; GAME=other.html to compare builds
     node ease.js          # does the picture ease back only when it helps?
+    node front.js        # the title and end screens on six screen sizes
     node abbot.js 0       # the First Abbot's rules (1: in Horror)
     node horror.js check  # Horror's rules; or: film <prefix> <world>, title <prefix>
     node play.js 0 pic    # pictures from a real Horror run, as the test player sees it
