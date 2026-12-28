@@ -59,8 +59,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zo.py` | every spell made of its own matter: licking flame, ice splinters, forked lightning, souls that look back at you, curses, clods of dirt |
 | `zp.py` | eyes: far off two points of light, close up bloodshot and following you; a hit lights the flesh where it lands, in the colour of the spell, and the rest of the body stays visible |
 | `zq.py` | nothing twice: scares, writing on the walls and sounds in the dark are dealt like cards and remembered between runs. Omens on rounds 3, 9, 12 and every third after: the Procession, Shallow Graves, Dead Silence |
+| `zr.py` | the Abbey furnished, with nothing in the way: stone saints (in Horror they turn their heads, never while you can see them), gibbets, banners, books and bones on the floor, fresh graves in the yard |
 
-To add something, write a `zr.py` and add `zr` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zs.py` and add `zs` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -94,6 +95,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node ease.js          # does the picture ease back only when it helps?
     node omens.js        # the three omens on both maps and in both moods
     node dealt.js        # scares never come round again too soon
+    node saints.js       # the saints move only when nobody is looking
     node front.js        # the title and end screens on six screen sizes
     node abbot.js 0       # the First Abbot's rules (1: in Horror)
     node horror.js check  # Horror's rules; or: film <prefix> <world>, title <prefix>
