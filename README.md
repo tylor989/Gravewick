@@ -1,6 +1,6 @@
 # Gravewick
 
-A first-person 3D wave-survival game in one HTML file. You are the last wizard inside: hold the windows, spend essence on spells and doors, and see how many rounds you last. There are two maps, the Abbey and Winterhold, with a boss at round 15. There is also the Arena: no rounds, just you against Abaddon, a horned, tentacled devil who fights in three stages. Pick one of three sets of spells and go down. Stone pillars stop his fire until they break, and his heart is open to hits after he breathes fire or charges into stone.
+A first-person 3D wave-survival game in one HTML file. You are the last wizard inside: hold the windows, spend essence on spells and doors, and see how many rounds you last. There are three maps, the Abbey, Winterhold and the Cinderworks, each with a boss at round 15. There is also the Arena: no rounds, just you against Abaddon, a horned, tentacled devil who fights in three stages. Pick one of three sets of spells and go down. Stone pillars stop his fire until they break, and his heart is open to hits after he breathes fire or charges into stone.
 
 ## Play
 
@@ -67,8 +67,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zw.py` | Weight in the hands: a real closing fist, a gesture for each way of casting, draughts you drink, a lag when you turn. A bought door strains and bursts apart |
 | `zx.py` | A hidden quest in each map that starts when all five skulls are awake, with its own ending: hold the chapel through the last mass, or walk an unseen king through a blizzard to his grave. `rite.js` plays both through |
 | `zy.py` | Each kind of magic lands with its own sound, kills are heard and marked, misses chip the walls, explosions hush the wind and music, and bodies keep sparking or smouldering |
+| `zz.py` | The Cinderworks, a third map: a dead bell foundry. Light the great furnace, pour molten iron across the floor, drop the hammer. Its own layout, look, draught, quest and ending |
 
-To add something, write a `zz.py` and add `zz` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zza.py` and add `zza` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -97,6 +98,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node sound.js bank    # every sound: silent, broken or clipped takes
     node scream.js scares # how far Horror's scares stand above the quiet, on a phone speaker too (or: voices, dead)
     node sound.js mix     # a busy fight, listening for clipping
+    node works.js check   # the Cinderworks' furnace, channels, hammer and saves (plan prints the floor)
     node stutter.js 0     # does the first of each enemy stall the picture? (1 for Winterhold)
     node frame.js new 0   # cost of a phone-sized frame; GAME=other.html to compare builds
     node ease.js          # does the picture ease back only when it helps?

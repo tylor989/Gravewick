@@ -15,13 +15,18 @@ if(W==='0'){
  await st('fed',()=>{const g=gravewick,S=g.S;for(let i=0;i<9;i++){const z=g.spawnZed('zed');z.state='chase';z.pos.set(g.GRAVE[0]+4*Math.sin(i),0,g.GRAVE[2]-3);g.kill(z,{});run(.2)}run(2.5);return[S.q,S.qn]});
  await st('take',()=>{const g=gravewick;face(g.GRAVE[0],g.GRAVE[2]);const r=go();g.use();run(.4);return[r,g.S.q]});
  await st('altar',()=>{const g=gravewick;face(57,17,2.5);const r=go();g.use();run(1.5);return[r,!!g.S.fin]});
+}else if(W==='2'){
+ await st('furnace',()=>{const g=gravewick;face(207,15,2.2);const r=go();g.use();run(6);return[r,g.S.furn,g.S.q]});
+ await st('feed',()=>{const g=gravewick,S=g.S;face(198,66,2);for(let k=0;k<3;k++){g.pour(0);run(2);for(let i=0;i<5;i++){const z=g.spawnZed('zed');z.state='chase';z.pos.set(194+i*.5,0,51);run(.2)}}run(4);return[S.q,S.qn]});
+ await st('tongue',()=>{const g=gravewick;run(3);face(207,15,2.4);const r=go();g.use();run(.6);return[r,g.S.q]});
+ await st('hang',()=>{const g=gravewick;face(193.4,58,2);const r=go();g.use();run(1.5);return[r,!!g.S.fin,document.getElementById('banner').textContent]});
 }else{
  await st('fires',()=>{const g=gravewick,S=g.S;go();g.startStorm(26);run(.5);const n=g.fires.filter(f=>f.lit).length;for(const f of g.fires.slice(0,3)){g.setFire(f,true)}run(2.5);return[n,S.q]});
  await st('ice',()=>{const g=gravewick,S=g.S;face(130,60,7.5);for(let i=0;i<12;i++){const z=g.spawnZed('zed');z.state='chase';z.pos.set(130+2*Math.sin(i),0,63);g.kill(z,{});run(.15)}return[S.q,S.qn]});
  await st('crown',()=>{const g=gravewick;run(4);g.P.pos.x=130;g.P.pos.z=65.6;g.P.yaw=0;const r=go();return[r,g.S.q]});
  await st('throne',()=>{const g=gravewick;g.use();run(.5);face(g.SEAT[0],g.SEAT[2],2.4);const r=go();g.use();run(1.5);return[r,g.S.q,!!g.S.fin,g.S.fin&&g.S.fin.path.length]});
 }
-await st('lose',()=>{const g=gravewick,S=g.S,P=g.P;const x=P.pos.x,z=P.pos.z;P.pos.x=g.M?0:P.pos.x;const s=g.M().start;P.pos.x=s[0];P.pos.z=s[1];P.fy=0;run(24);return[S.fin||null,S.q]});
+await st('lose',()=>{const g=gravewick,S=g.S,P=g.P;const x=P.pos.x,z=P.pos.z;P.pos.x=g.M?0:P.pos.x;const s=g.M().start;P.pos.x=s[0];P.pos.z=s[1];if(W0===2){P.pos.x=220;P.pos.z=65}P.fy=0;run(24);return[S.fin||null,S.q]});
 await st('again',()=>{const g=gravewick,S=g.S;const a=g.RITE[W0][S.q].at();face(a[0],a[2],2.4);S.gap=0;S.toSpawn=40;S.spawnT=1e9;run(.2);g.use();return[!!S.fin]});
 await st('saved',()=>gravewick.pack().run.s.q);
 await p.evaluate(()=>{const g=gravewick,S=g.S;S.round--;S.qr=0;S.gap=0;S.toSpawn=40;S.spawnT=1e9;S.round++;S.qr=0;for(const z of g.zeds)if(!z.dead)g.kill(z,{});run(.3);g.use();run(.5)});
