@@ -64,8 +64,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zt.py` | Grasping Dead raises real dead arms instead of plank ones |
 | `zu.py` | Void Rift becomes a black hole; Avalanche is packed snow with stones and roots in it, and the arms of whoever it rolls over |
 | `zv.py` | Winterhold's ice is clear, with the dead under it; in Horror one follows beneath your feet and knocks. Fixes blank strips in the wooden floors |
+| `zw.py` | Weight in the hands: a real closing fist, a gesture for each way of casting, draughts you drink, a lag when you turn. A bought door strains and bursts apart |
 
-To add something, write a `zw.py` and add `zw` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zx.py` and add `zx` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
