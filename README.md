@@ -69,8 +69,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zy.py` | Each kind of magic lands with its own sound, kills are heard and marked, misses chip the walls, explosions hush the wind and music, and bodies keep sparking or smouldering |
 | `zz.py` | The Cinderworks, a third map: a dead bell foundry. Light the great furnace, pour molten iron across the floor, drop the hammer. Its own layout, look, draught, quest and ending |
 | `zza.py` | The Cinderworks, second pass: iron, wood and sand underfoot each sound right, the first river runs round the bell and pays better, and in Horror someone stands in the furnace and something knocks inside the bell |
+| `zzb.py` | When your magic falls behind, the nearest better book, forge or altar you can reach and afford glows and says so once |
 
-To add something, write a `zzb.py` and add `zzb` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzc.py` and add `zzc` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -100,6 +101,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node scream.js scares # how far Horror's scares stand above the quiet, on a phone speaker too (or: voices, dead)
     node sound.js mix     # a busy fight, listening for clipping
     node works.js check   # the Cinderworks' furnace, channels, hammer and saves (plan prints the floor)
+    node nudge.js         # does a player with fading magic get pointed at something they can reach?
     node stutter.js 0     # does the first of each enemy stall the picture? (1 for Winterhold)
     node frame.js new 0   # cost of a phone-sized frame; GAME=other.html to compare builds
     node ease.js          # does the picture ease back only when it helps?
