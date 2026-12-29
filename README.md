@@ -68,8 +68,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zx.py` | A hidden quest in each map that starts when all five skulls are awake, with its own ending: hold the chapel through the last mass, or walk an unseen king through a blizzard to his grave. `rite.js` plays both through |
 | `zy.py` | Each kind of magic lands with its own sound, kills are heard and marked, misses chip the walls, explosions hush the wind and music, and bodies keep sparking or smouldering |
 | `zz.py` | The Cinderworks, a third map: a dead bell foundry. Light the great furnace, pour molten iron across the floor, drop the hammer. Its own layout, look, draught, quest and ending |
+| `zza.py` | The Cinderworks, second pass: iron, wood and sand underfoot each sound right, the first river runs round the bell and pays better, and in Horror someone stands in the furnace and something knocks inside the bell |
 
-To add something, write a `zza.py` and add `zza` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzb.py` and add `zzb` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
