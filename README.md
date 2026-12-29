@@ -66,8 +66,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zv.py` | Winterhold's ice is clear, with the dead under it; in Horror one follows beneath your feet and knocks. Fixes blank strips in the wooden floors |
 | `zw.py` | Weight in the hands: a real closing fist, a gesture for each way of casting, draughts you drink, a lag when you turn. A bought door strains and bursts apart |
 | `zx.py` | A hidden quest in each map that starts when all five skulls are awake, with its own ending: hold the chapel through the last mass, or walk an unseen king through a blizzard to his grave. `rite.js` plays both through |
+| `zy.py` | Each kind of magic lands with its own sound, kills are heard and marked, misses chip the walls, explosions hush the wind and music, and bodies keep sparking or smouldering |
 
-To add something, write a `zy.py` and add `zy` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zz.py` and add `zz` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
