@@ -84,8 +84,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzn.py` | Feet pinned to the floor itself, so stopping or turning cannot drag them. Hounds and wolves with jointed legs, a trot and a gallop, new heads, hides and cold fire. The devil rebuilt: a fanged skull, ridged horns, a hide split by molten cracks |
 | `zzo.py` | The devil's own wings: an arm, a wrist and five clawed fingers with torn, veined skin between them, which fold like a fan and beat |
 | `zzp.py` | The two great bosses rebuilt: the Winter King in frozen plate with a heart of ice behind his ribs, and the Bellfounder under his own bronze with a furnace in his chest |
+| `zzq.py` | Faults found by playing for hours: the sleeve in a staff strike, streaks on stone close up, the staff missing on an upright phone, a fireball that filled the screen as it left the staff, words over a boss's health, labels on the map, room names in doorways |
 
-To add something, write a `zzq.py` and add `zzq` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzr.py` and add `zzr` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
