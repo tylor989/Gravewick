@@ -1,6 +1,6 @@
 # Gravewick
 
-A first-person 3D wave-survival game in one HTML file. You are the last wizard inside: hold the windows, spend essence on spells and doors, and see how many rounds you last. There are three maps, the Abbey, Winterhold and the Cinderworks, each with a boss at round 15. There is also the Arena: no rounds, just you against Abaddon, a horned, tentacled devil who fights in three stages. Pick one of three sets of spells and go down. Stone pillars stop his fire until they break, and his heart is open to hits after he breathes fire or charges into stone.
+A first- or third-person 3D wave-survival game in one HTML file. You are the last wizard inside: hold the windows, spend essence on spells and doors, and see how many rounds you last. There are three maps, the Abbey, Winterhold and the Cinderworks, each with a boss at round 15. There is also the Arena: no rounds, just you against Abaddon, a horned, tentacled devil who fights in three stages. Pick one of three sets of spells and go down. Stone pillars stop his fire until they break, and his heart is open to hits after he breathes fire or charges into stone.
 
 ## Play
 
@@ -90,8 +90,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzt.py` | Better value from Chain Lightning, field of view, inverted look and changeable keys, carved stones and large scenery drawn only where they can be seen, a preview picture for shared links |
 | `zzu.py` | Every round brings more enemies than the last, with no limit, and hounds as tough as the dead around them |
 | `zzv.py` | After round 9 health grows 3% a round instead of 10%: later rounds are harder because there are more enemies |
+| `zzw.py` | Third person: a wizard you can see, a camera over the shoulder that stays out of walls, aim that lands on the crosshair, and a Camera switch on the pause screen |
 
-To add something, write a `zzw.py` and add `zzw` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzx.py` and add `zzx` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -155,6 +156,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node die.js            # the end of a Horror run, for every kind of killer
     node gore.js check    # Horror's blood and limbs; or: film <world> <prefix>
     node glare.js 0       # Horror: is any spot bleached by your own light, or too dark to read
+    node third.js 0 0     # third person: aim, camera, feet and the switch (map, horror)
     HOR=1 node human.js x # how far the test player gets in Horror
                           # with STAY=1 it never leaves the first room, with ROAM=1 it moves when the dark settles
     node walls.js 0       # does anything end up inside a wall?
