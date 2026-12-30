@@ -91,8 +91,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzu.py` | Every round brings more enemies than the last, with no limit, and hounds as tough as the dead around them |
 | `zzv.py` | After round 9 health grows 3% a round instead of 10%: later rounds are harder because there are more enemies |
 | `zzw.py` | Third person: a wizard you can see, a camera over the shoulder that stays out of walls, aim that lands on the crosshair, and a Camera switch on the pause screen |
+| `zzx.py` | Third person, better: a robe that trails and swings, a real run, hips that turn into a sidestep, a camera that follows softly and sits higher and further back, blood and forged staves shown on the wizard, a cold blue blink |
 
-To add something, write a `zzx.py` and add `zzx` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzy.py` and add `zzy` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
