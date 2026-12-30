@@ -73,8 +73,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzc.py` | No two of the dead come at you the same way: bent backs, hanging heads, five ways of reaching. The head you hit is the head you see. In Horror the jaw drops and the head shudders before a blow. Cold night light in the Cinderworks |
 | `zzd.py` | The storm, in Horror: lightning shows the whole room for a blink, thunder follows, and now and then the first pulse shows a crowd of the dead that the second shows much closer. They are only a sight. Two pulses at most, one soft glow with reduced motion |
 | `zze.py` | Up close: walls and floors keep their grit at arm's length, the Abbey's door sides are laid in blocks and the foundry's are riveted, finer timber, and real skulls in the crypt |
+| `zzf.py` | Room to run: with the doors open, the ring of rooms on every map is clear from doorway to doorway, and lone objects are round to the touch instead of square |
 
-To add something, write a `zzf.py` and add `zzf` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzg.py` and add `zzg` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -107,6 +108,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node nudge.js         # does a player with fading magic get pointed at something they can reach?
     node heads.js         # is the head you see the head you hit?
     node storm.js 0       # how often lightning comes, how many pulses, and that nothing is left behind
+    node loop.js          # sprints the ring of rooms on each map, both ways and off to each side, and says where it catches
     node stutter.js 0     # does the first of each enemy stall the picture? (1 for Winterhold)
     node frame.js new 0   # cost of a phone-sized frame; GAME=other.html to compare builds
     node ease.js          # does the picture ease back only when it helps?

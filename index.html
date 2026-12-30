@@ -485,11 +485,11 @@ const ROOMS=[
 ];
 const FROST=7,CAST=19,FURNH=20,HAMR=21,COOL=22,LOFT=23,DECK=24,GALL=25,by=(l,k=OX)=>l.map(([x,...q])=>[x+k,...q]),mapAt=x=>x>=OW?2:x>=OX?1:0;
 const MAPS=[
-  {name:'The Abbey',go:'Enter the abbey',room:0,start:[33,42],cam:[33.6,1.9,49.6],caul:[17,7],altar:[28,8],forge:[27,18],boss:'The First Abbot',wake:'Hit him while he prays. Blink through his fire, or put a pillar between you',fallen:'The abbey has fallen',held:'You held the abbey',open:'Hold the abbey',
-    fog:0x47191f,dens:.0175,moon:0xff9c78,sky:0x8a5560,ground:0x241419,torch:0x58d4ff,eye:0xffb629,halo:0xffb638,skulls:[[14,6.55,16,0,0],[8,3.72,20,.3,0],[29,1.32,20,0,-.35],[20,.5,8,-.3,.75],[4,1.18,8,-.6,.35]]},
+  {name:'The Abbey',go:'Enter the abbey',room:0,start:[33,42],cam:[33.6,1.9,49.6],caul:[17,4],altar:[28,8],forge:[27,18],boss:'The First Abbot',wake:'Hit him while he prays. Blink through his fire, or put a pillar between you',fallen:'The abbey has fallen',held:'You held the abbey',open:'Hold the abbey',
+    fog:0x47191f,dens:.0175,moon:0xff9c78,sky:0x8a5560,ground:0x241419,torch:0x58d4ff,eye:0xffb629,halo:0xffb638,skulls:[[14,6.55,16,0,0],[8,3.72,20,.3,0],[29,1.32,20,0,-.35],[23,.5,11,-.3,-.75],[4,1.18,8,-.6,.35]]},
   {name:'Winterhold',go:'Enter Winterhold',room:FROST,start:[34+OX*2,66.6],cam:[25+OX*2,1.7,67.5],caul:[OX+4,30],altar:[OX+11,9],forge:[OX+27,21],boss:'The Winter King',wake:'Bait his charge into a wall to stun him',fallen:'Winterhold has fallen',held:'You held Winterhold',open:'Hold the keep',
     fog:0x2a4058,dens:.0125,moon:0xb9d4ff,sky:0x7fa4c8,ground:0x2a3a50,torch:0xffa04a,eye:0x9fe6ff,halo:0x9fe0ff,skulls:[[OX+3,3.8,2,0,-.4],[OX+32,4.95,8,0,0],[OX+19,1.2,19,.6,0],[OX+16,1.42,29,-.35,-.5],[OX+31,1.62,25,-.2,-.15]]},
-  {name:'The Cinderworks',go:'Enter the Cinderworks',room:CAST,start:[OW*2+30,65.6],cam:[OW*2+31.4,1.75,66],caul:[OW+30,21],altar:[OW+4,5],forge:[OW+30,10],boss:'The Bellfounder',wake:'Hit him while he prays, or lure him over running metal',fallen:'The Cinderworks have fallen',held:'You held the Cinderworks',open:'Hold the works',
+  {name:'The Cinderworks',go:'Enter the Cinderworks',room:CAST,start:[OW*2+30,65.6],cam:[OW*2+31.4,1.75,66],caul:[OW+31,23],altar:[OW+4,5],forge:[OW+30,10],boss:'The Bellfounder',wake:'Hit him while he prays, or lure him over running metal',fallen:'The Cinderworks have fallen',held:'You held the Cinderworks',open:'Hold the works',
     fog:0x1c2a30,dens:.0145,moon:0x9fc4dc,sky:0x4d6a78,ground:0x3a2214,torch:0xffb45e,eye:0xff7a1e,halo:0xff9a2a,skulls:[[OW+9,5.32,28,1,1],[OW+19,4.5,14,0,-.4],[OW+26,1.5,33,.2,.1],[OW+10,5.35,3,0,0],[OW+31,1.42,16,.1,0]]},
 ];
 let mapId=0,pitOn=false;const wint=()=>mapId===1,works=()=>mapId===2&&!pitOn;const M=()=>pitOn?PITM:MAPS[mapId];
@@ -521,30 +521,31 @@ const wins=[[14,26,0,1,0],[19,26,0,1,0],[11,24,-1,0,0],[22,24,1,0,0],[1,16,-1,0,
 const props=[];const prop=(t,x,z,h,r=0)=>{kind[I(x,z)]=PROP;tall[I(x,z)]=h;props.push({t,x,z,h,r,b:fh[I(x,z)]});tall[I(x,z)]+=fh[I(x,z)]};
 for(const z of[16,21])for(const x of[14,19])prop('pillar',x,z,6);
 for(const z of[23])for(const x of[16,17])prop('pew',x,z,1);
-for(const x of[3,4,8])prop('shelf',x,16,3.4);for(const x of[4,7,8])prop('shelf',x,20,3.4);
-for(const[x,z]of[[25,16],[29,16],[25,20],[29,20]])prop('tomb',x,z,1.1);
-for(const[x,z]of[[12,5],[21,5],[12,10],[21,10]])prop('pillar',x,z,6);prop('tree',14,8,6);prop('tree',20,8,6);
-prop('cauldron',17,7,1.4);prop('altar',28,8,1.2);prop('forge',27,18,1.3);
+for(const[x,z]of[[3,16],[4,16],[10,14]])prop('shelf',x,z,3.4);for(const x of[4,7,8])prop('shelf',x,20,3.4);
+for(const[x,z]of[[23,14],[29,16],[25,20],[29,20]])prop('tomb',x,z,1.1);
+for(const[x,z]of[[12,5],[21,5],[12,10],[21,10]])prop('pillar',x,z,6);prop('tree',10,11,6);prop('tree',23,11,6);
+prop('cauldron',17,4,1.4);prop('altar',28,8,1.2);prop('forge',27,18,1.3);
 for(const[x,z]of[[2,28],[2,31],[9,31],[12,30],[31,28],[31,31],[24,31],[21,30]])prop('grave',x,z,1);for(const[x,z]of[[9,28],[6,31],[24,28],[27,31]])prop('dead',x,z,1);
 prop('mausoleum',16,30,4);for(let z=30;z<33;z++)for(const x of[16,17]){kind[I(x,z)]=PROP;tall[I(x,z)]=4}
-prop('table',4,8,1);prop('table',5,8,1);prop('tomb',26,5,1.1);prop('tomb',30,5,1.1);
+prop('table',3,8,1);prop('table',4,8,1);prop('tomb',26,5,1.1);prop('tomb',30,5,1.1);
 for(const[x,z]of[[40,27],[44,27],[40,32],[44,32]])prop('vault',x,z,6);const sarcAt=[[39,25],[46,29],[42,33]];for(const[x,z]of sarcAt)prop('sarc',x,z,1.3);
-const fireAt=by([[12,31],[21,29],[16,19],[5,20],[30,21],[22,8],[7,6],[27,10],[6,26],[28,27]]);
-for(const[t,h,l]of[['post',7,[[13,16],[20,16],[13,21],[20,21]]],['table',1,[[14,19],[15,19],[18,19],[19,19]]],['bunk',1.8,[[8,18],[2,19],[7,22],[2,17]]],['crate',1.4,[[25,17],[31,17],[25,2],[26,14],[31,25],[26,34],[24,33],[9,34]]],['icecol',6,[[13,8],[20,8]]],['pew',1,[[3,9],[6,9],[3,11],[6,11]]],['pine',6,[[2,34],[7,34],[13,34],[21,34]]],['cage',2.2,[[26,25],[31,31]]],['throne',3,[[16,2]]],['cauldron',1.4,[[4,30]]],['altar',1.2,[[11,9]]],['forge',1.3,[[27,21]]],['statue',4,[[16,29]]]])for(const[x,z]of by(l))prop(t,x,z,h);
+const fireAt=by([[12,31],[20,26],[16,19],[2,22],[31,22],[22,8],[2,8],[25,11],[7,24],[30,29]]);
+for(const[t,h,l]of[['post',7,[[13,16],[20,16],[13,21],[20,21]]],['table',1,[[14,19],[15,19],[18,19],[19,19]]],['bunk',1.8,[[8,18],[2,19],[7,22],[2,17]]],['crate',1.4,[[25,17],[31,17],[25,2],[26,14],[31,25],[26,34],[24,33],[9,34]]],['icecol',6,[[13,8],[20,8]]],['pew',1,[[3,9],[8,9],[3,11],[8,11]]],['pine',6,[[2,34],[7,34],[13,34],[21,34]]],['cage',2.2,[[26,25],[31,31]]],['throne',3,[[16,2]]],['cauldron',1.4,[[4,30]]],['altar',1.2,[[11,9]]],['forge',1.3,[[27,21]]],['statue',4,[[16,29]]]])for(const[x,z]of by(l))prop(t,x,z,h);
 for(const[x,z]of[[17,29],[16,30],[17,30]]){kind[I(OX+x,z)]=PROP;tall[I(OX+x,z)]=4}for(const[x,z]of fireAt)prop('brazier',x,z,1.1);
-for(const[t,h,l]of[['iron',6,[[6,24],[13,23],[4,32],[24,21],[22,26],[29,25]]],['flask',1.3,[[3,28],[16,33],[2,34],[14,5],[25,4],[31,5],[28,16],[20,30]]],['mbell',1.5,[[14,28],[15,29],[22,32],[26,33],[31,34],[29,31],[31,16],[28,11]]],['bench',1,[[4,16],[5,16],[9,15],[31,12],[31,13]]],['coal',1.3,[[10,3],[11,3],[11,4],[13,18],[31,27]]],['crucible',1.4,[[30,21]]],['smelt',1.2,[[4,5]]],['anvil',1.3,[[30,10]]],['leg',7,[[23,23],[23,24],[26,23],[26,24]]]])for(const[x,z]of by(l,OW))prop(t,x,z,h);
+for(const[t,h,l]of[['iron',6,[[3,26],[13,23],[4,32],[24,21],[22,26],[30,27]]],['flask',1.3,[[3,28],[16,33],[2,34],[14,5],[25,4],[31,5],[27,17],[19,29]]],['mbell',1.5,[[8,34],[9,34],[22,33],[26,33],[31,34],[29,31],[31,16],[27,4]]],['bench',1,[[2,17],[3,17],[10,17],[31,12],[31,13]]],['coal',1.3,[[10,3],[11,3],[11,4],[13,18],[31,27]]],['crucible',1.4,[[31,23]]],['smelt',1.2,[[4,5]]],['anvil',1.3,[[30,10]]],['leg',7,[[23,23],[23,24],[26,23],[26,24]]]])for(const[x,z]of by(l,OW))prop(t,x,z,h);
 for(const[x0,x1,z0,z1,h,t]of[[8,12,27,31,4.6,'greatbell'],[17,22,8,14,11,'furnace']])for(let z=z0;z<z1;z++)for(let x=x0;x<x1;x++){const i=I(OW+x,z);kind[i]=PROP;tall[i]=h;if(x===x0&&z===z0)props.push({t,x:OW+x,z,h,r:0,b:0})}
 // given the feet's height, a floor that is too high to step onto counts as solid
 const solidAt=(x,z,y)=>{if(pitOn&&begun)return pitSolid(x,z);const cx=at(x),cz=at(z);if(cx<0||cz<0||cx>=GW||cz>=GH||begun&&mapAt(cx)!==mapId)return true;const i=I(cx,cz);return kind[i]!==FLOOR||y!==undefined&&cellH(i,x,z)>y+STEP};
 const blocksShot=(x,y,z)=>{if(pitOn&&begun)return pitShot(x,y,z);const cx=at(x),cz=at(z);if(cx<0||cz<0||cx>=GW||cz>=GH||begun&&mapAt(cx)!==mapId)return y<.02||Math.abs(x)>320||Math.abs(z)>120||y<hill(x,z);const i=I(cx,cz),k=kind[i];if(k===FLOOR)return y<cellH(i,x,z)+.02||P.fy<-1.5&&y>-.36&&roofed(i);if(y<.02&&k!==PROP&&k!==DOOR)return true;if(k===WIN){const b=fh[i];return y<b+1||y>b+3.2&&y<tall[i]}return y<tall[i]||k===VOID&&y<hill(x,z)};
 const posts=[]; // circle colliders for the player
+const lone=(x,z)=>{if(kind[I(x,z)]!==PROP)return false;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(kind[I(x+a,z+b)]!==FLOOR)return false;return true};
 function pushOut(p,r,y=p.y){
   if(pitOn)return pitPush(p,r);
   y=Math.max(y,groundAt(p.x,p.z))+STEP;
   const cx=at(p.x),cz=at(p.z);
   for(let z=cz-1;z<=cz+1;z++)for(let x=cx-1;x<=cx+1;x++){
     if(x<0||z<0||x>=GW||z>=GH)continue;
-    const nx=clamp(p.x,x*2,x*2+2),nz=clamp(p.z,z*2,z*2+2);if(kind[I(x,z)]===FLOOR&&cellH(I(x,z),nx,nz)<=y)continue;const dx=p.x-nx,dz=p.z-nz,d=Math.hypot(dx,dz);
+    const nx=clamp(p.x,x*2,x*2+2),nz=clamp(p.z,z*2,z*2+2);if(kind[I(x,z)]===FLOOR&&cellH(I(x,z),nx,nz)<=y)continue;if(p===P.pos&&lone(x,z)){const X=p.x-mid(x),Z=p.z-mid(z),D=Math.hypot(X,Z);if(D>0&&D<1.425){p.x=mid(x)+X/D*1.425;p.z=mid(z)+Z/D*1.425}continue}const dx=p.x-nx,dz=p.z-nz,d=Math.hypot(dx,dz);
     if(d>0&&d<r){p.x=nx+dx/d*r;p.z=nz+dz/d*r}
   }
 }
@@ -1252,8 +1253,8 @@ for(const[id,x,z,dx,dz]of[['communion',12,12,0,1],['phoenix',21,16,1,0],['quick'
 world=scene;
 for(const d of doors)uses.push({type:'door',d,pos:d.pos,reach:2.7});
 for(const w of wins)uses.push({type:'ward',w,pos:V(w.pos.x-w.dx*1.2,1.3+w.b0,w.pos.z-w.dz*1.2),reach:2});
-const caul={type:'box',pos:V(mid(17),1.2,mid(7)),reach:2.8,state:0,t:0,id:null};uses.push(caul);
-caul.glow=glow(0x8dff5a,3.6,null,.45);caul.glow.position.set(mid(17),1.7,mid(7));caul.beam=glow(0xffffff,1,null,0);caul.beam.position.set(mid(17),4.2,mid(7));caul.book=addM(bookG('#a08a5a'),bookM);caul.book.position.set(mid(17),2.2,mid(7));caul.book.visible=false;
+const caul={type:'box',pos:V(mid(17),1.2,mid(4)),reach:2.8,state:0,t:0,id:null};uses.push(caul);
+caul.glow=glow(0x8dff5a,3.6,null,.45);caul.glow.position.set(mid(17),1.7,mid(4));caul.beam=glow(0xffffff,1,null,0);caul.beam.position.set(mid(17),4.2,mid(4));caul.book=addM(bookG('#a08a5a'),bookM);caul.book.position.set(mid(17),2.2,mid(4));caul.book.visible=false;
 {const brew=new T.Mesh(new T.CircleGeometry(.68,28),new T.ShaderMaterial({uniforms:{uT,dt:{value:noiseT},c:{value:caul.glow.material.color}},vertexShader:'varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 q;uniform float uT;uniform vec3 c;uniform sampler2D dt;void main(){vec2 p=q-.5;float r=length(p),a=uT*.8-r*7.;p=mat2(cos(a),-sin(a),sin(a),cos(a))*p;float n=texture2D(dt,p*.8+uT*.03).b;gl_FragColor=vec4(c*(.15+pow(n,3.)*5.)+vec3(1.)*smoothstep(.7,.95,n)*c*4.,1.);}'}));brew.rotation.x=-Math.PI/2;caul.brew=brew;scene.add(brew)}
 // Winterhold's fires. A blizzard puts them out, and one that you relight burns for a while
 const FIRE={reach:5.5,burns:15,storm:26,every:[60,85],freeze:12}; // warm radius, seconds alight in a storm, storm length, gap between storms, seconds until you freeze
@@ -1301,7 +1302,7 @@ const RUNEC=0x4dffc8,POOL=()=>[0xb8ff8a,0x58c4ff,0xffa030][mapId];let runeM;
 {const im=new T.InstancedMesh(new T.BoxGeometry(.045,.24,.03),runeM=basic(RUNEC,1.6),runes.length),o=new T.Object3D(),y=fh[I(...MAPS[1].altar)];runes.forEach(([a,b,c,ry,rz],i)=>{o.rotation.set(0,-ry,rz);o.position.set(a,b+y,c);o.updateMatrix();im.setMatrixAt(i,o.matrix)});im.frustumCulled=false;WORLDS[1].add(im)}
 const altarGem=addM(new T.OctahedronGeometry(.32),gemM(0xff3fae),null,false);altarGem.scale.y=1.5;altarGem.position.set(mid(28),2.1,mid(8));
 // five hidden skulls: strike them all for a free upgrade
-const skulls=[[mid(14),6.55,mid(16)],[mid(8)+.3,3.72,mid(20)],[mid(29),1.32,mid(20)-.35],[mid(20)-.3,.5,mid(8)+.75],[mid(4)-.6,1.18,mid(8)+.35]].map(([x,y,z])=>{const m=new T.Mesh(ball,mat);m.position.set(x,y,z);m.rotation.y=rnd(6);m.castShadow=true;scene.add(m);const g=glow(0x7fe6ff,.7,m,.35);return{m,g,lit:false}});
+const skulls=[[mid(14),6.55,mid(16)],[mid(8)+.3,3.72,mid(20)],[mid(29),1.32,mid(20)-.35],[mid(23)-.3,.5,mid(11)-.75],[mid(4)-.6,1.18,mid(8)+.35]].map(([x,y,z])=>{const m=new T.Mesh(ball,mat);m.position.set(x,y,z);m.rotation.y=rnd(6);m.castShadow=true;scene.add(m);const g=glow(0x7fe6ff,.7,m,.35);return{m,g,lit:false}});
 await load(56);
 
 /* ============ SCULPTING: distance fields turned into smooth meshes ============ */
