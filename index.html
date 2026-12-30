@@ -294,12 +294,12 @@ const PERKS={
   cinder:{name:'Cinderblood',cost:2000,col:'#ffb03a',note:'Running metal cannot burn you, and whatever hits you catches fire'}, // Cinderworks only
   hearth:{name:'Hearthfire',cost:2000,col:'#ff8a3a',note:'Cold cannot touch you, and enemies beside you catch fire'}, // Winterhold only
 };
-// how rare each spell is: odds are the cauldron's chances out of 100
+// how strong each spell is. The cauldron does not look at this: it rolls them all evenly
 const RARITY={
-  common:{name:'Common',odds:44,col:'#f0e4cf',spells:['bolt','frost','chain','beam','swarm','bone']},
-  rare:{name:'Rare',odds:32,col:'#6db8ff',spells:['fire','hex','saw','wyrm','spear','grasp']},
-  epic:{name:'Epic',odds:17,col:'#cf97ff',spells:['ember','needle','gale','barrage','aurora','avalanche','toll']},
-  legendary:{name:'Legendary',odds:7,col:'#ffb638',spells:['rift','storm','meteor']},
+  common:{name:'Common',col:'#f0e4cf',spells:['bolt','frost','chain','beam','swarm','bone']},
+  rare:{name:'Rare',col:'#6db8ff',spells:['fire','hex','saw','wyrm','spear','grasp']},
+  epic:{name:'Epic',col:'#cf97ff',spells:['ember','needle','gale','barrage','aurora','avalanche','toll']},
+  legendary:{name:'Legendary',col:'#ffb638',spells:['rift','storm','meteor']},
 };
 // relics: found between rounds, kept for the run. d is the drawing on a 24 by 24 grid
 const RELICS={
@@ -320,9 +320,8 @@ const RELAT=2,RELEVERY=3; // the first choice comes after round 2, then every th
 const relIcon=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="${RELICS[id].col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${RELICS[id].d}"/></svg>`;
 const here=id=>SPELLS[id].map===undefined||mapId===SPELLS[id].map; // some spells belong to one map
 const rarity=id=>Object.values(RARITY).find(r=>r.spells.includes(id));
-function brew(){ // roll the rarity first, then a spell of that rarity you are not carrying
-  const l=Object.values(RARITY).map(r=>[r,r.spells.filter(i=>i!=='bolt'&&here(i)&&!S.slots.some(s=>s.id===i))]).filter(a=>a[1].length);let n=Math.random()*l.reduce((a,[r])=>a+r.odds,0);
-  for(const[r,s]of l)if((n-=r.odds)<0)return pick(s);return pick(l[0][1]);
+function brew(){ // every spell has the same chance, except the one everybody starts with and any you already carry
+  return pick(Object.values(RARITY).flatMap(r=>r.spells).filter(i=>i!=='bolt'&&!S.slots.some(s=>s.id===i)));
 }
 // the staff itself: every spell gains from it, and it is kept when you swap
 const STAFF=[
@@ -3147,7 +3146,7 @@ function findNear(){near=null;let b=9;const f=fwd();for(const u of uses){const d
     if(u.type==='ward')a=`Hold ${k}: mend the window`;
     if(u.type==='tome'){a=`${k}: learn ${SPELLS[u.id].name}, ${SPELLS[u.id].cost}`;c=WAY[SPELLS[u.id].way||'staff']+'. '+SPELLS[u.id].note;rr=rarity(u.id)}
     if(u.type==='perk'){a=`${k}: drink ${PERKS[u.id].name}, ${PERKS[u.id].cost}`;c=PERKS[u.id].note}
-    if(u.type==='box'){if(u.state===0){a=`${k}: ${['stir the cauldron','drop a coin in the well','skim the crucible'][mapId]}, ${BOX_COST}`;c='A random spell rises'}else if(u.state===2){a=`${k}: take ${SPELLS[u.id].name}`;rr=rarity(u.id);c=WAY[SPELLS[u.id].way||'staff']+(S.slots.length>=STAFF[S.staff].slots?`. Replaces ${spName(spell())}`:'')}}
+    if(u.type==='box'){if(u.state===0){a=`${k}: ${['stir the cauldron','drop a coin in the well','skim the crucible'][mapId]}, ${BOX_COST}`;c='Any spell in the game may rise'}else if(u.state===2){a=`${k}: take ${SPELLS[u.id].name}`;rr=rarity(u.id);c=WAY[SPELLS[u.id].way||'staff']+(S.slots.length>=STAFF[S.staff].slots?`. Replaces ${spName(spell())}`:'')}}
     if(u.type==='forge'){const n=STAFF[S.staff+1];if(!n)a='The Gravewick is finished';else{a=`${k}: forge the ${n.name.replace('The ','')}, ${n.cost.toLocaleString()}`;c=n.note}}
     if(u.type==='altar'){const s=spell();if(s.tier>2)a=`${spName(s)} can go no further`;else{a=`${k}: empower ${spName(s)}, ${TIER_COST[s.tier]}`;c=s.tier?`Becomes ${SPELLS[s.id].up[s.tier]}. Hits twice as hard, and its power grows`:`Becomes ${SPELLS[s.id].up[0]}. ${GIFTS[s.id]}`}}
   }
