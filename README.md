@@ -75,8 +75,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zze.py` | Up close: walls and floors keep their grit at arm's length, the Abbey's door sides are laid in blocks and the foundry's are riveted, finer timber, and real skulls in the crypt |
 | `zzf.py` | Room to run: with the doors open, the ring of rooms on every map is clear from doorway to doorway, and lone objects are round to the touch instead of square |
 | `zzg.py` | The staff strike is on F instead of V, and E alone is the use key |
+| `zzh.py` | The dead walk on their own feet: knees, planted steps, weight and cloth that follow the legs. The Cinderworks put in order: no slag through the floor, whole bells, nothing in a doorway or in front of a spell, and wood grain that runs along the plank |
 
-To add something, write a `zzh.py` and add `zzh` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzi.py` and add `zzi` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -109,6 +110,9 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node nudge.js         # does a player with fading magic get pointed at something they can reach?
     node heads.js         # is the head you see the head you hit?
     node storm.js 0       # how often lightning comes, how many pulses, and that nothing is left behind
+    node gait.js          # watches the feet of everything that walks: they must stay where they are put down
+    node ghost.js         # looks on every open cell for solid shapes you could walk through
+    node place.js         # machines and spells must not sit in a doorway, on a window or behind a prop
     node loop.js          # sprints the ring of rooms on each map, both ways and off to each side, and says where it catches
     node stutter.js 0     # does the first of each enemy stall the picture? (1 for Winterhold)
     node frame.js new 0   # cost of a phone-sized frame; GAME=other.html to compare builds
