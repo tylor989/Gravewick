@@ -86,8 +86,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzp.py` | The two great bosses rebuilt: the Winter King in frozen plate with a heart of ice behind his ribs, and the Bellfounder under his own bronze with a furnace in his chest |
 | `zzq.py` | Faults found by playing for hours: the sleeve in a staff strike, streaks on stone close up, the staff missing on an upright phone, a fireball that filled the screen as it left the staff, words over a boss's health, labels on the map, room names in doorways |
 | `zzr.py` | The cauldron, the well and the crucible roll evenly over every spell in the game, including the ones sold on other maps |
+| `zzs.py` | Found by a full audit: damaged saves are mended instead of crashing, a clear message when the download is blocked, a pause when the device takes the picture away, sliders a thumb can catch |
 
-To add something, write a `zzs.py` and add `zzs` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzt.py` and add `zzt` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
