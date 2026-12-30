@@ -81,8 +81,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzk.py` | The world, seen close: stone, rusted iron, bronze, coal, cloth, glass and wood each with their own surface, drifted snow, real firs, mountains and ice, carved tomb figures, cut crystals, glowing embers, your own hand and staff |
 | `zzl.py` | The things in the rooms: board crates, coopered barrels, a carved throne, cut gravestones and crosses, melted candles, slept-in beds, painted window saints, a block-built mausoleum, churned earth, close-up stone grain, darker blood, glass health and mana bars |
 | `zzm.py` | The dead, rebuilt: adult proportions, arms and hands with muscle and tendon, torn rags, real chain links, veins and running blood laid on the shape, sharper skin, cloth and rusted iron, rim light, burning eyes, a gargoyle with a proper scowl |
+| `zzn.py` | Feet pinned to the floor itself, so stopping or turning cannot drag them. Hounds and wolves with jointed legs, a trot and a gallop, new heads, hides and cold fire. The devil rebuilt: a fanged skull, ridged horns, a hide split by molten cracks |
 
-To add something, write a `zzn.py` and add `zzn` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzo.py` and add `zzo` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -116,6 +117,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node heads.js         # is the head you see the head you hit?
     node storm.js 0       # how often lightning comes, how many pulses, and that nothing is left behind
     node gait.js          # watches the feet of everything that walks: they must stay where they are put down
+    node paws.js          # the same for the hounds and the wolves
     node ghost.js         # looks on every open cell for solid shapes you could walk through
     node place.js         # machines and spells must not sit in a doorway, on a window or behind a prop
     node seen.js          # hints never over titles, earnings never on top of each other or the spell list
