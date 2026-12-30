@@ -82,8 +82,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzl.py` | The things in the rooms: board crates, coopered barrels, a carved throne, cut gravestones and crosses, melted candles, slept-in beds, painted window saints, a block-built mausoleum, churned earth, close-up stone grain, darker blood, glass health and mana bars |
 | `zzm.py` | The dead, rebuilt: adult proportions, arms and hands with muscle and tendon, torn rags, real chain links, veins and running blood laid on the shape, sharper skin, cloth and rusted iron, rim light, burning eyes, a gargoyle with a proper scowl |
 | `zzn.py` | Feet pinned to the floor itself, so stopping or turning cannot drag them. Hounds and wolves with jointed legs, a trot and a gallop, new heads, hides and cold fire. The devil rebuilt: a fanged skull, ridged horns, a hide split by molten cracks |
+| `zzo.py` | The devil's own wings: an arm, a wrist and five clawed fingers with torn, veined skin between them, which fold like a fan and beat |
 
-To add something, write a `zzo.py` and add `zzo` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzp.py` and add `zzp` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
