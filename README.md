@@ -76,8 +76,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzf.py` | Room to run: with the doors open, the ring of rooms on every map is clear from doorway to doorway, and lone objects are round to the touch instead of square |
 | `zzg.py` | The staff strike is on F instead of V, and E alone is the use key |
 | `zzh.py` | The dead walk on their own feet: knees, planted steps, weight and cloth that follow the legs. The Cinderworks put in order: no slag through the floor, whole bells, nothing in a doorway or in front of a spell, and wood grain that runs along the plank |
+| `zzi.py` | Found by playing: fine wood grain, boarded fortress doorways, spells that no longer white out the snow, a veil you can see through, hints that wait for titles, earnings that add up |
 
-To add something, write a `zzi.py` and add `zzi` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzj.py` and add `zzj` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -113,6 +114,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node gait.js          # watches the feet of everything that walks: they must stay where they are put down
     node ghost.js         # looks on every open cell for solid shapes you could walk through
     node place.js         # machines and spells must not sit in a doorway, on a window or behind a prop
+    node seen.js          # hints never over titles, earnings never on top of each other or the spell list
     node loop.js          # sprints the ring of rooms on each map, both ways and off to each side, and says where it catches
     node stutter.js 0     # does the first of each enemy stall the picture? (1 for Winterhold)
     node frame.js new 0   # cost of a phone-sized frame; GAME=other.html to compare builds
