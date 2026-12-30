@@ -80,8 +80,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzj.py` | The dead, seen close: faces with eyelids and separate teeth, real strands of hair and fur, true skulls, new wolf, hound, gargoyle, wraith and bloated bodies, the Bellfounder's cracked bell, fangs and spines on the devil |
 | `zzk.py` | The world, seen close: stone, rusted iron, bronze, coal, cloth, glass and wood each with their own surface, drifted snow, real firs, mountains and ice, carved tomb figures, cut crystals, glowing embers, your own hand and staff |
 | `zzl.py` | The things in the rooms: board crates, coopered barrels, a carved throne, cut gravestones and crosses, melted candles, slept-in beds, painted window saints, a block-built mausoleum, churned earth, close-up stone grain, darker blood, glass health and mana bars |
+| `zzm.py` | The dead, rebuilt: adult proportions, arms and hands with muscle and tendon, torn rags, real chain links, veins and running blood laid on the shape, sharper skin, cloth and rusted iron, rim light, burning eyes, a gargoyle with a proper scowl |
 
-To add something, write a `zzm.py` and add `zzm` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzn.py` and add `zzn` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
