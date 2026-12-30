@@ -380,7 +380,7 @@ const GIFTS={
 };
 const TIER_COST=[5000,10000,15000], TIER_MULT=[1,2.6,5.5,11], BOX_COST=950;
 const roundHp=r=>r<10?150+100*(r-1):Math.round(950*Math.pow(1.1,r-9));
-const roundCount=r=>Math.min(90,Math.round(6+(r-1)*3+r*r*.15));
+const roundCount=r=>Math.round(6+(r-1)*3+r*r*.15);
 
 /* ============ SOULS: progress kept between runs ============ */
 // earned is counted per device and spending is worked out from the ranks, so two devices can be merged without losing or doubling anything
@@ -2361,7 +2361,7 @@ function riseNear(z){const o=[],r=roomIdx();for(let i=0;i<flow.length;i++){if(fl
   if(!o.length)return false;const[x,y]=pick(o);z.state='chase';z.rise=1;z.far=0;z.lx=null;z.direct=false;z.pos.set(x,0,y);z.pos.y=groundAt(x,y);play('dirt',{p:z.pos,v:.8,rate:.85});play('groan',{p:z.pos,v:.55,rate:.7,at:.4,gap:.1});smoke(V(x,z.pos.y+.3,y),4,0x0a0a10,1.2,1.4,.7);return true}
 function spawnZed(type,win){
   const z=makeZed(type),r=S.round;
-  Object.assign(z,{big:!!BIG[type],near:type==='boss'?1.75:BIG[type]?1.55:.9,bud:9e3,cast:0,cool:rnd(.8,2),what:'',hp:roundHp(r)*({abbot:7,boss:45,hound:.6,wolf:.7,caster:.85,bloat:1.9,garg:1.5,wraith:.8}[type]||1),t:rnd(9),atk:0,slow:0,dead:0,pt:0,groan:rnd(1,7),los:0,direct:false,yaw:0,far:0,win,kx:0,kz:0,real:9,lx:null,lz:0,bounty:0,ph:rnd(9),crowd:0,block:null,wd:99,lead:false,side:Math.random()<.5?-1:1,stun:0,burn:0,bd:0,bk:0,frz:0,leap:0,dash:0,stag:0,rage:false,lift:0,air:0,dive:0,lt:null,rise:0,vy:0,kvx:0,kvz:0,lu:null});z.max=z.hp;
+  Object.assign(z,{big:!!BIG[type],near:type==='boss'?1.75:BIG[type]?1.55:.9,bud:9e3,cast:0,cool:rnd(.8,2),what:'',hp:roundHp(r)*({abbot:7,boss:45,hound:.95,wolf:.95,caster:.85,bloat:1.9,garg:1.5,wraith:.8}[type]||1),t:rnd(9),atk:0,slow:0,dead:0,pt:0,groan:rnd(1,7),los:0,direct:false,yaw:0,far:0,win,kx:0,kz:0,real:9,lx:null,lz:0,bounty:0,ph:rnd(9),crowd:0,block:null,wd:99,lead:false,side:Math.random()<.5?-1:1,stun:0,burn:0,bd:0,bk:0,frz:0,leap:0,dash:0,stag:0,rage:false,lift:0,air:0,dive:0,lt:null,rise:0,vy:0,kvx:0,kvz:0,lu:null});z.max=z.hp;
   const run=clamp((r-2)*.11,0,.85);z.speed=type==='hound'?6:type==='wolf'?6.2:type==='abbot'?2.1:type==='boss'?2.5:type==='bloat'?rnd(1.5,1.9):type==='caster'?2.6:type==='garg'?3.4:type==='wraith'?2.2+Math.min(.8,r*.05):Math.random()<run?rnd(3.5,Math.min(5.3,4.1+r*.07)):rnd(1.2,1.9)+Math.min(1,r*.1);
   if(S.event==='blood'&&!z.big)z.speed*=1.2;z.wight=type==='zed'&&mapId===1&&r>=3&&Math.random()<.2;
   if(type==='garg'){const k=S.hor?1.9:1;z.m.color.setRGB(1.5*k,1.62*k,1.85*k)}if(type==='garg'||type==='wraith'){z.state='chase';(type==='garg'?perch:haunt)(z)}else if(win){z.state='walk';const s=rnd(-2.5,2.5);z.pos=V(win.pos.x+win.dx*rnd(7,10)+(win.dz?s:0),0,win.pos.z+win.dz*rnd(7,10)+(win.dx?s:0));if(!(!ghosting&&!z.big&&(S.event==='graves'||S.event!=='march'&&Math.random()<dusk()*.75)&&riseNear(z))&&!((!mapId||!z.big)&&digs(win)&&rise(z))){z.pos.y=groundAt(z.pos.x,z.pos.z);puff(V(z.pos.x,z.pos.y+.3,z.pos.z),wint()?0x9fb8d0:0x5a2a20,14,2,.3,.8,3,2)}}
@@ -3210,12 +3210,12 @@ const EVENTS={
   march:{omen:1,name:'The Procession',say:'One window, one line. Each one you fell quickens the rest'},
   graves:{omen:1,name:'Shallow Graves',say:'Nothing at the windows tonight. Watch the floor'},
   still:{omen:1,name:'Dead Silence',say:'You will not hear them. Keep turning. They pay half again'},
-  ley:{name:'Ley Storm',say:'Many more enemies, and your mana refills three times as fast'},
+  ley:{name:'Ley Storm',say:'They come twice as fast, and your mana refills three times as fast'},
 };
 const OMENS=Object.keys(EVENTS).filter(k=>EVENTS[k].omen),omenAt=r=>r===3||r>=9&&r%3===0&&r%5>0;
 const eventFor=r=>omenAt(r)?drawn('omen',deal('omen',OMENS,1)[0],1):r===7?(wint()?'white':'fog'):r>=7&&r%3===1&&r%5&&r%15?pick(Object.keys(EVENTS).filter(k=>!EVENTS[k].omen&&k!==S.lastEvent&&k!==(wint()?'fog':'white'))):'';
 function nextRound(){
-  if(S.event==='white')chal('storm');S.round++;if(S.round>4&&S.bareRound&&S.round-1>=3)chal('bare');S.bareRound=true;S.alpha=S.round>=10?false:undefined;S.boss=S.round%15===0;S.hounds=!S.boss&&S.round%5===0;S.event=eventFor(S.round);S.omW=null;if(S.event)S.lastEvent=S.event;if(S.round>=10)chal('round10');if(S.round>=8&&S.tr.bolt)chal('bolt');S.toSpawn=S.hounds?Math.min(30,5+S.round):S.boss?26:Math.round(roundCount(S.round)*(S.event==='ley'?1.5:1));if(S.hor)S.toSpawn=Math.max(4,Math.round(S.toSpawn*Math.min(.85,.45+S.round*.025)));S.abbots=!S.boss&&!S.hounds&&S.round>=7&&S.round%2===0?Math.min(4,Math.floor(S.round/6)):0;S.spawnT=1.5;S.gap=0;S.dropsLeft=3;S.wardPts=0;if(S.round>1)S.runes=Math.min(4,S.runes+2);
+  if(S.event==='white')chal('storm');S.round++;if(S.round>4&&S.bareRound&&S.round-1>=3)chal('bare');S.bareRound=true;S.alpha=S.round>=10?false:undefined;S.boss=S.round%15===0;S.hounds=!S.boss&&S.round%5===0;S.event=eventFor(S.round);S.omW=null;if(S.event)S.lastEvent=S.event;if(S.round>=10)chal('round10');if(S.round>=8&&S.tr.bolt)chal('bolt');S.toSpawn=roundCount(S.round);if(S.hor)S.toSpawn=Math.max(3+S.round,Math.round(S.toSpawn*Math.min(.85,.45+S.round*.025)));S.abbots=!S.boss&&!S.hounds&&S.round>=7&&S.round%2===0?Math.min(4,Math.floor(S.round/6)):0;S.spawnT=1.5;S.gap=0;S.dropsLeft=3;S.wardPts=0;if(S.round>1)S.runes=Math.min(4,S.runes+2);
   SND.bell();banner(S.boss?M().boss+' wakes':S.hounds?(wint()?'The wolves are hunting':'The hounds are loose'):S.event?`Round ${S.round}: ${EVENTS[S.event].name}`:'Round '+S.round,S.event?EVENTS[S.event].say:S.boss?M().wake:S.hounds?(wint()?'They circle, then leap. Watch for the one that crouches':'Keep your back to a wall'):S.round===4&&wint()?'Seers throw frost from afar. Sidestep, or put a wall between you':S.round===4?'Hexers curse from afar. Sidestep, or put a wall between you':S.round===6?(wint()?'The rimebound freeze whatever is near when they shatter. Use that':'The bloated dead burst when they fall. Keep your distance'):S.abbots?'Something heavy is walking with them':'');if(S.boss)S.bossT=3;
   const e=$('round');e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash');hud();store.set('run',pack().run);
 }
@@ -3240,8 +3240,8 @@ function stepRound(dt){
   if(S.relT>0&&(S.relT-=dt)<=0&&!S.down){offerRelics();return}
   if(S.gap>0){S.gap-=dt;if(S.round>1&&S.gap<4&&S.gap>3&&doors.some(d=>!d.open&&d.m===mapId&&S.ess>=d.cost&&d.pos.distanceTo(P.pos)<22))tip1('gold','A door seal burns bright when you have the essence to break it');if(S.gap<=0)nextRound();return}
   if(!S.toSpawn&&!live&&!(S.bossT>0)){S.gap=S.hor?10:6;if(S.hor){S.dr=rnd(3,5);S.hush=5}if(relDue(S.round))S.relT=1.2;tone(196,392,1.6,.18,'triangle');tone(294,588,1.6,.12,'triangle');return}
-  if(S.toSpawn&&live<(S.hor?(S.hounds?5:S.boss?6:Math.min(16,7+Math.round(S.round*.6))):S.hounds?7:S.boss?9:22)&&(S.spawnT-=dt)<0){S.spawnT=S.hounds?rnd(1.9,2.7):Math.max(.35,2.1*Math.pow(.92,S.round))*rnd(.7,1.3)*(S.hor?Math.max(1.05,1.8-S.round*.07)*(1-.4*dusk()):1);S.toSpawn--;
-    if(S.hounds){const n=Math.min(S.toSpawn,S.round>=20?3:S.round>=10?2:1);S.toSpawn-=n;for(let i=0;i<=n;i++)spawnZed(wint()?'wolf':'hound');play('howl',{v:.42,wet:.8,pan:rnd(-.6,.6)});play('howl',{v:.3,wet:.8,at:.5,rate:.86,gap:0,pan:rnd(-.6,.6)});setTimeout(()=>tone(500,260,.9,.08,'triangle'),420)}else if(S.abbots&&Math.random()<.15||S.abbots&&S.toSpawn<S.abbots){S.abbots--;spawnZed('abbot',pickWin())}else if(S.event==='march'){S.spawnT=rnd(1.15,1.4)*(S.hor?1.5:1);const z=spawnZed('zed',S.omW);z.speed=1.45*(S.omK||1);z.stalk=false;z.eye.visible=true}else{const k=EVENTS[S.event]?.omen?'zed':kindFor(S.round);spawnZed(k,k==='wolf'||k==='garg'||k==='wraith'?undefined:pickWin())}}
+  if(S.toSpawn&&live<(S.hor?(S.hounds?5:S.boss?6:Math.min(16,7+Math.round(S.round*.6))):S.hounds?7:S.boss?9:22)&&(S.spawnT-=dt)<0){S.spawnT=S.hounds?rnd(1.9,2.7):Math.max(.35,2.1*Math.pow(.92,S.round))*(S.event==='ley'?.5:1)*rnd(.7,1.3)*(S.hor?Math.max(1.05,1.8-S.round*.07)*(1-.4*dusk()):1);S.toSpawn--;
+    if(S.hounds){const n=Math.min(S.toSpawn,S.round>=20?3:S.round>=10?2:1);S.toSpawn-=n;for(let i=0;i<=n;i++)spawnZed(wint()?'wolf':'hound');play('howl',{v:.42,wet:.8,pan:rnd(-.6,.6)});play('howl',{v:.3,wet:.8,at:.5,rate:.86,gap:0,pan:rnd(-.6,.6)});setTimeout(()=>tone(500,260,.9,.08,'triangle'),420)}else if(S.abbots&&Math.random()<.15||S.abbots&&S.toSpawn<S.abbots){S.abbots--;spawnZed('abbot',pickWin())}else if(S.event==='march'){S.spawnT=rnd(1.15,1.4)*(S.hor?1.5:1)*Math.min(1,60/roundCount(S.round));const z=spawnZed('zed',S.omW);z.speed=1.45*(S.omK||1);z.stalk=false;z.eye.visible=true}else{const k=EVENTS[S.event]?.omen?'zed':kindFor(S.round);spawnZed(k,k==='wolf'||k==='garg'||k==='wraith'?undefined:pickWin())}}
 }
 
 /* ============ HUD ============ */

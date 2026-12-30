@@ -88,8 +88,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzr.py` | The cauldron, the well and the crucible roll evenly over every spell in the game, including the ones sold on other maps |
 | `zzs.py` | Found by a full audit: damaged saves are mended instead of crashing, a clear message when the download is blocked, a pause when the device takes the picture away, sliders a thumb can catch |
 | `zzt.py` | Better value from Chain Lightning, field of view, inverted look and changeable keys, carved stones and large scenery drawn only where they can be seen, a preview picture for shared links |
+| `zzu.py` | Every round brings more enemies than the last, with no limit, and hounds as tough as the dead around them |
 
-To add something, write a `zzu.py` and add `zzu` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzv.py` and add `zzv` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
