@@ -74,8 +74,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzd.py` | The storm, in Horror: lightning shows the whole room for a blink, thunder follows, and now and then the first pulse shows a crowd of the dead that the second shows much closer. They are only a sight. Two pulses at most, one soft glow with reduced motion |
 | `zze.py` | Up close: walls and floors keep their grit at arm's length, the Abbey's door sides are laid in blocks and the foundry's are riveted, finer timber, and real skulls in the crypt |
 | `zzf.py` | Room to run: with the doors open, the ring of rooms on every map is clear from doorway to doorway, and lone objects are round to the touch instead of square |
+| `zzg.py` | The staff strike is on F instead of V, and E alone is the use key |
 
-To add something, write a `zzg.py` and add `zzg` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzh.py` and add `zzh` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
