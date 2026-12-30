@@ -89,8 +89,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzs.py` | Found by a full audit: damaged saves are mended instead of crashing, a clear message when the download is blocked, a pause when the device takes the picture away, sliders a thumb can catch |
 | `zzt.py` | Better value from Chain Lightning, field of view, inverted look and changeable keys, carved stones and large scenery drawn only where they can be seen, a preview picture for shared links |
 | `zzu.py` | Every round brings more enemies than the last, with no limit, and hounds as tough as the dead around them |
+| `zzv.py` | After round 9 health grows 3% a round instead of 10%: later rounds are harder because there are more enemies |
 
-To add something, write a `zzv.py` and add `zzv` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzw.py` and add `zzw` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
