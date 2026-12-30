@@ -701,7 +701,7 @@ await load(22);
 const n2=256,noiseA=new Uint8Array(n2*n2*4),woodA=new Uint8Array(n2*n2*4);
 for(let y=0,i=0;y<n2;y++)for(let x=0;x<n2;x++,i+=4){const u=x/n2,v=y/n2,f=fbm(u*8,v*8,8,5),sc=Math.pow(fbm(u*24,v*4,4,3),2);
   noiseA[i]=clamp(f*.75+sc*.5-.1,0,1)*255;noiseA[i+1]=fbm(u*16+3,v*16,16,3)*255;noiseA[i+2]=clamp((fbm(u*4+1,v*4+7,4,5)-.5)*1.9+.5,0,1)*255;noiseA[i+3]=255;
-  const w=fbm(u*3,v*2,2,2)*3,g=.5+.5*Math.sin((u*9+w)*6.28*1),gr=fbm(u*64,v*4,4,3);woodA[i]=clamp(g*.35+gr*.75-.05,0,1)*255;woodA[i+1]=gr*255;woodA[i+2]=f*255;woodA[i+3]=255}
+  const w=fbm(u*3,v*2,2,2)*1.15,g=.5+.5*Math.sin((u*17+w*2)*6.28),gr=fbm(u*64,v*4,4,3);woodA[i]=clamp(g*.35+gr*.75-.05,0,1)*255;woodA[i+1]=gr*255;woodA[i+2]=f*255;woodA[i+3]=255}
 const noiseT=dataT(noiseA,n2),woodT=dataT(woodA,n2);
 const nz=512,zedA=new Uint8Array(nz*nz*4);
 for(let y=0,i=0;y<nz;y++)for(let x=0;x<nz;x++,i+=4){const u=x/nz,v=y/nz,w=fbm(u*4,v*4,4,3)-.5,wr=1-Math.min(1,Math.abs(fbm(u*8+w*2,v*20,4,2)-.5)*7),po=vn(u*128,v*128,128);
@@ -767,6 +767,9 @@ vec4 triz(vec3 p,vec3 n){vec3 w=pow(abs(n),vec3(4.));w/=w.x+w.y+w.z;return textu
 vec4 dq=tri(vOP*dp.x,normalize(vON));
 #ifndef ZED
 diffuseColor.rgb*=mix(1.,.12+1.05*dq.r,dp.w);
+#ifdef COURSE
+{float cy=vOP.y/.66,rw=floor(cy),cx=(abs(vON.x)>.5?vOP.z:vOP.x)/1.24+.5*mod(rw,2.)+.25,cl=floor(cx),jy=min(fract(cy),1.-fract(cy))*.66,jx=min(fract(cx),1.-fract(cx))*1.24,wb=(dq.g-.5)*.007,j=smoothstep(.006,.022,min(jy,jx)+wb),hs=fract(sin(dot(vec2(rw,cl),vec2(12.99,78.2)))*43758.5);diffuseColor.rgb*=mix(.2,1.,j)*(.74+.42*hs)*mix(1.12,1.,smoothstep(.03,.11,min(jy,jx)));}
+#endif
 #ifdef GOREY
 gW=gr>.01?smoothstep(.86-gr*.46,.9-gr*.46,texture2D(dt,vec2(vOP.x+vOP.z*.8,vOP.y+vOP.z*.5)*2.6).b+.2*dq.r):0.;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.2,.008,.007)*(.5+dq.r),gW*.92);
 #endif
@@ -830,7 +833,7 @@ wq=modelMatrix*wq;vWq=wq.xyz;vec3 an=normal;
 an=mat3(instanceMatrix)*an;
 #endif
 an=normalize(abs(mat3(modelMatrix)*an));vUv=(an.x>.6?wq.zy:an.z>.6?wq.xy:wq.xz)*.25;`);
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWq;uniform sampler2D dt;float pud;')
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWq;uniform sampler2D dt;float pud,gH=0.;')
   .replace('#include <map_fragment>',`#include <map_fragment>
 float na=texture2D(dt,vWq.xz*.041+vWq.y*.023).b,nb=texture2D(dt,(vWq.xz+vWq.y)*.19).b;pud=0.;
 #ifdef FLOOR
@@ -851,8 +854,8 @@ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.03,.042,.014)*(.5+nb),smoothstep(.5,
 #endif
 #endif
 #endif`)
-  .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.045,pud);')
-  .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(mix(normal,normalize(vNormal),pud*.95));');
+  .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.045,pud);\n{float nd=1.-smoothstep(1.2,6.5,length(vViewPosition));if(nd>0.){vec4 ga=texture2D(dt,vUv*3.1),gb=texture2D(dt,vUv*9.7+.37);gH=(ga.r*.6+gb.g*.4)*nd*(1.-pud);diffuseColor.rgb*=1.+nd*(1.-pud)*((ga.r-.42)*.75+(gb.g-.5)*.85);roughnessFactor=clamp(roughnessFactor+(ga.g-.5)*.3*nd,.05,1.);}}')
+  .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(mix(normal,normalize(vNormal),pud*.95));\nif(gH>0.){vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),gu=cross(py,normal),gv=cross(normal,px);float de=dot(px,gu);vec3 gd=sign(de)*(dFdx(gH)*gu+dFdy(gH)*gv);normal=normalize(abs(de)*normal-gd*.022);}');
 }
 const worldM=(t,floor,cold)=>{const m=new T.MeshStandardMaterial({...t,normalScale:new T.Vector2(1.15,1.15),roughness:1});if(cold)m.defines.COLD=cold;if(floor)m.defines.FLOOR=1;m.onBeforeCompile=patchWorld;return m};
 const basic=(c,k=1)=>{const m=new T.MeshBasicMaterial({color:c,fog:false});m.color.multiplyScalar(k);return m};
@@ -901,7 +904,7 @@ const flash=(p,c,i=2.5)=>{const l=flashL[flashI++%2];l.position.copy(p);l.color.
 
 /* ============ GEOMETRY HELPERS ============ */
 const C=new T.Color(),UP=V(0,1,0);
-const seg=isTouch?8:14,box=new T.BoxGeometry(1,1,1),ball=new T.IcosahedronGeometry(1,isTouch?2:3),cyl=(a,b,h,s=seg,o)=>new T.CylinderGeometry(a,b,h,s,1,!!o);
+const lowB=new T.IcosahedronGeometry(1,1),seg=isTouch?8:14,box=new T.BoxGeometry(1,1,1),ball=new T.IcosahedronGeometry(1,isTouch?2:3),cyl=(a,b,h,s=seg,o)=>new T.CylinderGeometry(a,b,h,s,1,!!o);
 function bev(w,h,d,b){const g=new T.BoxGeometry(w,h,d,3,3,3),p=g.attributes.position,n=g.attributes.normal,H=[w/2,h/2,d/2];for(let i=0;i<p.count;i++){const v=[p.getX(i),p.getY(i),p.getZ(i)],q=v.map((c,k)=>Math.abs(c)>H[k]*.9?Math.sign(c)*(H[k]-b):Math.sign(c)*(H[k]-b)),f=[n.getX(i),n.getY(i),n.getZ(i)],e=v.map((c,k)=>Math.abs(c)>H[k]*.9?Math.sign(c):0),l=Math.hypot(...e)||1;if(l===1&&e.every(c=>!c))e[f.findIndex(c=>c)]=1;p.setXYZ(i,...q.map((c,k)=>c+e[k]/l*b));n.setXYZ(i,...e.map(c=>c/l))}return g}
 const dot=new T.IcosahedronGeometry(1,1);
 function bake(parts){ // [geometry,colour,x,y,z,rx,ry,rz,sx,sy,sz] merged into one mesh
@@ -983,7 +986,7 @@ function cinderworks(){const X0=OW*2,K=(x,z)=>x>=OW&&z>=0&&x<GW&&z<GH?kind[I(x,z
   o.push([new T.LatheGeometry([[0,0],[.8,.05],[1,.5],[1.05,1.5],[1.18,1.56],[1.18,1.66],[.98,1.62],[.9,.5],[0,.25]].map(q=>new T.Vector2(...q)),20),'#3b332f',X0+24,5.6,46.7],[new T.TorusGeometry(1.25,.06,6,20,Math.PI),'#4b4440',X0+24,6.9,46.7],[cyl(.05,.05,1.1,6),'#4b4440',X0+24,8.7,46.7]);
   // window and door iron
   for(const q of wins)if(q.m===2){const x=mid(q.x),z=mid(q.z),r=q.dx?Math.PI/2:0;for(const a of[-1,1])o.push([box,'#352b25',x+(r?0:a*.98),q.b0+2.15,z+(r?a*.98:0),0,r,0,.16,2.3,2.1]);o.push([box,'#352b25',x,q.b0+3.2,z,0,r,0,2,.14,2.12])}
-  for(const d of doors)if(d.m===2){const x=d.pos.x,z=d.pos.z,r=d.az?Math.PI/2:0,t=tall[I(d.x-d.ax,d.z-d.az)];for(const a of[-1,1])o.push([box,'#3a3029',x+(r?0:a*1.92),d.b0+2.2,z+(r?a*1.92:0),0,r,0,.3,4.4,2.3]);o.push([box,'#3a3029',x,d.b0+4.5,z,0,r,0,4.3,.5,2.34],[cyl(.42,.42,3.7,14),'#4a4038',x,d.b0+4.1,z,r?Math.PI/2:0,0,r?0:Math.PI/2]);for(const s of[-1,1])for(let n=0;n<6;n++)o.push([ball,'#6a5a4c',x+(r?s*1.19:-1.75+n*.7),d.b0+4.5,z+(r?-1.75+n*.7:s*1.19),0,0,0,.07]);
+  for(const d of doors)if(d.m===2){const x=d.pos.x,z=d.pos.z,r=d.az?Math.PI/2:0,t=tall[I(d.x-d.ax,d.z-d.az)];for(const a of[-1,1])o.push([box,'#3a3029',x+(r?0:a*1.92),d.b0+2.2,z+(r?a*1.92:0),0,r,0,.3,4.4,2.3]);for(const a of[-1,1]){const at_=(e,h,w)=>[x+(r?w:a*e),d.b0+h,z+(r?a*e:w)];for(const h of[.35,1.75,3.15])o.push([box,'#57483c',...at_(1.765,h,0),0,r,0,.05,h<1?.62:.2,2.3]);for(const w of[-1.02,1.02])o.push([box,'#57483c',...at_(1.76,2.2,w),0,r,0,.06,4.3,.2]);for(const h of[.14,.56,1.75,3.15])for(let n=0;n<5;n++)o.push([lowB,'#7a6858',...at_(1.73,h,-.8+n*.4),0,0,0,.038])}o.push([box,'#3a3029',x,d.b0+4.5,z,0,r,0,4.3,.5,2.34],[cyl(.42,.42,3.7,14),'#4a4038',x,d.b0+4.1,z,r?Math.PI/2:0,0,r?0:Math.PI/2]);for(const s of[-1,1])for(let n=0;n<6;n++)o.push([ball,'#6a5a4c',x+(r?s*1.19:-1.75+n*.7),d.b0+4.5,z+(r?-1.75+n*.7:s*1.19),0,0,0,.07]);
     const h=t-d.b0-4.7;if(h>.2){const m=addM(new T.BoxGeometry(r?1.9:4,h,r?4:1.9),brickM);m.position.set(x,d.b0+4.7+h/2,z)}}
   // the great furnace: brick below, riveted iron above, four mouths, and a stack that goes up out of sight
   {const x=X0+39,z=22,fb=[];const bx=(w,h,d,y)=>{const m=addM(new T.BoxGeometry(w,h,d),brickM);m.position.set(x,y,z);return m};bx(10,3.1,12,1.55);bx(9.1,1.3,11.1,3.75);
@@ -1118,7 +1121,7 @@ for(const mi of[0,1,2]){world=WORLDS[mi];const cold=mi===1;
     const o=[],V6=(x0,x1,z,ax)=>{const R=(x1-x0)/2,c=(x0+x1)/2;o.push([new T.TorusGeometry(R,.2,6,18,Math.PI),'#9aa39c',ax?c:z,-2.55,ax?z:c,0,ax?0:Math.PI/2,0,1,2.05/R,1.6])};
     for(const z of[55,65])for(const[a,b]of[[76,81],[81,89],[89,94]])V6(a,b,z,1);for(const x of[81,89])for(const[a,b]of[[48,55],[55,65],[65,70]])V6(a,b,x,0);
     // bones stacked in the walls
-    for(const[x,z,dx,dz]of[[38,26,-1,0],[38,33,-1,0],[46,32,1,0],[46,34,1,0],[40,34,0,1],[44,34,0,1],[41,24,0,-1],[46,24,0,-1]]){const X=mid(x)+dx*.93,Z=mid(z)+dz*.93;for(let r=0;r<3;r++){const y=-5+r*1.05;o.push([box,'#15100f',X,y+.36,Z,0,dx?Math.PI/2:0,0,1.7,.78,.12],[box,'#8a948e',X-dx*.1,y-.07,Z-dz*.1,0,dx?Math.PI/2:0,0,1.85,.12,.4]);for(let n=0;n<5;n++){const t=-.66+n*.33,q=rnd(.13,.17),cx=X-dx*.1+(dz?t:0),cz=Z-dz*.1+(dx?t:0);o.push([ball,pick(['#cbbfa0','#b8ab8c','#d8ceb2']),cx,y+q,cz,0,0,0,q,q*1.05,q*1.1]);for(const e of[-1,1])o.push([ball,'#15100f',cx-dx*q*.88+(dz?e*.055:0),y+q*1.05,cz-dz*q*.88+(dx?e*.055:0),0,0,0,.036])}}}
+    for(const[x,z,dx,dz]of[[38,26,-1,0],[38,33,-1,0],[46,32,1,0],[46,34,1,0],[40,34,0,1],[44,34,0,1],[41,24,0,-1],[46,24,0,-1]]){const X=mid(x)+dx*.93,Z=mid(z)+dz*.93;for(let r=0;r<3;r++){const y=-5+r*1.05;o.push([box,'#15100f',X,y+.36,Z,0,dx?Math.PI/2:0,0,1.7,.78,.12],[box,'#8a948e',X-dx*.1,y-.07,Z-dz*.1,0,dx?Math.PI/2:0,0,1.85,.12,.4]);for(let n=0;n<5;n++){const t=-.66+n*.33,q=rnd(.13,.17),cx=X-dx*.1+(dz?t:0),cz=Z-dz*.1+(dx?t:0);o.push([ball,pick(['#cbbfa0','#b8ab8c','#d8ceb2']),cx,y+q,cz,0,0,0,q,q*1.05,q*1.1]);{const f=(a,b,h)=>[cx-dx*q*b+(dz?a*q:0),y+q*h,cz-dz*q*b+(dx?a*q:0)],ry=dx?Math.PI/2:0,bn='#c4b797';for(const e of[-1,1])o.push([lowB,'#0c0808',...f(e*.4,.83,1.02),0,ry,0,q*.27,q*.25,q*.2],[lowB,bn,...f(e*.55,.68,.62),0,ry,0,q*.24,q*.17,q*.26]);o.push([lowB,'#0c0808',...f(0,.98,.66),0,ry,0,q*.1,q*.16,q*.1],[box,bn,...f(0,.76,.3),0,ry,0,q*.86,q*.42,q*.5],[box,'#1a120f',...f(0,1.0,.3),0,ry,0,q*.74,q*.05,q*.06]);for(let k=-2;k<3;k++)o.push([box,'#e2d9bd',...f(k*.15,1.01,.31),0,ry,0,q*.12,q*.25,q*.05])}}}}
     // corner spires, the bell frame, and the gatehouse roof
     for(const x of[65,85])for(const z of[5,27])o.push([box,'#7d6c64',x,14.2,z,0,0,0,2.5,2.6,2.5],[cyl(0,1.95,5.2,4),'#4a3a40',x,18.1,z,0,.785],[ball,'#c79a3c',x,20.8,z,0,0,0,.16]);
     for(const z of[13.2,18.8])o.push([box,'#432418',75,11.2,z,0,0,0,19,.5,.46]);o.push([box,'#5d3426',75,11.6,17,0,0,0,.6,.5,14.5],[box,'#432418',71,11.5,20,0,0,0,.34,.36,6.5],[box,'#432418',73,11.5,16,0,0,0,4.4,.36,.34],[cyl(.028,.028,5.6,6),'#b59a6a',71,8.7,23],[ball,'#7a1f26',71,6.3,23,0,0,0,.09,.4,.09],[new T.TorusGeometry(.42,.05,6,18),'#6a5c50',71,11.35,22.7,0,Math.PI/2]);
@@ -1126,7 +1129,7 @@ for(const mi of[0,1,2]){world=WORLDS[mi];const cold=mi===1;
     const gb=new T.Shape();gb.moveTo(-3.2,0);gb.lineTo(0,2.1);gb.lineTo(3.2,0);gb.closePath();o.push([ext(gb,7.2,.05),'#4a3a40',69.4,4.6,60,0,Math.PI/2],[box,'#a08d82',66,6.95,60,0,0,0,.14,.95,.14],[box,'#a08d82',66,7.1,60,0,0,0,.14,.14,.56]);addBoth(o)}
   // great arches across the nave
   for(const z of [33,43])fr.push([band(4.55,.62,6.2,6.9,11.1,1.05),'#9c8a80',34,0,z],[band(4.75,.22,6.2,6.9,11.35,1.35),'#b3a095',34,0,z]);
-  addM(bake(fr),mat);}
+  addM(bake(fr),stuff({def:'COURSE'}));}
   // furniture
   const gsS=new T.Shape();gsS.moveTo(-.34,-.2);gsS.lineTo(-.34,.7);arch(gsS,.34,.7,1.05);gsS.lineTo(.34,-.2);gsS.closePath();const gsG=ext(gsS,.18,.035);
   const ps=[],crys=[];for(const p of props){if(mapAt(p.x)!==mi)continue;const x=mid(p.x),z=mid(p.z),n0=ps.length,k0=world.children.length,c0=candles.length;

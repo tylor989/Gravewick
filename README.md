@@ -72,8 +72,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzb.py` | When your magic falls behind, the nearest better book, forge or altar you can reach and afford glows and says so once |
 | `zzc.py` | No two of the dead come at you the same way: bent backs, hanging heads, five ways of reaching. The head you hit is the head you see. In Horror the jaw drops and the head shudders before a blow. Cold night light in the Cinderworks |
 | `zzd.py` | The storm, in Horror: lightning shows the whole room for a blink, thunder follows, and now and then the first pulse shows a crowd of the dead that the second shows much closer. They are only a sight. Two pulses at most, one soft glow with reduced motion |
+| `zze.py` | Up close: walls and floors keep their grit at arm's length, the Abbey's door sides are laid in blocks and the foundry's are riveted, finer timber, and real skulls in the crypt |
 
-To add something, write a `zze.py` and add `zze` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzf.py` and add `zzf` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
