@@ -92,8 +92,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzv.py` | After round 9 health grows 3% a round instead of 10%: later rounds are harder because there are more enemies |
 | `zzw.py` | Third person: a wizard you can see, a camera over the shoulder that stays out of walls, aim that lands on the crosshair, and a Camera switch on the pause screen |
 | `zzx.py` | Third person, better: a robe that trails and swings, a real run, hips that turn into a sidestep, a camera that follows softly and sits higher and further back, blood and forged staves shown on the wizard, a cold blue blink |
+| `zzy.py` | The skulk: a starved thing that crawls the walls on claws that stay planted, clicks faintly, keeps behind you, runs when you look at it, and jumps |
 
-To add something, write a `zzy.py` and add `zzy` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzz.py` and add `zzz` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
@@ -158,6 +159,7 @@ Tests need Node and Playwright with Chromium (`npm install playwright && npx pla
     node gore.js check    # Horror's blood and limbs; or: film <world> <prefix>
     node glare.js 0       # Horror: is any spot bleached by your own light, or too dark to read
     node third.js 0 0     # third person: aim, camera, feet and the switch (map, horror)
+    node skulk.js 0 0 run # the skulk: walls, feet, hiding and jumping (map, horror, still or run or look)
     HOR=1 node human.js x # how far the test player gets in Horror
                           # with STAY=1 it never leaves the first room, with ROAM=1 it moves when the dark settles
     node walls.js 0       # does anything end up inside a wall?
