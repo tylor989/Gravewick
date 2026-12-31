@@ -95,8 +95,10 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzy.py` | The skulk: a starved, collared thing with wet hair and a mouth split to the ears that crawls the walls on claws that stay planted, clicks faintly, keeps behind you, runs when you look at it, and jumps |
 | `zzz.py` | The wizard's run in third person: long strides with both feet off the floor between them, knees and heels up, arms and staff driving, a lean, and the robe caught up over the leading knee and streaming behind; footsteps heard as each foot lands |
 | `zzza.py` | Third person stands him further aside so what is ahead can be seen, and his staff strike has his shoulders, hips and robe behind it; Horror's big rooms show their far walls faintly; the Cinderworks' walls get bricked-up arches, pipes with gauges and valves, tool racks, riveted patches, rungs, foremen's boards, and rust and salt running down the brick |
+| `zzzb.py` | Speed: the picture jumps to the sharpness a machine can hold at a steady rate, tries for sharper, and remembers it; computers use the shorter shadow and reflection sums phones had |
+| `zzzc.py` | Rounds: a set number a round, released one at a time so the last appears a little later each round; runners from round 2 and sprinters from round 6; the last one left in rounds 4 to 9 runs for you; ten seconds between rounds |
 
-To add something, write a `zzzb.py` and add `zzzb` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzzd.py` and add `zzzd` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
