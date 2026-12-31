@@ -16,7 +16,7 @@ o.nail=two('nail',()=>{const w=g.wins[0];const z=g.spawnZed('zed',w);z.speed=4;l
 o.crow=two('crow',()=>{S.blink=4;g.hurt(put(-6),1e9);return S.blink|0});
 o.due=[1,2,3,5,8,15,17].map(r=>(fresh(),g.relDue(r)));
 // the choice itself, in the flow of a run
-fresh();S.round=2;S.relR=0;S.gap=0;S.toSpawn=0;g.zeds.length=0;run(3);o.offer=[g.mode,S.offer.length,document.querySelectorAll('#relics button').length];const T0=S.time;run(2);o.frozen=S.time===T0;const k=S.offer[1];g.pickRelic(k);o.took=[g.mode,S.relics.join()===k,S.relR];run(6);o.next=[S.round,g.mode];
+fresh();S.round=2;S.relR=0;S.gap=0;S.toSpawn=0;g.zeds.length=0;run(3);o.offer=[g.mode,S.offer.length,document.querySelectorAll('#relics button').length];const T0=S.time;run(2);o.frozen=S.time===T0;const k=S.offer[1];g.pickRelic(k);o.took=[g.mode,S.relics.join()===k,S.relR];run(10.5);o.next=[S.round,g.mode];
 const sv=JSON.parse(localStorage['gravewick.run']);o.saved=sv.s.relics.join()===k&&sv.s.relR;sv.s.relics.push('zzz');g.start(sv);o.loaded=g.S.relics.join()===k;const old=JSON.parse(JSON.stringify(sv));delete old.s.relics;delete old.s.relR;g.start(old);run(1);o.oldSave=[g.mode,g.S.relics];
 fresh();S.round=5;S.gap=0;S.toSpawn=0;run(3);const e=S.ess;g.pickRelic();o.essence=[S.ess-e,S.relics.length,g.mode];
 fresh(...Object.keys(g.RELICS));S.gap=0;S.safe=0;S.toSpawn=60;S.slots=[{id:'barrage',tier:1}];g.casting=true;run(25,()=>{S.hp=Math.max(S.hp,60);P.yaw+=.05;if(S.blink<=0)g.blink();S.runes=3;if(Math.random()<.05)g.rune();if(g.mode==='relic')g.pickRelic()});o.all=[g.mode,S.kills,isFinite(P.pos.x+S.hp+S.mana)];
