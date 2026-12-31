@@ -690,7 +690,7 @@ const NV=new Float32Array(65536).map(()=>Math.random());
 const vn=(x,y,p=256)=>{const xi=Math.floor(x),yi=Math.floor(y);let u=x-xi,v=y-yi;u*=u*(3-2*u);v*=v*(3-2*v);const x0=((xi%p)+p)%p,x1=(x0+1)%p,y0=(((yi%p)+p)%p)*256,y1=((((yi+1)%p)+p)%p)*256,a=NV[y0+x0&65535],b=NV[y0+x1&65535],c=NV[y1+x0&65535],d=NV[y1+x1&65535];return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
 const fbm=(x,y,p,o)=>{let s=0,a=.5,t=0;for(let i=0;i<o;i++){s+=a*vn(x+i*17,y+i*31,p);t+=a;a*=.5;x*=2;y*=2;p*=2}return s/t};
 const sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
-const dataT=(a,n,srgb)=>{const t=new T.DataTexture(a,n,n,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;if(srgb)t.encoding=T.sRGBEncoding;t.needsUpdate=true;return t};
+const dataT=(a,n,srgb)=>{const t=new T.DataTexture(a,n,n,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=n<=512&&!srgb?4:8;if(srgb)t.encoding=T.sRGBEncoding;t.needsUpdate=true;return t};
 function surf(n,bump,fn){ // height field -> colour, normal and roughness maps
   const H=new Float32Array(n*n),a=new Uint8Array(n*n*4),b=new Uint8Array(n*n*4),r=new Uint8Array(n*n*4),o={};
   for(let y=0,i=0;y<n;y++)for(let x=0;x<n;x++,i++){fn(x/n,y/n,o);H[i]=o.h;a[i*4]=clamp(o.r,0,1)*255;a[i*4+1]=clamp(o.g,0,1)*255;a[i*4+2]=clamp(o.b,0,1)*255;r[i*4+1]=clamp(o.q,0,1)*255;r[i*4]=clamp(o.h,0,1)*255;a[i*4+3]=r[i*4+3]=b[i*4+3]=255}
@@ -3015,7 +3015,7 @@ function stepZed(z,dt){
   if(z.type==='boss'){const k=z.stag>0;z.bud=Math.min(z.max*(k?.1:.05),z.bud+z.max*(k?.08:.03)*dt)} // a boss can lose 3% of his health a second at most, 8% while staggered
   const g=z.g;z.t+=dt;afflict(z,dt);
   z.fx.hit.value=Math.max(0,z.fx.hit.value-dt*6);if(z.dead&&!(S.hor&&rouse(z,dt))){if(!lying(z,dt))z.dead+=dt;if(z.type==='garg'){const h=groundAt(z.pos.x,z.pos.z);z.gv=z.dead<.05?0:(z.gv||0)+20*dt;z.pos.y=Math.max(h,z.pos.y-z.gv*dt)}if(z.arm&&z.dead>.7)z.arm.visible=false;z.ddt=dt;const still=dying(z);if(z.lie>0)z.fx.dis.value=0;return still}
-  z.slow=Math.max(0,z.slow-dt);z.fx.ice.value+=((z.slow>0?1:z.wight?.6:0)-z.fx.ice.value)*Math.min(1,dt*7);{const cd=z.pos.distanceTo(cam.position)/Math.max(1,z.scale),l=cd<Q.lod?0:cd<Q.lod+5?1:2;if(l!==z.lod){z.lod=l;z.parts.forEach(m=>{m.geometry=m.userData.g[l];m.castShadow=l<(isTouch?1:2)||m===z.body||isTouch&&l<2&&m===z.head})}}
+  z.slow=Math.max(0,z.slow-dt);z.fx.ice.value+=((z.slow>0?1:z.wight?.6:0)-z.fx.ice.value)*Math.min(1,dt*7);{const cd=z.pos.distanceTo(cam.position)/Math.max(1,z.scale),l=cd<Q.lod&&(z.big||z.fine||zeds.length<5)?0:cd<Q.lod+5?1:2;if(l!==z.lod){z.lod=l;z.parts.forEach(m=>{m.geometry=m.userData.g[l];m.castShadow=l<(isTouch?1:2)||m===z.body||isTouch&&l<2&&m===z.head})}}
   if(z.type==='skulk')return stepSkulk(z,dt);
   if(z.rise>0){z.fx.jaw.value=.45+.15*Math.sin(z.t*9);z.rise-=dt/1.5;const k=Math.max(0,z.rise);g.position.set(z.pos.x,z.pos.y-2*z.scale*k*k,z.pos.z);z.yaw=g.rotation.y=Math.atan2(P.pos.x-z.pos.x,P.pos.z-z.pos.z);z.ph+=dt*5;g.rotation.z=Math.sin(z.ph)*.09;z.arms.forEach((a,i)=>{a.rotation.x=-2.7+Math.sin(z.ph*1.3+i*2)*.35;a.fore.rotation.x=-.3});if(Math.random()<dt*20)puff(V(z.pos.x+rnd(-.4,.4),z.pos.y+.1,z.pos.z+rnd(-.4,.4)),wint()?0xcfe4ff:0x6a4230,2,1.8,.14,.6,7);return true}
   if(S.grab&&S.grab.z===z&&!S.down){grabbing(z,dt);return true}if(z.feed&&S.down){feeding(z,dt);return true}if(z.wake>0)return standing(z,dt);if(S.halt>0&&z.state==='chase'&&!z.big&&!z.air&&!z.crawl&&z.type!=='wraith'){haltPose(z,dt);return true}
@@ -3921,7 +3921,11 @@ function frame(now){
   requestAnimationFrame(frame);const raw=(now-last)/1000||.016,dt=Math.min(.05,raw);last=now;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=(fr2=!fr2);tick(dt);
   if(mode==='play'&&raw<.3&&!document.hidden&&finish.done)ease(raw);
 }
-function tick(dt){
+const fineN=[];let fineT=0;
+// the nearest four get every wrinkle; behind them the difference cannot be seen
+function pickFine(dt){if((fineT-=dt)>0)return;fineT=.2;fineN.length=0;for(const z of zeds){z.fd=z.pos.distanceToSquared(cam.position)*(z.fine?.8:1);if(!z.dead)fineN.push(z)}fineN.sort((a,b)=>a.fd-b.fd);const n=eco>2?3:4;for(let i=0;i<fineN.length;i++)fineN[i].fine=i<n}
+{const f=R.shadowMap.render;R.shadowMap.render=function(l,sc,c){if(!l.length||!R.shadowMap.needsUpdate&&!R.shadowMap.autoUpdate)return f.call(this,l,sc,c);const o=[];for(const z of zeds)for(const m of z.parts){const g=m.userData.g;if(g&&g[2]&&m.geometry!==g[2]){const s=m.geometry===g[0]?g[1]:g[2];o.push(m,m.geometry);m.geometry=s}}f.call(this,l,sc,c);for(let i=0;i<o.length;i+=2)o[i].geometry=o[i+1]}}
+function tick(dt){pickFine(dt);
   stepPad(dt);
   if(mode==='play'||mode==='title'||mode==='over'){clock+=dt;if(mode==='play')stepPlay(dt);else if(mode==='title'){const a=calm?0:Math.sin(clock*.07)*.28;cam.position.set(...M().cam);cam.rotation.set(innerWidth<innerHeight?pitOn?-.12:-.17:pitOn?.1:.19,-.1+a+(pitOn?.2:0),0);if(pitOn&&DV&&PITG.visible)pitIdle(dt,clock);if(finish.done)stepGuests(dt)}stepWorld(dt,clock)}
   if(window.__sim)return;stepStones();pMat.uniforms.h.value=(HDR?RT.H:canvas.height)*.9;if(ME&&mode!=='play'&&mode!=='pause'&&ME.g.visible){ME.g.visible=C3.on=C3.see=false;C3.k=0;uC3.value=0}present((mode==='play'||mode==='pause')&&!S.down&&!C3.see);

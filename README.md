@@ -97,8 +97,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzza.py` | Third person stands him further aside so what is ahead can be seen, and his staff strike has his shoulders, hips and robe behind it; Horror's big rooms show their far walls faintly; the Cinderworks' walls get bricked-up arches, pipes with gauges and valves, tool racks, riveted patches, rungs, foremen's boards, and rust and salt running down the brick |
 | `zzzb.py` | Speed: the picture jumps to the sharpness a machine can hold at a steady rate, tries for sharper, and remembers it; computers use the shorter shadow and reflection sums phones had |
 | `zzzc.py` | Rounds: a set number a round, released one at a time so the last appears a little later each round; runners from round 2 and sprinters from round 6; the last one left in rounds 4 to 9 runs for you; ten seconds between rounds |
+| `zzzd.py` | Lighter crowds: the dead cast shadows from simpler bodies, and only the nearest four are drawn in full detail |
 
-To add something, write a `zzzd.py` and add `zzzd` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzze.py` and add `zzze` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
