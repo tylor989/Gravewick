@@ -99,8 +99,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzzc.py` | Rounds: a set number a round, released one at a time so the last appears a little later each round; runners from round 2 and sprinters from round 6; the last one left in rounds 4 to 9 runs for you; ten seconds between rounds |
 | `zzzd.py` | Lighter crowds: the dead cast shadows from simpler bodies, and only the nearest four are drawn in full detail |
 | `zzze.py` | When a computer is straining, zombies behind the front ones are drawn more simply before the picture loses sharpness; cheaper contact shading; lit eyes show at every distance |
+| `zzzf.py` | Zombies are split into solid parts, painted from outside only and never cut, and cloth, rags and hair, which keep both sides and their holes; the graphics card can then skip what is hidden |
 
-To add something, write a `zzzf.py` and add `zzzf` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzzg.py` and add `zzzg` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 

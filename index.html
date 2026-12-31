@@ -670,7 +670,7 @@ function size(){
   for(let i=1;i<7;i++)RT.bl.push(half(W/2**i,H/2**i));
 }
 const px=t=>new T.Vector2(1/t.width,1/t.height),mp=V();
-function present(showHands){
+function present(showHands){for(const z of zeds)wear(z);if(ghost&&ghost.z)wear(ghost.z);
   if(!HDR){R.clear();R.render(scene,cam);if(showHands){R.clearDepth();R.render(vm,vmCam)}return}
   const m=RT.main,d=m.depthTexture;R.setRenderTarget(m);R.clear();R.render(scene,cam);
   if(Q.ao&&eco<4){const t=Math.tan(cam.fov*Math.PI/360);draw(aoP,RT.ao,{d,th:new T.Vector2(t*cam.aspect,t)});draw(aoB,RT.ao2,{a:RT.ao.texture,px:px(RT.ao)});draw(aoC,m,{a:RT.ao2.texture})}
@@ -895,7 +895,9 @@ gW=gr>.01?smoothstep(.86-gr*.46,.9-gr*.46,texture2D(dt,vec2(vOP.x+vOP.z*.8,vOP.y
 #endif
 #else
 vec4 zq=triz(vOP*3.3+seed,normalize(vON)),zf=triz(vOP*7.+seed,normalize(vON));if(vK.z>.3)zq.b=mix(zq.b,zf.b,.62);zNr=0.;zGr=.5;zRu=0.;float zF=clamp(vK.x,0.,1.),zW=clamp(vK.y,0.,1.),zC=clamp(vK.z,0.,1.);
+#ifndef SOLID
 if(vTear>.12&&zC>.5&&texture2D(dt,vec2(vOP.x*1.5+vOP.z*1.1+seed,vOP.y*.42)).b<(vTear-.12)*.42)discard;
+#endif
 diffuseColor.rgb*=mix(1.,.12+1.05*dq.r,dp.w*(1.-.7*zF));
 {vec3 b=diffuseColor.rgb;float lo=clamp(texture2D(dt,vec2(vOP.x+vOP.z*.6,vOP.y)*.8+seed).b+(zq.r-.5)*.2+(zf.a-.5)*.16,0.,1.);
 #ifdef HUGE
@@ -923,8 +925,11 @@ b*=mix(vec3(1.),vec3(.62,.36,.33),hr*step(vK.x,1.1));
 diffuseColor.rgb=b;}
 #endif
 #ifdef ZED
+float bn=1.;
+#ifndef SOLID
 if(c3>0.){float q=length(vViewPosition)/c3;if(q<.86&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>mix(.2*smoothstep(.2,.4,q),1.,smoothstep(.62,.86,q)))discard;}
-float bn=1.;if(dis>0.){bn=texture2D(dt,vWp.xz*.55+vWp.y*.37).b;if(bn<dis)discard;}
+if(dis>0.){bn=texture2D(dt,vWp.xz*.55+vWp.y*.37).b;if(bn<dis)discard;}
+#endif
 diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.22,.5,.68)*(.5+dq.r),ice*mix(.85,.3,hr));
 #endif`)
   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+(dq.g-.5)*dp.z,.07,1.);\n#ifdef MADE\nif(mK>.5)roughnessFactor=clamp(.86+mR,.1,1.);\n#endif\n#ifdef ZED\nroughnessFactor=mix(roughnessFactor,.5+.35*(1.-zq.r),zF);roughnessFactor=mix(roughnessFactor,.95,max(zC*.7,max(hide.y,hide.z)*.85));roughnessFactor=mix(roughnessFactor,.2+.2*zq.a,zW);roughnessFactor=mix(roughnessFactor,.12,ice);\n#endif')
@@ -1926,9 +1931,13 @@ const paw=(w,k,hind)=>B=>{const Z=hind?-.02:0;for(let i=0;i<4;i++){const a=(i-1.
 const hdL=dogLeg(FUR,HSK,1),hdL2=dogLeg(FUR,HSK,1,1);
 // each part comes in a close-up and a distant version
 const warm=(l=['zed','hound','caster','wraith','garg','skulk','boss','orb','ice','magic'])=>{const t=l.shift();if(!t){warm.done=1;return}if(mode==='play'){warm.done=1;return}
-  let z,g;if(t==='magic'){g=new T.Group();for(const[a,b]of[[dartG(),dartM(0x7fe6ff,2.6)],[tailG(),dartM(0x7fe6ff,1.1,.3)],[soulG(),soulM(0x9dffcf)],[funnelG,funM[0]],[funnelG,funM[1]],[rockG,rockM],[ballG(),snowBM],[riftG,riftM],[bellG(),ghostM],[auG,auM],[boneSG,boneSM],[moonG,moonM],[shardG,iceSM],[1,1],[ringG,new T.MeshBasicMaterial({map:ringT,color:0xff8a2a,transparent:true,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending})]])if(a===1){const q=new T.InstancedMesh(deadArm(),deadArmM,1);q.setMatrixAt(0,new T.Matrix4());g.add(q)}else if(a&&b)g.add(new T.Mesh(a,b));for(const k in DROPG){const q=keep('dropG'+k,()=>DROPG[k]().map(o=>bake(o)));g.add(new T.Mesh(q[0],dropB),new T.Mesh(q[1],keep('dropM'+k,()=>{const m=gemM(DROPS[k].col);m.emissiveIntensity=1.5;return m})))}scene.add(g)}else if(t==='orb'||t==='ice'){g=t==='orb'?new T.Mesh(orbG,orbM(0xff8a2a)):addM(bladeG,crysM,scene);scene.add(g)}else{z=makeZed(t);g=z.g;if(z.ml)z.parts[0].material=z.parts[1].material=z.ml}const o=[];g.position.set(cam.position.x,-60,cam.position.z);g.traverse(m=>{o.push([m,m.frustumCulled]);m.frustumCulled=false});
+  let z,g;if(t==='magic'){g=new T.Group();for(const[a,b]of[[dartG(),dartM(0x7fe6ff,2.6)],[tailG(),dartM(0x7fe6ff,1.1,.3)],[soulG(),soulM(0x9dffcf)],[funnelG,funM[0]],[funnelG,funM[1]],[rockG,rockM],[ballG(),snowBM],[riftG,riftM],[bellG(),ghostM],[auG,auM],[boneSG,boneSM],[moonG,moonM],[shardG,iceSM],[1,1],[ringG,new T.MeshBasicMaterial({map:ringT,color:0xff8a2a,transparent:true,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending})]])if(a===1){const q=new T.InstancedMesh(deadArm(),deadArmM,1);q.setMatrixAt(0,new T.Matrix4());g.add(q)}else if(a&&b)g.add(new T.Mesh(a,b));for(const k in DROPG){const q=keep('dropG'+k,()=>DROPG[k]().map(o=>bake(o)));g.add(new T.Mesh(q[0],dropB),new T.Mesh(q[1],keep('dropM'+k,()=>{const m=gemM(DROPS[k].col);m.emissiveIntensity=1.5;return m})))}scene.add(g)}else if(t==='orb'||t==='ice'){g=t==='orb'?new T.Mesh(orbG,orbM(0xff8a2a)):addM(bladeG,crysM,scene);scene.add(g)}else{z=makeZed(t);g=z.g;if(z.m.defines&&'ZED'in z.m.defines&&!z.m.transparent&&z.m.onBeforeCompile===patchStuff){z.wm=solidOf(z.m);z.parts[0].material=z.wm[0]}if(z.ml){z.wl=solidOf(z.ml);z.parts[1].material=z.ml;if(z.parts[2])z.parts[2].material=z.wl[0]}}const o=[];g.position.set(cam.position.x,-60,cam.position.z);g.traverse(m=>{o.push([m,m.frustumCulled]);m.frustumCulled=false});
   let n=0;const back=()=>{if(++n<3)return requestAnimationFrame(back);for(const[m,f]of o)m.frustumCulled=f;if(z){g.visible=false;pool[z.pk].push(z)}else scene.remove(g);setTimeout(()=>warm(l),30)};requestAnimationFrame(back)};
-const lgOf=(q,v)=>{if(v)q.setAttribute('lg',new T.BufferAttribute(new Uint8Array(q.attributes.position.count).fill(v),1));return q};
+// solid skin first, then all that has two sides or holes
+const split=q=>{const a=q.attributes,ix=q.index&&q.index.array;if(!ix||!a.sway||!a.knd)return;const w=a.sway.array,nb=q.userData.nb||ix.length,A=new Uint32Array(ix.length);let n=0,e=ix.length;
+  for(let i=ix.length-3;i>=0;i-=3){const x=ix[i],y=ix[i+1],z=ix[i+2];if(i>=nb||Math.max(w[x],w[y],w[z])>.004){e-=3;A[e]=x;A[e+1]=y;A[e+2]=z}else{A[n]=x;A[n+1]=y;A[n+2]=z;n+=3}}
+  q.setIndex(new T.BufferAttribute(A,1));q.clearGroups();if(n<ix.length){if(n)q.addGroup(0,n,0);q.addGroup(n,ix.length-n,1)}};
+const lgOf=(q,v)=>{split(q);if(v)q.setAttribute('lg',new T.BufferAttribute(new Uint8Array(q.attributes.position.count).fill(v),1));return q};
 const dress=(g,fn,lv)=>{if(!fn)return g;let q=7;const R=()=>(q=q*16807%2147483647)/2147483647,A=g.attributes,n0=A.position.count,P=[],N=[],K=[],M=[],W=[],D=[],X=[];
   const v=(x,y,z,a,b,c,k,l,sw)=>{P.push(x,y,z);N.push(a,b,c);K.push(k[0]*l,k[1]*l,k[2]*l);M.push(k[3]||0);D.push(k[4]||0,k[5]||0,k[6]||0);W.push(sw);return n0+P.length/3-1};
   const B={lv,R,g,
@@ -1953,7 +1962,7 @@ const dress=(g,fn,lv)=>{if(!fn)return g;let q=7;const R=()=>(q=q*16807%214748364
     hair(n,w,where,way,shade=1,bend=.35){if(lv===2)return;n=n*(isTouch?.4:1)*(lv?.3:1)|0;if(lv)w*=1.7;const p=A.position.array,m=A.normal.array,k=A.color.array,s0=A.sway.array;let left=n*14;while(n>0&&left-->0){const i=R()*n0|0,x=p[i*3],y=p[i*3+1],z=p[i*3+2],nx=m[i*3],ny=m[i*3+1],nz=m[i*3+2],L=where(x,y,z,nx,ny,k[i*3]/(k[i*3+2]+1e-5));if(!L)continue;n--;const len=L*(.6+R()*.7);let[dx,dy,dz]=way(x,y,z,nx,ny,nz);dx+=(R()-.5)*.5;dy+=(R()-.5)*.5;dz+=(R()-.5)*.5;let l=hy3(dx,dy,dz)||1;dx/=l;dy/=l;dz/=l;let sx=dy*nz-dz*ny,sy=dz*nx-dx*nz,sz=dx*ny-dy*nx;l=hy3(sx,sy,sz)||1;const h=w*(.7+R()*.6)/l;sx*=h;sy*=h;sz*=h;
       const tn=shade*(.62+R()*.75),c=typeof where.c==='function'?where.c(x,y,z,R()):[k[i*3],k[i*3+1],k[i*3+2],0,0,.12,0],lift=bend,jx=(R()-.5)*.006,jz=(R()-.5)*.006,q0=[x-nx*.004+jx,y-ny*.004,z-nz*.004+jz],q1=[q0[0]+dx*len*.5+nx*len*lift*.6,q0[1]+dy*len*.5+ny*len*lift*.6,q0[2]+dz*len*.5+nz*len*lift*.6],q2=[q0[0]+dx*len+nx*len*lift*.35,q0[1]+dy*len+ny*len*lift*.35,q0[2]+dz*len+nz*len*lift*.35],sw=s0[i];
       const a=v(q0[0]-sx,q0[1]-sy,q0[2]-sz,nx,ny,nz,c,tn*.62,sw),b=v(q0[0]+sx,q0[1]+sy,q0[2]+sz,nx,ny,nz,c,tn*.62,sw),e=v(q1[0]-sx*.8,q1[1]-sy*.8,q1[2]-sz*.8,nx,ny,nz,c,tn,sw),f=v(q1[0]+sx*.8,q1[1]+sy*.8,q1[2]+sz*.8,nx,ny,nz,c,tn,sw),t=v(q2[0],q2[1],q2[2],nx,ny,nz,c,tn*1.25,sw);X.push(a,b,e,b,f,e,e,f,t)}}};
-  fn(B);if(!P.length)return g;const add_=(k,z,T_)=>{const a=A[k].array,o=new T_(a.length+z.length);o.set(a);o.set(z,a.length);g.setAttribute(k,new T.BufferAttribute(o,A[k].itemSize))},ix=g.index.array,o=new Uint32Array(ix.length+X.length);for(const[k,z]of[['position',P],['normal',N],['color',K],['met',M],['sway',W],['knd',D]])add_(k,z,Float32Array);o.set(ix);o.set(X,ix.length);g.setIndex(new T.BufferAttribute(o,1));return g};
+  fn(B);if(!P.length)return g;const add_=(k,z,T_)=>{const a=A[k].array,o=new T_(a.length+z.length);o.set(a);o.set(z,a.length);g.setAttribute(k,new T.BufferAttribute(o,A[k].itemSize))},ix=g.index.array,o=new Uint32Array(ix.length+X.length);g.userData.nb=ix.length;for(const[k,z]of[['position',P],['normal',N],['color',K],['met',M],['sway',W],['knd',D]])add_(k,z,Float32Array);o.set(ix);o.set(X,ix.length);g.setIndex(new T.BufferAttribute(o,1));return g};
 // fine: how much closer the near shape is cut, trim: what is laid on it
 const fine_=f=>{f.fine=.8;return f},carve=[],lod=async(fn,lo,hi,st,sway,trim)=>{const fine=fn.fine||.95,lg=fn===legF||fn.leg?1:sway===hang?2:0,far=lgOf(dress(sculpt(fn,lo,hi,st*1.85,sway,.0025),trim,1),lg),g=[far,far,lgOf(dress(sculpt(fn,lo,hi,st*(fn.far||3.3),sway,fn.far?.0085:.007),trim,2),lg)];g.lg=lg;g.trim=trim;carve.push([g,()=>sculptG(fn,lo,hi,st*(isTouch?Math.max(fn.ph||1.05,fine*1.25):fine),sway)]);await load(Math.min(97,58+Math.round(++lod.n*1.5)));return g};
 function finish(){ // a few milliseconds at a time
@@ -3021,7 +3030,7 @@ function stepZed(z,dt){
   if(z.type==='boss'){const k=z.stag>0;z.bud=Math.min(z.max*(k?.1:.05),z.bud+z.max*(k?.08:.03)*dt)} // a boss can lose 3% of his health a second at most, 8% while staggered
   const g=z.g;z.t+=dt;afflict(z,dt);
   z.fx.hit.value=Math.max(0,z.fx.hit.value-dt*6);if(z.dead&&!(S.hor&&rouse(z,dt))){if(!lying(z,dt))z.dead+=dt;if(z.type==='garg'){const h=groundAt(z.pos.x,z.pos.z);z.gv=z.dead<.05?0:(z.gv||0)+20*dt;z.pos.y=Math.max(h,z.pos.y-z.gv*dt)}if(z.arm&&z.dead>.7)z.arm.visible=false;z.ddt=dt;const still=dying(z);if(z.lie>0)z.fx.dis.value=0;return still}
-  z.slow=Math.max(0,z.slow-dt);z.fx.ice.value+=((z.slow>0?1:z.wight?.6:0)-z.fx.ice.value)*Math.min(1,dt*7);{const cd=z.pos.distanceTo(cam.position)/Math.max(1,z.scale),tight=!isTouch&&eco>0,ce=tight?cd*lodK:cd,l=(tight?cd<3.3:cd<Q.lod)&&(z.big||z.fine||zeds.length<(tight?3:5))?0:ce<(tight?6.4:Q.lod+5)?1:2;if(l!==z.lod||z.tg!==tight){z.lod=l;z.tg=tight;eyeOut(z,l);if(z.ml){const q=tight&&l>1?z.ml:z.m;z.parts.forEach(o=>o.material=q)}z.parts.forEach(m=>{m.geometry=m.userData.g[l];m.castShadow=l<(isTouch?1:2)||m===z.body||isTouch&&l<2&&m===z.head})}}
+  z.slow=Math.max(0,z.slow-dt);z.fx.ice.value+=((z.slow>0?1:z.wight?.6:0)-z.fx.ice.value)*Math.min(1,dt*7);{const cd=z.pos.distanceTo(cam.position)/Math.max(1,z.scale),tight=!isTouch&&eco>0,ce=tight?cd*lodK:cd,l=(tight?cd<3.3:cd<Q.lod)&&(z.big||z.fine||zeds.length<(tight?3:5))?0:ce<(tight?6.4:Q.lod+5)?1:2;if(l!==z.lod||z.tg!==tight){z.lod=l;z.tg=tight;eyeOut(z,l);z.parts.forEach(m=>{m.geometry=m.userData.g[l];m.castShadow=l<(isTouch?1:2)||m===z.body||isTouch&&l<2&&m===z.head})}}
   if(z.type==='skulk')return stepSkulk(z,dt);
   if(z.rise>0){z.fx.jaw.value=.45+.15*Math.sin(z.t*9);z.rise-=dt/1.5;const k=Math.max(0,z.rise);g.position.set(z.pos.x,z.pos.y-2*z.scale*k*k,z.pos.z);z.yaw=g.rotation.y=Math.atan2(P.pos.x-z.pos.x,P.pos.z-z.pos.z);z.ph+=dt*5;g.rotation.z=Math.sin(z.ph)*.09;z.arms.forEach((a,i)=>{a.rotation.x=-2.7+Math.sin(z.ph*1.3+i*2)*.35;a.fore.rotation.x=-.3});if(Math.random()<dt*20)puff(V(z.pos.x+rnd(-.4,.4),z.pos.y+.1,z.pos.z+rnd(-.4,.4)),wint()?0xcfe4ff:0x6a4230,2,1.8,.14,.6,7);return true}
   if(S.grab&&S.grab.z===z&&!S.down){grabbing(z,dt);return true}if(z.feed&&S.down){feeding(z,dt);return true}if(z.wake>0)return standing(z,dt);if(S.halt>0&&z.state==='chase'&&!z.big&&!z.air&&!z.crawl&&z.type!=='wraith'){haltPose(z,dt);return true}
@@ -3927,10 +3936,13 @@ function frame(now){
   requestAnimationFrame(frame);const raw=(now-last)/1000||.016,dt=Math.min(.05,raw);last=now;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=(fr2=!fr2);tick(dt);
   if(mode==='play'&&raw<.3&&!document.hidden&&finish.done)ease(raw);
 }
+const solidOf=m=>{const d=Object.keys(m.defines).filter(k=>k!=='STANDARD'),s=Object.assign(stuff({def:d.join(' ')+' SOLID',fx:m.fx}),{userData:m.userData,color:m.color,roughness:m.roughness,metalness:m.metalness,envMapIntensity:m.envMapIntensity,side:T.FrontSide});return[s,m]};
+// what each of them wears this frame: whole and at arm's length, the quick skin; coming apart, or in the way of the camera, the other
+function wear(z){const M_=z.m;if(!M_||!M_.defines||!('ZED'in M_.defines)||M_.transparent||M_.onBeforeCompile!==patchStuff)return;const c=uC3.value,lite=z.ml&&z.tg&&z.lod>1,F=lite?z.ml:M_,cut=z.fx.dis.value>0||c>0&&z.pos.distanceTo(cam.position)<c*.86+2.4*Math.max(1,z.scale),k=lite?'wl':'wm',A=cut?0:z[k]||(z[k]=solidOf(F));for(const o of z.parts)o.material=cut?F:o.geometry.groups.length?A:A[0]}
 const fineN=[];let fineT=0,lodK=1;
 // the nearest four get every wrinkle; behind them the difference cannot be seen
 function pickFine(dt){if((fineT-=dt)>0)return;fineT=.2;fineN.length=0;for(const z of zeds){z.fd=z.pos.distanceToSquared(cam.position)*(z.fine?.8:1);if(!z.dead)fineN.push(z)}fineN.sort((a,b)=>a.fd-b.fd);const n=eco&&!isTouch?2:4;lodK=RT?1080/RT.H:1;for(let i=0;i<fineN.length;i++)fineN[i].fine=i<n}
-{const f=R.shadowMap.render;R.shadowMap.render=function(l,sc,c){if(!l.length||!R.shadowMap.needsUpdate&&!R.shadowMap.autoUpdate)return f.call(this,l,sc,c);const o=[];for(const z of zeds)for(const m of z.parts){const g=m.userData.g;if(g&&g[2]&&m.geometry!==g[2]){const s=m.geometry===g[0]?g[1]:g[2];o.push(m,m.geometry);m.geometry=s}}f.call(this,l,sc,c);for(let i=0;i<o.length;i+=2)o[i].geometry=o[i+1]}}
+{const f=R.shadowMap.render;R.shadowMap.render=function(l,sc,c){if(!l.length||!R.shadowMap.needsUpdate&&!R.shadowMap.autoUpdate)return f.call(this,l,sc,c);const o=[],w=[];for(const z of zeds)if(z.m)for(const m of z.parts){w.push(m,m.material);m.material=z.m;const g=m.userData.g;if(g&&g[2]&&m.geometry!==g[2]){const s=m.geometry===g[0]?g[1]:g[2];o.push(m,m.geometry);m.geometry=s}}f.call(this,l,sc,c);for(let i=0;i<o.length;i+=2)o[i].geometry=o[i+1];for(let i=0;i<w.length;i+=2)w[i].material=w[i+1]}}
 function tick(dt){pickFine(dt);
   stepPad(dt);
   if(mode==='play'||mode==='title'||mode==='over'){clock+=dt;if(mode==='play')stepPlay(dt);else if(mode==='title'){const a=calm?0:Math.sin(clock*.07)*.28;cam.position.set(...M().cam);cam.rotation.set(innerWidth<innerHeight?pitOn?-.12:-.17:pitOn?.1:.19,-.1+a+(pitOn?.2:0),0);if(pitOn&&DV&&PITG.visible)pitIdle(dt,clock);if(finish.done)stepGuests(dt)}stepWorld(dt,clock)}
