@@ -63,7 +63,7 @@ const SKL=[[-.2,.05,.29,-.6,.74],[.2,.05,.29,.6,.74],[-.115,.03,-.47,-.56,-.86],
 function makeZed(type){
 """)
 r("if(p.c0){p.m.color.copy(p.c0);p.c0=null}return p}\n","if(p.c0){p.m.color.copy(p.c0);p.c0=null}return p}\n  if(type==='skulk')return makeSkulk(pk);\n")
-r("garg:1.5,wraith:.8}[type]||1)","garg:1.5,wraith:.8,skulk:1.15}[type]||1)")
+r("garg:1.5,wraith:.8}[type]||1)","garg:1.5,wraith:.8,skulk:.8}[type]||1)")
 r("if(type==='garg'||type==='wraith'){z.state='chase';(type==='garg'?perch:haunt)(z)}","if(type==='garg'||type==='wraith'||type==='skulk'){z.state='chase';(type==='garg'?perch:type==='skulk'?skIn:haunt)(z)}")
 r("const over=(x,z)=>{","""// ---- the walls as a map: one place for every stretch of wall beside a floor, joined round corners, through doorways and over gaps
 const SKD=[1,GW,-1,-GW],SKN_=[[1,0],[0,1],[-1,0],[0,-1]],SKHI=.36;let skMap=null,skSig='';
@@ -88,7 +88,7 @@ const over=(x,z)=>{""")
 s=s.replace("window.gravewick={","window.gravewick={skNodes,skP,skSpot,skSeen,skRoute,skulkG,",1)
 r("const over=(x,z)=>{","""// ---- what it wants: a place behind you, near enough to jump
 const SKT={wind:.95,leap:.5,down:1.5,cool:[4.5,8]};
-function skIn(z){const n=skSpot();z.air=1;z.sm='hunt';z.st=0;z.way=null;z.hw=rnd(2.7,3.6);z.think=0;z.cool=rnd(3,5);z.fear=0;z.t0=S.time;z.bold=false;z.lost_=0;z.rush=0;z.wait_=0;z.ck=rnd(.6,1.6);z.v3=(z.v3||V()).set(0,0,0);z.ft=null;z.sq=0;z.hq=(z.hq||new T.Quaternion()).identity();
+function skIn(z){const n=skSpot();z.air=1;z.sm='hunt';z.st=0;z.way=null;z.hw=rnd(2.7,3.6);z.think=0;z.cool=rnd(3,5);z.fear=0;z.t0=S.time;z.bold=false;z.lost_=0;z.rush=0;z.wait_=0;z.al=0;z.ck=rnd(.6,1.6);z.v3=(z.v3||V()).set(0,0,0);z.ft=null;z.sq=0;z.hq=(z.hq||new T.Quaternion()).identity();
   z.up=(z.up||V());z.fw=(z.fw||V());if(n){z.nd=n.i*4+n.k;z.bp=skP(n,9);z.up.set(n.nx,0,n.nz)}else{const c=openCell();z.bp=V(c.x,groundAt(c.x,c.z)+SKHI,c.z);z.up.set(0,1,0);z.nd=-1;z.sm='floor'}z.fw.set(0,n?-1:0,n?0:1);z.pos=z.bp.clone();z.g.position.copy(z.bp);skTurn(z,1);tip1('skulk','Clicking? Look up. When it speeds up, move')}
 const skX=V(),skM=new T.Matrix4(),skQ=new T.Quaternion(),skA=V(),skB_=V(),skC=V();
 function skTurn(z,k){skX.crossVectors(z.up,z.fw);if(skX.lengthSq()<.0004){skX.set(z.up.y,z.up.z,z.up.x);skX.addScaledVector(z.up,-skX.dot(z.up))}skX.normalize();skC.crossVectors(skX,z.up).normalize();skM.makeBasis(skX,z.up,skC);skQ.setFromRotationMatrix(skM);if(k>=1)z.g.quaternion.copy(skQ);else z.g.quaternion.slerp(skQ,k)}
@@ -117,6 +117,7 @@ function skWalk(z,sp,dt){ // along the way that was found
 function stepSkulk(z,dt){const g=z.g,s=z.scale,px=P.pos.x,pz=P.pos.z,body=skA.set(px,P.fy+1.2,pz).clone(),D=z.bp.distanceTo(body),slow=z.slow>0?.4:1;z.st+=dt;z.cool-=dt;let free=null,jaw=.06+.05*Math.sin(z.t*2),eye=0,hk=7;
   if(S.grab&&S.grab.z===z)z.sm='cling';else if(z.sm==='cling'&&!(S.down&&S.kl===z)){const x=z.bp.x-px,y=z.bp.z-pz,l=Math.hypot(x,y)||1;skFall(z,x/l*4.6,y/l*4.6,2.4);z.cool=rnd(...SKT.cool);z.fear=0;z.t0=S.time}
   const on=z.sm==='hunt'||z.sm==='flee'||z.sm==='wind';if(on&&(z.stun>.2||z.frz>0)){skFall(z,z.up.x*1.6,z.up.z*1.6,.4);play('screech',{p:z.bp,v:.45,rate:1.5,wet:.4})}
+  if(!S.toSpawn&&!S.down&&zeds.every(q=>q.dead||q.type==='skulk'))z.al+=dt;const last=z.al>16;if(last&&(z.sm==='hunt'||z.sm==='flee')&&!(D<7&&z.cool<=0&&!z.way?.length)&&z.st>1){z.rush=1;z.cool=0;skFall(z,z.up.x*2.4,z.up.z*2.4,1)}
   if(on&&!z.bold){const left=!S.toSpawn&&zeds.reduce((n,q)=>n+!q.dead,0)<3;if(S.time-z.t0>(left?9:26))z.bold=true}
   if(z.sm==='hunt'||z.sm==='flee'){
     const seen=!S.down&&skSeen(z.bp);if(seen)z.fear+=dt;else z.fear=Math.max(0,z.fear-dt*.5);
@@ -134,7 +135,7 @@ function stepSkulk(z,dt){const g=z.g,s=z.scale,px=P.pos.x,pz=P.pos.z,body=skA.se
   else if(z.sm==='leap'){eye=1;jaw=1;hk=20;const k=z.st/z.LT,o=z.bp.clone(),q=z.from,a=z.aim;z.bp.set(q.x+(a.x-q.x)*k,q.y+(a.y-q.y)*k+Math.sin(Math.min(1,k)*3.1416)*.35,q.z+(a.z-q.z)*k);z.v3.copy(z.bp).sub(o).divideScalar(Math.max(dt,.004));z.fw.lerp(skB_.copy(z.v3).normalize(),1-Math.exp(-dt*16));z.up.lerp(skB_.set(0,1,0),1-Math.exp(-dt*8)).normalize();free=[[-.42,.05,1.12],[.42,.05,1.12],[-.34,-.05,-1.2],[.34,-.05,-1.2]];
     const d=Math.hypot(z.bp.x-px,z.bp.z-pz);if(d<1.05&&Math.abs(z.bp.y-P.fy-1.1)<1.1&&!S.down&&!S.grab){skCatch(z)}else if(k>.12&&blocksShot(z.bp.x,z.bp.y,z.bp.z)){z.bp.copy(o);skFree(z);skFall(z,0,0,0)}else if(k>=1)skFall(z,z.v3.x*.55,z.v3.z*.55,Math.min(0,z.v3.y))}
   else if(z.sm==='fall'){eye=1;jaw=.5;z.v3.y-=20*dt;const nx=z.bp.x+z.v3.x*dt,nz=z.bp.z+z.v3.z*dt;if(!solidAt(nx+Math.sign(z.v3.x)*.3,nz+Math.sign(z.v3.z)*.3)){z.bp.x=nx;z.bp.z=nz}else{z.v3.x*=-.15;z.v3.z*=-.15;skFree(z)}z.bp.y+=z.v3.y*dt;z.up.lerp(skB_.set(0,1,0),1-Math.exp(-dt*7)).normalize();free=[0,1,2,3].map(i=>[SKL[i][3]*1.05,.25+.12*Math.sin(z.t*24+i*2),SKL[i][4]*.9]);const h=groundAt(z.bp.x,z.bp.z)+SKHI;if(z.bp.y<=h){z.bp.y=h;skLand(z)}}
-  else if(z.sm==='down'){eye=1;z.bp.y+=(groundAt(z.bp.x,z.bp.z)+SKHI*(z.st<SKT.down*.6?.62:1)-z.bp.y)*Math.min(1,dt*10);z.fw.y=0;if(z.st>SKT.down&&!(z.stun>0)&&!(z.frz>0)){z.sm='floor';z.st=0;z.think=0}}
+  else if(z.sm==='down'){eye=1;z.bp.y+=(groundAt(z.bp.x,z.bp.z)+SKHI*(z.st<SKT.down*.6?.62:1)-z.bp.y)*Math.min(1,dt*10);z.fw.y=0;if(z.st>SKT.down&&!(z.stun>0)&&!(z.frz>0)){z.sm='floor';z.st=0;z.think=0;if(last)z.rush=1}}
   else if(z.sm==='floor'&&z.rush){const v=(D<9?4.6:5.4)*slow*(z.stun>0||z.frz>0||S.down?0:1),i=I(at(z.bp.x),at(z.bp.z)),h=groundAt(z.bp.x,z.bp.z);let tx=px,tz=pz;const see=clearLine(z.bp.x,z.bp.z,px,pz);if(!see){let b=-1,f=flow[i]<0?1e9:flow[i];for(const o of SKD){const j=i+o;if(kind[j]===FLOOR&&flow[j]>=0&&flow[j]<f){f=flow[j];b=j}}if(b<0){z.rush=0;z.think=0}else{tx=mid(b%GW);tz=mid(b/GW|0)}}
     const d=Math.hypot(tx-z.bp.x,tz-z.bp.z)||1,x=(tx-z.bp.x)/d,y=(tz-z.bp.z)/d;z.v3.set(x*v,0,y*v);z.bp.x+=x*v*dt;z.bp.z+=y*v*dt;z.fw.lerp(skB_.set(x,0,y),1-Math.exp(-dt*9));z.up.lerp(skB_.set(0,1,0),1-Math.exp(-dt*10)).normalize();z.bp.y+=(h+SKHI-z.bp.y)*Math.min(1,dt*14);if((z.ck-=dt)<0){z.ck=rnd(.25,.5);skClick(z,.5,1.2)}
     if(see&&D<5.6&&v>0&&!S.grab&&!(S.safe>S.time)){z.rush=0;z.sm='wind';z.st=0;z.way=null;z.aim=null;S.skAt=S.time+6;play('rattle',{p:skEar(z),v:.95,wet:.3,gap:0,roll:.07})}}
