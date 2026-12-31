@@ -94,8 +94,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzx.py` | Third person, better: a robe that trails and swings, a real run, hips that turn into a sidestep, a camera that follows softly and sits higher and further back, blood and forged staves shown on the wizard, a cold blue blink |
 | `zzy.py` | The skulk: a starved, collared thing with wet hair and a mouth split to the ears that crawls the walls on claws that stay planted, clicks faintly, keeps behind you, runs when you look at it, and jumps |
 | `zzz.py` | The wizard's run in third person: long strides with both feet off the floor between them, knees and heels up, arms and staff driving, a lean, and the robe caught up over the leading knee and streaming behind; footsteps heard as each foot lands |
+| `zzza.py` | Third person stands him further aside so what is ahead can be seen, and his staff strike has his shoulders, hips and robe behind it; Horror's big rooms show their far walls faintly; the Cinderworks' walls get bricked-up arches, pipes with gauges and valves, tool racks, riveted patches, rungs, foremen's boards, and rust and salt running down the brick |
 
-To add something, write a `zzza.py` and add `zzza` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzzb.py` and add `zzzb` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
