@@ -98,8 +98,9 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzzb.py` | Speed: the picture jumps to the sharpness a machine can hold at a steady rate, tries for sharper, and remembers it; computers use the shorter shadow and reflection sums phones had |
 | `zzzc.py` | Rounds: a set number a round, released one at a time so the last appears a little later each round; runners from round 2 and sprinters from round 6; the last one left in rounds 4 to 9 runs for you; ten seconds between rounds |
 | `zzzd.py` | Lighter crowds: the dead cast shadows from simpler bodies, and only the nearest four are drawn in full detail |
+| `zzze.py` | When a computer is straining, zombies behind the front ones are drawn more simply before the picture loses sharpness; cheaper contact shading; lit eyes show at every distance |
 
-To add something, write a `zzze.py` and add `zzze` to the default list in `w/build.sh`. Building needs Python 3 and Node.
+To add something, write a `zzzf.py` and add `zzzf` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
 ## Test
 
