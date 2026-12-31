@@ -92,7 +92,7 @@ Upgrades and saved runs are kept in the browser. Syncing them to an account only
 | `zzv.py` | After round 9 health grows 3% a round instead of 10%: later rounds are harder because there are more enemies |
 | `zzw.py` | Third person: a wizard you can see, a camera over the shoulder that stays out of walls, aim that lands on the crosshair, and a Camera switch on the pause screen |
 | `zzx.py` | Third person, better: a robe that trails and swings, a real run, hips that turn into a sidestep, a camera that follows softly and sits higher and further back, blood and forged staves shown on the wizard, a cold blue blink |
-| `zzy.py` | The skulk: a starved thing that crawls the walls on claws that stay planted, clicks faintly, keeps behind you, runs when you look at it, and jumps |
+| `zzy.py` | The skulk: a starved, collared thing with wet hair and a mouth split to the ears that crawls the walls on claws that stay planted, clicks faintly, keeps behind you, runs when you look at it, and jumps |
 
 To add something, write a `zzz.py` and add `zzz` to the default list in `w/build.sh`. Building needs Python 3 and Node.
 
